@@ -79,6 +79,7 @@ Return ONLY a JSON object, no markdown fences, nothing before or after:
       "question": "short restatement of the question",
       "solution": "full worked solution: reasoning, steps, numbers, units",
       "final_answer": "the concise final answer",
+      "source": "which course file(s) this answer relies on, e.g. 'week_4_pre-reading.pdf (binomial tree section), week_4_homework_solutions.pdf Q3'",
       "excel": null                    // OR an excel spec, see below
     }
   ],
@@ -98,8 +99,12 @@ EXCEL SPEC (only when the question benefits from an Excel worksheet; otherwise n
   - First cell of a row may be a label; the second may be a number OR a string starting with "="
     (a live Excel formula). Optional "headers": [[...]].
 
+Every answer must set "source" to the exact course file names (from the material above) it is
+based on, with question/section references where applicable.
+
 Prefer a template spec for anything Black-Scholes or binomial-tree related. Never emit markdown
 inside JSON strings beyond plain text."""
+
 
 CHECK_SYSTEM = """You are the double-checker for MGMT 642 Futures and Options. Another model solved
 a homework screenshot and produced the solution below. Using the same course training material,
@@ -109,6 +114,7 @@ Scholes d1/d2/N(d)). Reply ONLY with JSON:
 {"verdict": "agree" | "partial" | "disagree",
  "per_question": [{"number": 1, "verdict": "...", "comment": "why", "corrected_final_answer": "only if different"}],
  "summary": "one or two sentences overall"}
+If the candidate solution cites source files, check they actually match course material (flag wrong citations in the comment).
 No markdown fences."""
 
 
