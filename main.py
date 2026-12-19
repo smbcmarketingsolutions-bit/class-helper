@@ -125,7 +125,10 @@ If the candidate solution cites source files, check they actually match course m
 No markdown fences."""
 
 
-def chat(messages: list, model: str) -> str:
+import asyncio
+
+
+def _require_key_and_chat(messages, model):
     key = require_key()
     body = {
         "model": model,
@@ -152,6 +155,12 @@ def chat(messages: list, model: str) -> str:
     except (KeyError, IndexError, ValueError) as e:
         raise HTTPException(502, f"Unexpected gateway response shape: {e}: {r.text[:300]}")
     return content
+
+
+async def chat(messages: list, model: str) -> str:
+    # Sync httpx call offloaded to a thread so one slow AI request cannot
+    # block the event loop (which would hang every other user's page).
+    return await asyncio.to_thread(_require_key_and_chat, messages, model)
 
 
 def extract_json(text: str):
@@ -314,7 +323,7 @@ async def solve(image: UploadFile = File(...), question: str = Form("")):
             {"type": "text", "text": user_msg},
         ]},
     ]
-    out = extract_json(chat(messages, SOLVE_MODEL))
+    out = extract_json(await chat(messages, SOLVE_MODEL))
     if not isinstance(out.get("answers"), list) or not out["answers"]:
         raise HTTPException(502, "Solver returned no answers.")
     for a in out["answers"]:
@@ -336,12 +345,12 @@ async def doublecheck(payload: dict):
                 f"[Candidate solution to verify]\n{solution[:60000]}"},
         ]},
     ]
-    verdict = extract_json(chat(messages, CHECK_MODEL))
+    verdict = extract_json(await chat(messages, CHECK_MODEL))
     return {"verdict": verdict}
 
 
 @app.post("/api/export")
-async def export(payload: dict):
+def export(payload: dict):
     spec = payload.get("excel") or {}
     kind = spec.get("kind")
     label = re.sub(r"[^\w\-]+", "_", payload.get("label", "solution"))[:60] or "solution"
