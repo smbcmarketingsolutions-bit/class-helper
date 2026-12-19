@@ -94,10 +94,17 @@ EXCEL SPEC (only when the question benefits from an Excel worksheet; otherwise n
     b (C9), sigma (C10), T (C11). Cell keys like "C6" set raw values, "F11" may hold a formula.
   - "binomial": binomial tree worksheet (two sheets 'Call Option'/'Put Option'; inputs live on
     'Call Option': S=C3, X=C4, r=C5, sigma=C7, T=C8, N=steps=F3). Extra cells via "cells".
-{"kind": "generic", "title": "Sheet title",
- "rows": [["label", "value-or-=formula"], ["interest rate", 0.05]]}
-  - First cell of a row may be a label; the second may be a number OR a string starting with "="
-    (a live Excel formula). Optional "headers": [[...]].
+{"kind": "generic", "title": "Sheet title", "sheet_title": "Q3 - forward pricing",
+ "variables": [{"name": "S0", "value": 100, "note": "spot price"}, {"name": "K", "value": 95, "note": "delivery price"},
+               {"name": "r", "value": 0.05, "note": "interest rate"}, {"name": "t", "value": 0.25, "note": "years to expiry"}],
+ "formulas": ["F = (S0 - K*e^(-r*t)) * e^(r*t)   (cost-of-carry forward value)"],
+ "results":  [{"label": "Forward value F", "formula": "=({S0}-{K}*EXP(-{r}*{t}))*EXP({r}*{t})"}]}
+  - ALWAYS use this three-section shape for numeric questions: list every variable from the
+    question under "variables" (name/value/note), state the formula(s) as text under "formulas",
+    then the worked steps under "results". In "results" formulas, reference variables with
+    {NAME} tokens (e.g. "={S0}*EXP({r})"); each token is replaced by that variable's cell in the
+    sheet, students see variables first, then formulas, then live Excel math.
+  - Legacy shape also accepted: {"headers": [[...]], "rows": [["label", "value-or-=formula"]]}
 
 Every answer must set "source" to the exact course file names (from the material above) it is
 based on, with question/section references where applicable.
@@ -185,6 +192,90 @@ TEMPLATE_ALIASES = {
 
 def _norm_template(name):
     return TEMPLATE_ALIASES.get(str(name or "").strip().lower().replace(" ", "_").replace("-", "_"))
+
+
+def _build_structured_sheet(wb, spec):
+    """Student-readable layout: GIVEN variables, FORMULAS used, SOLUTION whose
+    Excel formulas embed the variable cells. Model writes results as
+    '=...{name}...' tokens; we substitute each {name} with that variable's cell."""
+    from openpyxl.styles import Font, PatternFill
+
+    head_font = Font(bold=True, size=11)
+    title_font = Font(bold=True, size=14)
+    fill = PatternFill("solid", fgColor="DCE6F1")
+
+    ws = wb.active
+    ws.title = (spec.get("title") or "Solution")[:31]
+    row = 1
+
+    def section(text):
+        nonlocal row
+        c = ws.cell(row=row, column=1, value=text)
+        c.font = head_font
+        c.fill = fill
+        row += 1
+
+    if spec.get("title_on_sheet", True):
+        ws.cell(row=row, column=1, value=spec.get("sheet_title") or "Solution").font = title_font
+        row += 2
+
+    # 1) Given variables
+    vars_ = spec.get("variables") or []
+    if vars_:
+        section("GIVEN (from the question)")
+        ws.cell(row=row, column=1, value="Variable").font = head_font
+        ws.cell(row=row, column=2, value="Value").font = head_font
+        ws.cell(row=row, column=3, value="Notes").font = head_font
+        row += 1
+        var_cells = {}
+        for v in vars_:
+            name = str(v.get("name", "")).strip()
+            ws.cell(row=row, column=1, value=name)
+            ws.cell(row=row, column=2, value=v.get("value"))
+            if v.get("note"):
+                ws.cell(row=row, column=3, value=str(v["note"]))
+            var_cells[name.upper()] = f"$B${row}"
+            row += 1
+        row += 1
+    else:
+        var_cells = {}
+
+    # 2) Formulas used
+    formulas = spec.get("formulas") or []
+    if formulas:
+        section("FORMULAS USED")
+        for f in formulas:
+            ws.cell(row=row, column=1, value=str(f))
+            row += 1
+        row += 1
+
+    # 3) Solution: labels + live formulas embedding the variable cells
+    results = spec.get("results") or []
+    if results:
+        section("SOLUTION")
+        ws.cell(row=row, column=1, value="Step").font = head_font
+        ws.cell(row=row, column=2, value="Result").font = head_font
+        row += 1
+        for r_ in results:
+            label = str(r_.get("label", ""))
+            formula = str(r_.get("formula", ""))
+
+            def sub(m):
+                key = m.group(1).upper()
+                if key not in var_cells:
+                    raise HTTPException(400, f"Export references unknown variable '{m.group(1)}'.")
+                return var_cells[key]
+
+            formula = re.sub(r"\{(\w+)\}", sub, formula)
+            ws.cell(row=row, column=1, value=label)
+            ws.cell(row=row, column=2, value=formula)
+            row += 1
+
+    ws.column_dimensions["A"].width = 38
+    ws.column_dimensions["B"].width = 24
+    ws.column_dimensions["C"].width = 44
+    return ws
+
 
 app = FastAPI(title="Class Helper - MGMT 642")
 app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
@@ -283,23 +374,27 @@ async def export(payload: dict):
             ws[cell] = v
         wb.save(tmp)
     else:
-        rows = list(spec.get("rows") or [])
-        headers = list(spec.get("headers") or [])
-        if not headers and not rows:
-            # Generic summary fallback from the answer itself.
-            headers = [["item", "value"]]
-            for k in ("question", "solution", "final_answer", "source"):
-                if payload.get(k):
-                    rows.append([k, str(payload[k])[:3000]])
-            if not rows:
-                raise HTTPException(400, "Nothing to export for this answer.")
         wb = openpyxl.Workbook()
-        ws = wb.active
-        ws.title = ((spec.get("title") or payload.get("title")) or "Solution")[:31]
-        for row in headers:
-            ws.append(row)
-        for row in rows:
-            ws.append(row)
+        structured = any(spec.get(k) for k in ("variables", "formulas", "results"))
+        if structured:
+            _build_structured_sheet(wb, spec)
+        else:
+            rows = list(spec.get("rows") or [])
+            headers = list(spec.get("headers") or [])
+            if not headers and not rows:
+                # Generic summary fallback from the answer itself.
+                headers = [["item", "value"]]
+                for k in ("question", "solution", "final_answer", "source"):
+                    if payload.get(k):
+                        rows.append([k, str(payload[k])[:3000]])
+                if not rows:
+                    raise HTTPException(400, "Nothing to export for this answer.")
+            ws = wb.active
+            ws.title = ((spec.get("title") or payload.get("title")) or "Solution")[:31]
+            for row_ in headers:
+                ws.append(row_)
+            for row_ in rows:
+                ws.append(row_)
         tmp = pathlib.Path(tempfile.mkdtemp()) / "mgmt642_solution.xlsx"
         wb.save(tmp)
 
