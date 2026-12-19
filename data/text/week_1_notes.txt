@@ -1,0 +1,575 @@
+What are Derivatives?
+
+A derivative security is a financial contract written against the value of some underlying asset (i.e., the contract's value depends on the asset's value).
+
+Derivative securities are available through many dealers and exchanges around the world, and on a variety of underlying assets:
+• Stocks and stock indexes,
+• Bonds (or interest rates),
+• Foreign currencies, and
+• Physical commodities.
+===== IMAGE =====
+Payoff Diagrams
+
+A derivative security's payoff diagram plots its payoff with respect to the underlying asset price.
+
+★ Draw the payoff diagram for a long forward position. For a short forward.
+
+$
+F_0
+S̃_T
+The sum of the payoffs equals zero
+===== IMAGE =====
+OTC vs. Exchange-traded Contracts
+Forward and Futures Contracts
+
+OTC vs. Exchange-traded Contracts
+
+Recall that forward and futures contracts are similar but forwards are traded in the OTC market while futures are listed on an exchange.
+- The main advantage of OTC contracts is that they can be customized,
+- The disadvantages are illiquidity and default risk.
+===== IMAGE =====
+Exchange-traded Contracts
+
+Exchanges offer standardized, generic contracts which are designed to promote liquidity, and a clearinghouse stands between every transaction.
+- These features promote "trading among strangers."
+
+Example. Suppose Trader A calls his broker to buy one Jun S&P 500 futures contract. At about the same time, some guy in Toledo (Trader B) calls his broker to sell one contract. Both orders are sent to the floor of the CME and the trade is executed at a price of 2800.50.
+===== IMAGE =====
+Exchange-traded Contracts
+
+Once the transaction is executed, the clearinghouse stands between A and B.
+
+- A or B could liquidate its position (without the other's knowledge) by simply executing an offsetting contract.
+- If either party fails to perform, the clearinghouse is left holding the bag.
+
+To protect against default risk, the clearinghouse requires both A and B to post margin deposits when the contract is initiated.
+===== IMAGE =====
+Exchange-traded Contracts
+
+Futures positions are marked to market on a daily basis, meaning that the day's profits and losses are transferred between margin accounts.
+
+Trader A's Margin Account
+
+Day Futures Price Daily Gain Account Balance Margin Call
+Day 0 2800.50 5,600.00
+Day 1 2801.50 50.00 5,650.00
+Day 2 2801.00 -25.00 5,625.00
+Day 3 2780.50 -1,025.00 4,600.00 1,000.00
+Day 4 2789.25 437.50 6,037.50
+Day 5 2787.00 -112.50 5,925.00
+
+Expiration 2900.00
+
+• Excess margin balances can be withdraw, but
+
+• A margin call occurs if the balance falls below the initial margin.
+===== IMAGE =====
+Exchange-traded Contracts
+
+Example. Recall that Trader A bought the Jun S&P 500 futures contract at a price of 2800.50.
+
+★ Suppose the S&P 500 futures price increases to 2900 at Jun expiration. Describe the profits on Trader A's position.
+
+★ How do the profits differ from those for an equivalent forward position?
+
+Option Contracts
+Overview of Derivatives
+===== IMAGE =====
+Option Contracts
+An option is the right (without the obligation) to trade an asset at some future date for a price agreed upon today.
+• A call option is the right to buy the asset,
+• A put option is the right to sell the asset.
+Options, like forward and futures contracts, are actively traded on many assets in both OTC and exchange markets.
+===== IMAGE =====
+Forward and Futures Contracts
+The simplest type of derivative is a forward or futures contract, which is just an agreement to buy or sell on a specific date for a price agreed upon today.
+• A forward contract is an off-exchange (or over-the-counter) agreement;
+• A futures contract is a standardized security listed on an exchange.
+
+Suppose the following prices
+are observed on Jan 10:
+
+The first column in the table shows:
+• The option's expiration date,
+• The strike or exercise price at
+which we can buy or sell, and
+• If the option is a call (c) or put (p).
+
+INDEX OPTIONS
+S&P 500 INDEX (SPX)-$100 times index
+
+Strike Vol. Last Chg Open Interest
+Jan 2750c 486 49.00 + 3.90 31,615
+Jan 2750p 9,186 4.90 - 1.00 23,782
+Feb 2750c 1,184 64.00 + 0.50 21,609
+Feb 2750p 2,202 21.20 - 1.10 15,515
+Mar 2750c 283 83.25 + 0.15 38,597
+Mar 2750p 4,314 38.40 - 1.40 51,561
+Jun 2750c 7 125.90 ... 28,172
+Jun 2750p 1,828 78.50 + 0.50 29,862
+Jan 2775c 2,496 30.00 + 2.75 43,044
+Jan 2775p 3,464 8.40 - 2.60 24,909
+Feb 2775c 1,873 47.65 - 2.00 42,222
+
+Jun 32000 1.25 ... 13,751
+Vol: call 201,084 put 337,763; open int 8,801,362.
+Index: Hi 2795.58; Lo 2786.24; Close 2793.84; +9.67.
+
+===== IMAGE =====
+
+Anatomy of a Trade
+
+Example. Suppose you call your broker to buy one Mar 2750 SPX call
+option. At the same time, I call my broker to sell the same option. Our orders
+are sent to the exchange floor and the trade is executed at a price of 83.25.
+
+Unlike forwards and futures, options do involve an initial cash flow - in this
+case, you must pay me $83.25 (×100 units) for the option to trade later.
+
+★ Describe the implications of our trade. When does your option pay off?
+
+===== IMAGE =====
+
+Anatomy of a Trade
+Option Contracts
+
+Anatomy of a Trade
+★ Draw the payoff diagram for a long call option. For a short call option.
+$
+long call
+X
+$\tilde{S}_T$
+short
+===== IMAGE =====
+Anatomy of a Trade
+★ Draw the payoff diagram for a long put option. For a short put option.
+$
+long put
+X
+$\tilde{S}_T$
+short
+===== IMAGE =====
+Other Types of Options
+Most exchange-traded options are options on futures (i.e., futures options) rather than options directly on the underlying spot asset.
+Options are also traded in the OTC market. These include exotic options whose payoffs are based on a more complex function of price, e.g.,
+• The average price of oil in December, or
+• The price differential between oil and natural gas.
+
+Other Types of Derivatives
+Overview of Derivatives
+===== IMAGE =====
+Other Types of Derivatives
+A swap is another type of derivative commonly traded in the OTC market.
+
+A swap is a multi-period agreement to exchange cash flows based on some pre-arranged formula.
+• Frequently used for interest rate and foreign currency deals, but
+• Sometimes used for equity and physical commodity transactions as well.
+===== IMAGE =====
+Other Types of Derivatives
+Example. Suppose you enter a one-year swap with semiannual payments where you pay a fixed price of $60/bbl and receive the (floating) price of oil.
+
+In six months...
+You → 60 → Counterparty
+You ← $6mos ← Counterparty
+
+In one year...
+You → 60 → Counterparty
+You ← $1yr ← Counterparty
+
+Note that a swap is similar to a portfolio of forward contracts where each of the forward contracts has a different delivery date.
+
+Other Types of Derivatives
+
+Derivatives are also frequently embedded in securities issued by corporations.
+
+An obvious example is when a firm grants stock options to its executives or issues warrants to bondholders in conjunction with a bond offering.
+===== IMAGE =====
+Some Actively-traded Futures Contracts
+
+Closing Price | Contract Size | Trading Volume | Notional Value
+--- | --- | --- | ---
+S&P 500 Mini (CME) | 2796.75 | 50 | 907,256 | 126,868,410,900
+DJIA Mini (CBT) | 24927.00 | 5 | 160,587 | 20,014,760,745
+Nasdaq Mini (CME) | 7301.50 | 20 | 285,640 | 41,712,009,200
+US 30-year T-bond (CBT) | 145.00% | 100,000 | 191,585 | 27,779,825,000
+US 10-year T-note (CBT) | 120.02% | 100,000 | 970,428 | 116,466,522,938
+Eurodollar (CME) | 97.66% | 1,000,000 | 1,391,919 | 1,359,348,095,400
+Euro FX (CME) | 1.1750 | 125,000 | 183,790 | 26,994,156,250
+Crude Oil (NYM) | 74.11 | 1,000 | 1,079,111 | 79,972,916,210
+Natural Gas (NYM) | 2.788 | 10,000 | 342,326 | 9,544,048,880
+Corn (CBT) | 3.4775 | 5,000 | 358,627 | 6,235,626,963
+===== IMAGE =====
+Other Types of Derivatives
+
+Example. Intel has issued 2.95% junior subordinated convertible debentures due in 2035. These bonds contain the following provisions:
+1) Intel can redeem the bonds at any time after year seven by paying investors 100% of bond par value plus accrued interest. CALL
+2) Investors can sell the bonds back to Intel for 100% of par value plus accrued interest, but Intel can decide whether the payment is in cash or stock. PUT
+3) Investors also have the option to convert the bonds into Intel common stock at any time at a conversion rate of 37.7162 shares per $1,000 bond par value. exotic
+
+★ Can you describe the options embedded in these provisions?
+
+Real Options
+
+Many corporate investment projects include real options, i.e., the flexibility to modify the project as conditions change or new information becomes available.
+
+Example. You are evaluating whether to buy a copper mine that can produce 75,000 lbs. of copper per year. Currently, the mine is not producing because production costs are $3.00/lb. and the spot price of copper is just $2.25/lb.
+===== IMAGE =====
+★ Would you buy the copper mine? Or is it completely worthless?
+
+(2.25 - 3) / r < 0
+
+What you are really evaluating is a call option on the copper mine.
+===== IMAGE =====
+Real Options
+
+Just as it is valuable to time the start of production, there is also value in the flexibility to later stop production when prices fall.
+
+There are many other types of options inherent in investment projects:
+- The option to abandon a project,
+- The option to expand a project's capacity or invest in related project,
+- The option to evaluate market conditions to determine whether to proceed with a project.
+
+We cannot use NPV analysis to value options. By the same token, it is incorrect to use NPV analysis to value projects embedded with real options.
+
+Market Participants
+
+Now we turn to the question: Who trades derivatives (and why)?
+
+There are four main types of market participants:
+• Speculators,
+• Hedgers,
+• Market makers (or dealers), and
+• Arbitrageurs.
+
+===== IMAGE =====
+
+Speculators
+Market Participants
+
+===== IMAGE =====
+
+Speculators
+
+In any financial market, there are speculators. Their objective is to:
+• Collect an analyze information about a security's value, and
+• Enter a financial position that earns profits if their analysis is correct.
+
+Example. Suppose the current dollar price of a euro is $1.20. Consider a speculator whose research indicates the exchange rate is expected to move to $1.30 by December. Assume that the speculator has $1.2 million to invest.
+
+★ How could the speculator profit from his information in the spot market?
+
+Speculators
+
+If the speculator buys a million euros, his profits are as follows:
+
+===== IMAGE =====
+
+Exchange Rate
+Speculator's Position
+Rate
+Profit
+Return
+1.00
+-200,000
+-14%
+1.10
+-100,000
+-7%
+1.20
+0
+0%
+1.30
++100,000
++7%
+1.40
++200,000
++14%
+
+===== IMAGE =====
+
+Speculators may prefer trading derivatives to trading spot because transaction costs are often lower and derivatives have greater leverage.
+
+===== IMAGE =====
+
+Speculators
+
+Futures (and forward) contracts offer infinite leverage because they require no initial investment.
+
+Example. Suppose the December forward price is $1.20 and the speculator wants to trade a forward contract on one million euros.
+
+Anatomy of a Trade – Part 1
+Forward and Futures Contracts
+===== IMAGE =====
+Speculators
+Compare the speculator's profits trading spot vs. forward:
+Exchange Rate	Spot Position	Forward Position
+	Profit	Return	Profit	Return
+1.00	-200,000	-14%	-200,000	-∞
+1.10	-100,000	-7%	-100,000	-∞
+1.20	0	0%	0	0%
+1.30	+100,000	+7%	+100,000	+∞
+1.40	+200,000	+14%	+200,000	+∞
+===== IMAGE =====
+★ Given that the speculator has $1.2 million to invest, how many euros worth of forward contracts could he buy?
+
+Speculators
+
+Since forward contracts offer infinite leverage, a speculator who bets aggressively has the potential to earn unlimited profits.
+• Of course, the "downside" is that the potential losses are also unlimited.
+
+Options require an initial investment but it is typically just a fraction of that required to trade the spot asset.
+
+Example. Suppose the price of a Dec X = 1.20 call option on euros is $0.06. Again, the speculator wants a contract size of one million euros.
+===== IMAGE =====
+
+★ What is the intuition for why the speculator buys call options?
+S̃_T - 1.20
+===== IMAGE =====
+
+Speculators
+
+Compare the speculator's profits trading spot vs. options:
+
+Exchange Rate | Spot Position Profit | Spot Position Return | Option Position Profit | Option Position Return
+1.00 | -200,000 | -14% | 0 | -100%
+1.10 | -100,000 | -7% | 0 | -100%
+1.20 | 0 | 0% | 0 | -100%
+1.30 | +100,000 | +7% | +100,000 | +67%
+1.40 | +200,000 | +14% | +200,000 | +233%
+
+X=1.20
+.20-.06
+.06
+
+Options offer less leverage than forward or futures contracts. But, unlike these contracts, options also offer limited liability.
+
+Hedgers
+
+A second type of market participant is hedgers. Their objective is to reduce the effect of financial risk on the firm's economic profits.
+
+Example. ABC is a simple company. It will produce a thousand barrels of oil this year and sell them in December. The expected selling price is $70/bbl.
+===== IMAGE =====
+Hedgers
+
+A second type of market participant is hedgers. Their objective is to reduce the effect of financial risk on the firm's economic profits.
+
+Example. ABC is a simple company. It will produce a thousand barrels of oil this year and sell them in December. The expected selling price is $70/bbl.
+
+Oil Price    ABC's Revenues
+50.00        50,000
+60.00        60,000
+70.00        70,000
+80.00        80,000
+90.00        90,000
+
+$
+Risk Exposure
+S̃_T
+===== IMAGE =====
+Hedgers
+
+ABC's revenues (and therefore its profits) depend on the market price of oil in December.
+
+This exposure to financial risk is troubling because, unlike its core business, a firm has no influence over financial market prices.
+
+Hedgers
+Monthly Changes (%) in Interest Rates
+Five-year U.S. Treasury Constant Maturity Rate
+★ Firms are even sometimes exposed to equity price risk. Can you think of any examples?
+===== IMAGE =====
+Managing Financial Risk
+Example. ABC can hedge its oil price exposure by selling oil forward contracts. The contracts call for delivery in December at a price of $70/bbl.
+Oil Price ABC's Revenues Forward Profit/Loss
+50.00 50,000 +20,000
+60.00 60,000 +10,000
+70.00 70,000 0
+80.00 80,000 -10,000
+90.00 90,000 -20,000
+★ How easy is it for ABC to eliminate its oil price risk?
+===== IMAGE =====
+Anatomy of a Trade
+To illustrate the properties of forward and futures contracts, let's consider what happens when we trade a contract.
+The S&P 500 index is a value-weighted portfolio of 500 stocks.
+• We could trade the underlying portfolio of stocks, or
+• We could trade a forward or futures contract on the index portfolio.
+
+Managing Financial Risk
+
+Hedging with forward (or futures) contracts costs nothing upfront but eliminates the upside potential as well as the downside.
+===== IMAGE =====
+Example. Suppose ABC hedges its exposure by buying Dec put options at X = $65.00/bbl. The options cost $1.45/bbl.
+
+Oil Price    ABC's Revenues    Option Payoff
+50.00        50,000            +15,000
+60.00        60,000            +5,000
+70.00        70,000            0
+80.00        80,000            0
+90.00        90,000            0
+
+$
+Risk Exposure
+65
+65
+Sell oil
+buy put
+S_T
+S_T < 65    S_T > 65
+S_T         S_T
+65 - S_T    0
+65          S_T
+===== IMAGE =====
+Managing Financial Risk
+
+★ When would a hedger trade call options instead of puts?
+
+Buying a call option against a short asset position creates a price cap. The buyer pays an upfront premium to guarantee a maximum purchase price.
+
+Market Makers and Arbitrageurs
+
+Market Participants
+
+===== IMAGE =====
+
+The final two types of market participants make their money through trading.
+
+Market makers (or dealers in the OTC market) quote prices at which they are willing to buy or sell. Thus, they provide liquidity to the market.
+
+===== IMAGE =====
+
+Market Makers
+
+Example. DLR is a dealer in forward contracts on a stock. It is offering to buy at $19 (bid price) and to sell at $20 (ask price). HDGR is a hedger looking to buy and SPEC is a speculator looking to sell.
+
+★ If HDGR buys, what price will it pay? If SPEC sells, what price will it get?
+
+HDGR ← Stock / $20 → DLR ← Stock / $19 → SPEC
+
+★ Why don't HDGR and SPEC simply trade with each other?
+===== IMAGE =====
+Market Makers
+
+A market maker generates profits from volume and is generally not in the business of speculating on price moves:
+• He wants to do as many deals as possible, but
+• At any given time, he wants to carry little risk.
+
+Therefore, once a market maker acquires an inventory, he takes steps to hedge the position.
+
+★ How could DLR hedge its trade with HDGR?
+
+One way market makers can manage risk is to create an offsetting exposure by trading the underlying asset.
+===== IMAGE =====
+Market Makers
+
+Example. Suppose the forward contract is for one year, DLR can buy the underlying stock for $18 and can borrow money at 10% (simple interest). The stock will not pay any dividends for the next year.
+
+Cash flows on DLR's forward contract:
+Position Today One Year
+Short forward 0 20 - S̃_T
+
+Cash flows if DLR buys the stock and holds it for a year:
+Position Today One Year
+Buy stock -18 +S̃_T
+Borrow money +18 -19.80
+0 S̃_T - 19.80
+
+Market Makers
+
+Since the risks of the two positions cancel out, DLR can use this strategy to hedge its trade with HDGR.
+
+★ What if DLR could instead buy forward from SPEC at, say, $20?
+
+Notice that our example also demonstrates that forward and spot prices must be related.
+
+===== IMAGE =====
+
+Suppose the following prices are observed on Jan 10:
+
+INDEX FUTURES
+
+S&P 500 INDEX MINI (CME)-$50 times index
+
+Month Open High Low Settle Chg Open Interest
+Mar 2787.50 2797.75 2786.25 2796.75 +9.25 2,634,459
+Jun 2791.00 2801.50 2790.50 2800.50 +9.25 50,594
+Sep 2805.00 2807.50 2797.50 2807.75 +9.75 27,243
+Dec ... ... ... 2814.75 +9.75 7,301
+Est vol 907,256; open int, 2,719,598.
+Index: Hi 2795.58; Lo 2786.24; Close 2793.84; +9.67.
+
+Note that prices are reported for five different delivery dates
+
+===== IMAGE =====
+
+Arbitrageurs
+
+Arbitrageurs seek to earn riskless profits by exploiting mispricing between the derivative and spot markets (or between derivative markets).
+
+Example. Suppose the stock price has fallen to $17. ARB sees that it can sell forward at $19 and borrow $17 (at 10%) to buy the stock.
+
+Position Today One Year
+Sell forward 0 19 - S_T
+Buy stock -17 + S_T
+Borrow money +17 - 18.70
+0 +0.30
+
+This is called arbitrage because the profits are guaranteed (i.e., no risk).
+
+Arbitrageurs
+
+★ What is the effect of ARB's arbitrage activity (and that of other firms like it)?
+When will the arbitrage activity stop?
+
+The role of arbitrageurs is somewhat odd. Their existence implies some mispricing in the market but it also ensures that the mispricing is short-lived.
+===== IMAGE =====
+Arbitrageurs
+
+★ What is the effect of ARB's arbitrage activity (and that of other firms like it)?
+When will the arbitrage activity stop?
+
+The role of arbitrageurs is somewhat odd. Their existence implies some mispricing in the market but it also ensures that the mispricing is short-lived.
+
+More generally, the arbitrage concept underlies everything we do in derivatives. Once we've identified an arbitrage strategy, the strategy tells us:
+• What the derivative price must be (otherwise arbitrage is possible), and
+• How to hedge the derivative by trading in related markets.
+===== IMAGE =====
+Anatomy of a Trade
+
+Let's start with forward contracts because they're easier.
+
+Example. Suppose you buy a Jun S&P 500 forward contract from me. The contract requires delivery on say June 21 at a price of 2800.50.
+
+No money changes hands when the deal is struck. We are simply agreeing to trade at some point in the future (i.e., on June 21).
+• You've agreed to buy, so you effectively have a long position, and
+• I've agreed to sell, so I effectively have a short position.
+
+Suppose the spot index price turns out to be 2900 on the June delivery date:
+
+Forward Price
+(Buy price)
+Spot Price
+(Value received)
+Profit per
+Index Unit
+2800.50
+2600.00
+-200.50
+2800.50
+2700.00
+-100.50
+2800.50
+2800.00
+-0.50
+2800.50
+2900.00
++99.50
+2800.50
+3000.00
++199.50
+===== IMAGE =====
+Anatomy of a Trade
+
+Derivatives are a zero-sum game. For every dollar made by a counterparty, a dollar is lost by another counterparty.
+
+Example. Suppose you buy a Jun S&P 500 forward contract from me. The contract requires delivery on say June 21 at a price of 2800.50.
+
+★ Under what circumstances would I profit from the short forward position?

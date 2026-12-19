@@ -1,0 +1,579 @@
+Determinants of Option Value
+Option Valuation 
+Jeff Fleming
+Futures and Options
+
+
+Determinants of Option Value
+Before learning how to value options, we can show that an option’s value 
+depends on six parameters:  , , , , 
+and 
+(the asset’s volatility rate).
+To see how these parameters affect an option’s value, consider the following 
+prices for options on CarMax stock (KMX):
+Let’s focus on this
+one first.
+
+
+Intrinsic Value
+An option’s intrinsic value is the payoff you would receive if the option expired 
+today (e.g., Max[0, 
+] for a call option).
+• Options with positive intrinsic value are said to be in-the-money options   
+and those with an intrinsic value of zero are out-of-the-money options.
+• An option’s value increases with moneyness ( , ).
+Why is the Mar X=70 call option on CarMax trading for more than its intrinsic 
+value? 
+
+
+Time Value
+An option’s value is typically greater than its intrinsic value due to the option’s 
+time value, i.e., value that arises because the option doesn’t expire today.
+Option value usually increases with greater time to expiration ( ).  Why?
+
+
+Time Value
+• For call options, the value of additional time is greater when inflation ( ) is 
+higher or there is greater uncertainty about asset price ( ).
+• For put options, the value of additional time is greater when inflation ( ) is 
+lower or there is greater uncertainty about asset price ( ).
+The easiest way to see the effect of the asset’s yield ( ) is to consider options 
+on a dividend-paying stock: 
+• The stock price falls on the ex-dividend date, and
+• This is bad news for a call option, good news for a put. 
+
+
+Directional Effects
+
+
+Option Price Dynamics
+Consider the two-month X = 70 call option on CarMax.  Graph the option’s 
+intrinsic value, lower price bound and the actual value.
+How would the graph differ if the current stock price is, say, S = 65?
+
+
+Option Price Dynamics
+Now consider how an option’s value changes when the asset price changes.   
+In general, the option value changes by less than the change in asset price: 
+• For deep in-the-money options, the price changes are about the same, but
+• For deep out-of-the-money options, the change in option value is trivial.
+Consider how the Mar 70 call option’s value changes if:
+•
+S = 150, and then S increases by $1.
+•
+S = 10, and then S increases by $1.
+
+
+Depends 
+on 
+and 
+Option Price Dynamics
+Our examples show that an option’s value is convex in asset price.  This implies 
+that the value of a call option is shaped as follows: 
+The option’s value converges to the lower price bound as 
+, and converges 
+to the intrinsic value as 
+.
+Also depends 
+on , and 
+Also depends 
+on 
+
+
+Option Price Dynamics
+By similar arguments, the value of a put option is shaped as follows: 
+And the same convergence properties apply with respect to 
+and .
+
+
+
+
+Risk-neutral Option Valuation
+Option Valuation
+Jeff Fleming
+Futures and Options
+
+
+Basic Approach to Option Valuation
+In this section we develop the basic mechanics of option valuation. 
+We will rely on a very simple example throughout.  But we will see later that 
+all of the basic mechanics still apply when the situation is more realistic.
+Example.  Kroger’s current stock price is $40.  Suppose that in six months 
+the price will be either $50 (60% probability) or $32.  Assume that Kroger 
+doesn’t pay dividends and the riskless interest rate is ∗= 1.02 for six months. 
+
+
+Basic Approach to Option Valuation
+Here is our model of Kroger’s stock price over the next six months:
+This is called a one-step binomial tree of the stock price over six months.  
+We will refer to ∗
+௥(ௗ௧) as the riskless interest rate per time step.
+
+
+Basic Approach to Option Valuation
+What is the expected return that we’re assuming for Kroger’s stock?
+•
+Does it make sense that ௌ
+∗
+∗?
+•
+What happens to ௌ
+∗if we assume a higher ?
+
+
+Basic Approach to Option Valuation
+Intuitively, the value of a European call option is 
+where ்
+is the expected payoff and ஼
+∗is the required rate of return. 
+Suppose we own a six-month European call option on Kroger stock with  
+an exercise price of X = 40.  What are the possible option payoffs?
+
+
+Basic Approach to Option Valuation
+Can we use this information to calculate the option’s expected payoff?  
+Can we calculate the option’s current value?
+It would be difficult to apply this valuation approach in practice because: 
+• It is difficult (impossible) to estimate ௌ
+∗precisely, and 
+• Even if we knew the correct ௌ
+∗, it’s not clear how we would determine the 
+correct discount rate ஼
+∗for valuing the option: 
+• An option is more risky than the underlying stock, and
+• An option’s risk changes over time.
+
+
+Risk-neutral Option Valuation
+It turns out that if we ignore the risk of the underlying asset, then we can ignore 
+risk in valuing the option.  
+Therefore, we can use the following approach:
+• Compute the upstep probability ( ) that sets ௌ
+∗
+∗,
+• Use 
+to compute the option’s expected payoff, and  
+• Discount the expected payoff by ∗.
+is called the risk-neutral probability because it ignores the risk of the asset.  
+And using this probability to value the option is called risk-neutral valuation. 
+
+
+Risk-neutral Option Valuation
+What is the risk-neutral probability that Kroger’s stock price increases?
+Use the risk-neutral approach to value the call option.
+Now that we’ve explained our valuation approach, we need to (a) verify that it 
+gives the correct option value, and (b) understand why it works.
+― Is the expected return on the stock (or the option) really 1.02?
+
+
+
+
+Option Valuation Principles – Part 1
+Option Valuation 
+Jeff Fleming
+Futures and Options
+
+
+An Option’s Delta
+The key to option valuation is that investing in the option is similar to investing 
+in the underlying asset.  For a call option, 
+• If the asset price goes up, then the option price goes up,
+• If the asset price goes down, then the option price goes down. 
+The prices don’t change by the same amount but the changes are perfectly 
+correlated.  We can measure this relation using the option’s delta:
+where y is the asset’s dividend yield.
+
+
+An Option’s Delta
+What is the 
+for the Kroger call option? 
+Example.  Recall our model of Kroger’s stock and option prices: 
+
+
+An Option’s Delta
+Suppose we buy 
+shares of Kroger stock.  What is the payoff in six months?
+Note that the position has the same price sensitivity as the option.  In this 
+sense, buying the option is “similar” to buying 
+shares of stock.
+
+
+Creating a Riskless Hedge
+If buying the option is “similar” to buying 
+shares of the stock, then the 
+following portfolio should be riskless: 
+• Buy the option, and 
+• Sell 
+shares of the stock. 
+The intuition is that buying the option is risky but selling 
+shares against the 
+position completely eliminates the risk. 
+
+
+Creating a Riskless Hedge
+Our riskless hedge portfolio is equivalent to simply borrowing $17.429.
+The cost of the riskless hedge must be the same as the cost of forming this 
+portfolio (–$17.429) otherwise arbitrage profits would be possible: 
+where 
+is the quantity of riskless bonds (in this case 
+= –17.429). 
+
+
+Replicating an Option
+The riskless hedge idea implies that we can replicate an option by buying 
+shares of the stock and 
+riskless bonds.  In other words, 
+Let’s try replicating the Kroger call option.  
+What is the value of the replicating portfolio?  the call option?  
+
+
+Replicating an Option
+Notice that we replicated the option by buying 0.5556 shares of stock and 
+borrowing $17.429. 
+Given the composition of the replicating portfolio, why is the option more 
+risky than the underlying stock?
+Suppose the upstep probability for the stock is 70% instead of 60%.  How 
+does this affect the stock’s rate of return?  the option’s value?
+
+
+
+
+Option Valuation Principles – Part 2
+Option Valuation 
+Jeff Fleming
+Futures and Options
+
+
+Why Risk-neutral Valuation Works
+Now we need to see why the expected return on the stock doesn’t matter and, 
+more generally, why we can use the risk-neutral approach for valuation. 
+The key to everything is that the option is equivalent to 
+• Investing $22.22 in the stock, and
+• Investing –$17.429 in riskless bonds. 
+And this is true no matter what we assume about 𝑺
+∗!!!
+
+
+Why Risk-neutral Valuation Works
+If we assume that 
+(i.e., ௌ
+∗
+):
+஼  
+∗
+If we assume that 
+(i.e., ௌ
+∗
+):
+஼
+∗
+
+
+Why Risk-neutral Valuation Works
+Changing the expected return on the asset changes the expected return on 
+the option but doesn’t change the option’s value. 
+This happens because the option is risk-neutral relative to the asset: 
+• The option’s risk comes entirely from the risk of the asset, so
+• Any increase in the option’s expected payoff is exactly offset by an increase  
+in the option’s required rate of return.
+Risk-neutral valuation:  If we “pretend” that the asset’s expected return is ∗
+and the option’s required rate of return is ∗, we get the correct option value.
+
+
+Another Example
+Let’s review the mechanics of how we value an option by applying them again 
+using a different example.  
+1) Draw a binomial tree of the possible stock and option prices.
+2) Calculate the risk-neutral probability.
+3) Use the risk-neutral probability to calculate the option’s value.
+Example.  Value a one-month X = 75 call option on a stock.  The stock price 
+is $80 and in one month it will be either $90 or $65 (with equal probability).  
+The riskless interest rate is ∗= 1.005 for one month.
+
+
+
+
+Option Valuation Principles – Part 3
+Option Valuation 
+Jeff Fleming
+Futures and Options
+
+
+Another Example
+Draw the binomial tree.
+Calculate the risk-neutral probability.
+Calculate the option’s value.
+
+
+Another Example
+Look at your valuation again.  What parameters affect the option’s value?
+
+
+
+
+Option Valuation Principles – Part 4 
+Option Valuation 
+Jeff Fleming
+Futures and Options
+
+
+Put Options
+All of the principles we’ve developed also apply to put options.  The only 
+difference is the option payoff for each asset price at expiration.
+Example.  You want to value a one-month X = 75 put option on a stock.  The 
+stock price is $80 and in one month it will be either $90 or $65 (with equal 
+probability).  The riskless interest rate is ∗= 1.005 for one month.
+
+
+Put Options
+Draw a one-step binomial tree of the possible stock and option prices.
+What is the option’s value? 
+How is the 
+different for a put option (versus a call)?  What does this imply 
+about the replicating portfolio for a put option?
+
+
+Exotic Options
+In fact, we can use this same approach to value other types of options.  
+Again, the only difference is the option payoffs at expiration.
+How would you value this option?
+Example.  Consider a different type of option on the same stock.  If the stock 
+price is greater than $80 in one month, the option pays $1,000; otherwise, the 
+payoff is $500.  The riskless interest rate is ∗= 1.005.
+
+
+Exotic Options
+To verify that our valuation is correct: 
+• The option’s 
+is 20, so
+• If we buy 
+= 20 shares and B = –$796.02 bonds, we replicate the option:
+The cost of forming this portfolio is 20(80) + (–796.02) = 803.98.
+
+
+
+
+Binomial Asset Prices – Part 1
+Option Valuation 
+Jeff Fleming
+Futures and Options
+
+
+Option Valuation in “Real Life”
+What seems like a fair price for the call option?
+• The option pays off if ்
+• What is the probability that ்
+?
+Example.  Consider a three-month call option on the S&P 500.  The current 
+index level is 2820 and the option exercise price is 2875.  The index dividend 
+yield is 1%, the index volatility rate is 20% and the riskless interest rate is 3%.
+
+
+The value of a European call option is ்ି
+௥಴்
+To calculate ்
+we need a model of the asset’s price.  But we know from 
+the riskless hedge argument that we obtain the correct option value by
+• Pretending that the expected return on the asset equals the riskless 
+interest rate, and 
+• Using the riskless interest rate (instead of ஼) to discount ்
+.
+Option Valuation in “Real Life”
+
+
+Binomial Asset Prices
+We can model how the asset price changes over time by constructing an     
+-step binomial tree (i.e., the length of each time step is 
+). 
+where: 
+
+
+Binomial Asset Prices
+A five-step binomial tree of the S&P 500 index over the next three months:
+Note that we have 
+prices at 
+the end of the tree.
+And the spread among these prices 
+is a function of the volatility rate that 
+we used (i.e., 
+).
+
+
+Binomial Asset Prices
+It’s easy to construct the binomial tree in Excel.  The “trick” is to structure it as 
+a triangle and then the cell formulas can be copied throughout the tree. 
+We can 
+calculate these 
+probabilities 
+using the 
+=binom.dist() 
+function
+
+
+
+
+Binomial Asset Prices – Part 2
+Option Valuation 
+Jeff Fleming
+Futures and Options
+
+
+Binomial Asset Prices
+Use the terminal probabilities to calculate ்
+.
+We can use our asset price tree to calculate the option’s expected payoff.
+What is the option’s payoff if ்
+?  if ்
+?
+Calculate ்
+.
+
+
+Binomial Asset Prices
+Suppose we plot each of the possible asset prices at expiration against their 
+corresponding probabilities (i.e., this is called the asset price distribution).
+As we increase the number of time steps in the binomial tree, the distribution 
+of asset prices becomes more continuous (i.e., more realistic).
+
+
+Binomial Asset Prices
+Note that our choice for the probability of a price increase at each step ( ) 
+affects the expected return on the asset. 
+Using our definition of implies that 
+•்
+௕்,
+• For an investor who owns the underlying asset, the expected payoff after 
+adding in the dividend yield is 
+௥். 
+Thus, the expected return on the asset in our binomial tree equals the riskless 
+interest rate, which is precisely what we need for risk-neutral option valuation. 
+
+
+Binomial Asset Prices
+Our choice of volatility rate ( ) also influences the asset price distribution 
+because this affects the degree of uncertainty about ்
+. 
+Let’s compute the return corresponding to each possible asset price in our 
+binomial tree, i.e., 
+(்
+/ ), and plot the returns against their probabilities.
+
+
+Binomial Asset Prices
+As we increase the number of time steps, the distribution of returns converges 
+to a normal distribution with a volatility of 
+.
+
+
+Binomial Asset Prices
+Normally distributed returns is a reasonable approximation for most assets 
+(see 60 years of S&P 500 index returns below).
+If 
+(்
+/ ) is normally distributed, ்
+is said to be lognormally distributed. 
+
+
+
+
+Binomial Option Valuation – Part 1
+Option Valuation 
+Jeff Fleming
+Futures and Options
+
+
+Binomial Option Valuation
+Given our binomial tree of asset prices, we can value options using the risk-
+neutral valuation approach we developed earlier: 
+• Compute the possible option payoffs at the end of the tree,
+• Step back one period, and at each branch of the tree: 
+― Compute the option’s expected payoff using the probability , and
+― Discount the expected payoff by ∗,
+• Continue working backward until we reach the current value of the option. 
+Example.  Consider a three-month European call option on the S&P 500 with 
+an exercise price of 2875.  The current index level is 2820, the dividend yield 
+is 1%, the volatility rate is 20% and the riskless interest rate is 3%.
+
+
+Binomial Option Valuation
+Value the option using a five-step binomial tree.
+Note that we will get the same answer if we simply compute ்
+and 
+discount back the length of the tree by ି
+௥்.
+
+
+
+
+Binomial Option Valuation – Part 2
+Option Valuation 
+Jeff Fleming
+Futures and Options
+
+
+Put Options
+We can value put options using the same approach.  The only difference is in 
+how we compute the option payoffs at the end of the tree. 
+Example.  Consider a three-month European put option on the S&P 500 with 
+an exercise price of 2875.  The current index level is 2820, the dividend yield 
+is 1%, the volatility rate is 20% and the riskless interest rate is 3%.
+
+
+Value the option using a five-step binomial tree.
+Verify the put’s value using put-call parity.
+Put Options
+
+
+
+
+Binomial Option Valuation – Part 3
+Option Valuation 
+Jeff Fleming
+Futures and Options
+
+
+American Options
+American options can be exercised at any time, not just at expiration.  We can 
+easily generalize the binomial model to account for early exercise opportunities.
+As we work back through the tree, at each node we compare: 
+• The discounted value of the option (i.e., the value if we don’t exercise), and 
+• The exercisable value, 
+in the case of a put option.  
+If 
+is greater, we use this value as we continue back through the tree.
+Example.  Consider a three-month American put option on the S&P 500 with 
+an exercise price of 2875.  The current index level is 2820, the dividend yield 
+is 1%, the volatility rate is 20% and the riskless interest rate is 3%.
+
+
+Value the option using a five-step binomial tree.
+What is the value of being able to exercise early?
+American Options
+
+
+
+
+Binomial Option Valuation – Part 4
+Option Valuation 
+Jeff Fleming
+Futures and Options
+
+
+American Options
+The early exercise value of an American call option is small (zero) if dividends 
+are small (zero). 
+Consider an American call option on the stock in our previous example but 
+suppose the dividend yield is zero. 
+• What is the payoff if you exercise the option?
+• What is the minimum value of the option if not exercised?
+
+
+American Options
+If early exercise has no value, then the American and European option values 
+are the same.  Below is a different example where early exercise has value. 
+Value the option using a five-step binomial tree.
+Example.  Consider a three-month American call option on the S&P 500.  
+The index level is 2820, the option exercise price is 2600, the dividend yield is 
+2.5%, the volatility rate is 30% and the riskless interest rate is 3%.
+
+

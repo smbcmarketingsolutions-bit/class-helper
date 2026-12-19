@@ -1,0 +1,1116 @@
+Determinants of Option Value
+Option Valuation
+===== IMAGE =====
+Option Price Dynamics
+By similar arguments, the value of a put option is shaped as follows:
+P
+intrinsic
+LPB
+option
+value
+S
+X
+And the same convergence properties apply with respect to T and σ.
+===== IMAGE =====
+Risk-neutral Option Valuation
+Option Valuation
+
+Basic Approach to Option Valuation
+
+In this section we develop the basic mechanics of option valuation.
+
+We will rely on a very simple example throughout. But we will see later that all of the basic mechanics still apply when the situation is more realistic.
+
+Example. Kroger's current stock price is $40. Suppose that in six months the price will be either $50 (60% probability) or $32. Assume that Kroger doesn't pay dividends and the riskless interest rate is r*= 1.02 for six months.
+
+100(1.02) = 102
+===== IMAGE =====
+Basic Approach to Option Valuation
+
+Here is our model of Kroger's stock price over the next six months:
+
+p=60%
+S=40
+S_u=50
+S_d=32
+
+This is called a one-step binomial tree of the stock price over six months. We will refer to r* = e^(r(dt)) as the riskless interest rate per time step.
+===== IMAGE =====
+Basic Approach to Option Valuation
+
+* What is the expected return that we're assuming for Kroger's stock?
+
+r_S* = (60%(50) + 40%(32)) / 40 = 1.07
+
+— Does it make sense that r_S* > r*?
+
+— What happens to r_S* if we assume a higher p?
+
+Basic Approach to Option Valuation
+
+Intuitively, the value of a European call option is
+
+E[C_T]/r*_C
+
+where E[C_T] is the expected payoff and r*_C is the required rate of return.
+
+★ Suppose we own a six-month European call option on Kroger stock with an exercise price of X = 40. What are the possible option payoffs?
+
+S=40
+p=60%
+S_u=50
+C_u = 10
+S_d=32
+C_d = 0
+===== IMAGE =====
+Basic Approach to Option Valuation
+
+★ Can we use this information to calculate the option's expected payoff?
+Can we calculate the option's current value?
+
+60% (10) + 40% (0)
+-----------------
+      r*_C
+
+It would be difficult to apply this valuation approach in practice because:
+• It is difficult (impossible) to estimate r*_S precisely, and
+• Even if we knew the correct r*_S, it's not clear how we would determine the correct discount rate r*_C for valuing the option:
+— An option is more risky than the underlying stock, and
+— An option's risk changes over time.
+===== IMAGE =====
+Risk-neutral Option Valuation
+
+It turns out that if we ignore the risk of the underlying asset, then we can ignore risk in valuing the option.
+
+Therefore, we can use the following approach:
+• Compute the upstep probability (q) that sets r*_S = r*,
+• Use q to compute the option's expected payoff, and
+• Discount the expected payoff by r*.
+
+q is called the risk-neutral probability because it ignores the risk of the asset.
+And using this probability to value the option is called risk-neutral valuation.
+
+Risk-neutral Option Valuation
+
+★ What is the risk-neutral probability that Kroger's stock price increases?
+(60%(50) + 40%(32)) / 40 = 1.02
+
+★ Use the risk-neutral approach to value the call option.
+C = (10(.4889) + 0(1-.4889)) / 1.02
+= $4.793
+
+Now that we've explained our valuation approach, we need to (a) verify that it gives the correct option value, and (b) understand why it works.
+— Is the expected return on the stock (or the option) really 1.02?
+
+===== IMAGE =====
+
+Option Valuation Principles – Part 1
+Option Valuation
+
+===== IMAGE =====
+
+Determinants of Option Value
+
+Before learning how to value options, we can show that an option's value depends on six parameters: S, X, T, r, y and σ (the asset's volatility rate).
+
+To see how these parameters affect an option's value, consider the following prices for options on CarMax stock (KMX):
+
+Exercise Price    Call Options        Put Options
+                  Feb    Mar    Apr   Feb    Mar    Apr
+KMX
+74¹⁰   70      4⁶⁰   6⁴⁰   8¹⁰   5⁰    1⁶⁰   2⁷⁵
+       75      1⁵⁰   3⁴⁰   5²⁵   2²⁵   3⁷⁵   4⁷⁵
+       80      2⁵    1⁵⁰   3²⁵   6²⁵   7⁰⁰   8²⁵
+       85      0⁵    6⁰    1⁹⁰   11⁴⁰  13¹⁰  14⁹⁰
+
+An Option's Delta
+
+The key to option valuation is that investing in the option is similar to investing in the underlying asset. For a call option,
+• If the asset price goes up, then the option price goes up,
+• If the asset price goes down, then the option price goes down.
+
+The prices don't change by the same amount but the changes are perfectly correlated. We can measure this relation using the option's delta:
+
+Delta = (C_u - C_d) / ((S_u - S_d) * e^(y*dt))
+
+where y is the asset's dividend yield.
+
+===== IMAGE =====
+
+An Option's Delta
+
+Example. Recall our model of Kroger's stock and option prices:
+
+S = 40
+C = ?
+p = 60%
+S_u = 50
+C_u = 10
+S_d = 32
+C_d = 0
+
+★ What is the Δ for the Kroger call option?
+
+Δ = (10 - 0) / (50 - 32) = 0.5556
+
+===== IMAGE =====
+
+An Option's Delta
+
+★ Suppose we buy Δ shares of Kroger stock. What is the payoff in six months?
+
+Buy .5556 shares
+.5556(50) = 27.778
+.5556(32) = 17.778
+
+Note that the position has the same price sensitivity as the option. In this sense, buying the option is "similar" to buying Δ shares of stock.
+
+Creating a Riskless Hedge
+
+If buying the option is "similar" to buying $\Delta$ shares of the stock, then the following portfolio should be riskless:
+• Buy the option, and
+• Sell $\Delta$ shares of the stock.
+
+Buy call option
+Sell 0.5556 shares
+p=60%
+10 - 0.5556(50) = -17.78
+0 - 0.5556(32) = -17.78
+
+The intuition is that buying the option is risky but selling $\Delta$ shares against the position completely eliminates the risk.
+===== IMAGE =====
+Creating a Riskless Hedge
+
+Our riskless hedge portfolio is equivalent to simply borrowing $17.429.
+
+Borrow $17.429
+-17.429(1.02) = -17.78
+-17.429(1.02) = -17.78
+
+The cost of the riskless hedge must be the same as the cost of forming this portfolio (-$17.429) otherwise arbitrage profits would be possible:
+
+C - $\Delta$S = B
+
+where B is the quantity of riskless bonds (in this case B = -17.429).
+===== IMAGE =====
+Replicating an Option
+
+The riskless hedge idea implies that we can replicate an option by buying $\Delta$ shares of the stock and B riskless bonds. In other words,
+
+C = $\Delta$S + B
+
+★ Let's try replicating the Kroger call option.
+
+Buy 0.5556 shares
+Borrow $17.429
+p=60%
+0.5556(50) + (-17.429)(1.02) = 10
+0.5556(32) + (-17.429)(1.02) = 0
+
+Replicating an Option
+$22.22
+Notice that we replicated the option by buying 0.5556 shares of stock and borrowing $17.429.
+
+★ Given the composition of the replicating portfolio, why is the option more risky than the underlying stock?
+
+★ Suppose the upstep probability for the stock is 70% instead of 60%. How does this affect the stock's rate of return? the option's value?
+===== IMAGE =====
+Option Valuation Principles – Part 2
+Option Valuation
+===== IMAGE =====
+Why Risk-neutral Valuation Works
+Now we need to see why the expected return on the stock doesn't matter and, more generally, why we can use the risk-neutral approach for valuation.
+
+The key to everything is that the option is equivalent to
+• Investing $22.22 in the stock, and
+• Investing -$17.429 in riskless bonds.
+
+And this is true no matter what we assume about r_s^*!!!
+
+Why Risk-neutral Valuation Works
+
+If we assume that $p = 60\%$ (i.e., $r_S^* = 1.07$):
+$r_C^* = 464\%(1.07) + -364\%(1.02) = 1.2518$
+$C = \frac{60\%(10)+40\%(0)}{1.2518}$
+
+If we assume that $p = 70\%$ (i.e., $r_S^* = 1.115$):
+$r_C^* = 464\%(1.115) + -364\%(1.02) = 1.4605$
+$C = \frac{70\%(10)+30\%(0)}{1.4605}$
+===== IMAGE =====
+Intrinsic Value
+
+An option's intrinsic value is the payoff you would receive if the option expired today (e.g., Max[0, $S - X$ ] for a call option).
+• Options with positive intrinsic value are said to be in-the-money options and those with an intrinsic value of zero are out-of-the-money options.
+• An option's value increases with moneyness ($S, X$). $S-X$
+$X-S$
+
+★ Why is the Mar X=70 call option on CarMax trading for more than its intrinsic value?
+===== IMAGE =====
+Why Risk-neutral Valuation Works
+
+Now we need to see why the expected return on the stock doesn't matter and, more generally, why we can use the risk-neutral approach for valuation.
+
+The key to everything is that the option is equivalent to
+• Investing $22.22 in the stock, and
+• Investing -$17.429 in riskless bonds.
+
+And this is true no matter what we assume about $r_S^*$!!!
+
+Why Risk-neutral Valuation Works
+
+If we assume that p = 60% (i.e., r*_S = 1.07):
+r*_C = 464%(1.07) + -364%(1.02) = 1.2518
+C = (60%(10)+40%(0)) / 1.2518 = 4.793
+
+If we assume that p = 70% (i.e., r*_S = 1.115):
+r*_C = 464%(1.115) + -364%(1.02) = 1.4605
+C = (70%(10)+30%(0)) / 1.4605 = 4.793
+===== IMAGE =====
+Why Risk-neutral Valuation Works
+
+Changing the expected return on the asset changes the expected return on the option but doesn't change the option's value.
+
+This happens because the option is risk-neutral relative to the asset:
+— The option's risk comes entirely from the risk of the asset, so
+— Any increase in the option's expected payoff is exactly offset by an increase in the option's required rate of return.
+
+Risk-neutral valuation: If we "pretend" that the asset's expected return is r* and the option's required rate of return is r*, we get the correct option value.
+===== IMAGE =====
+Another Example
+
+Let's review the mechanics of how we value an option by applying them again using a different example.
+
+Example. Value a one-month X = 75 call option on a stock. The stock price is $80 and in one month it will be either $90 or $65 (with equal probability). The riskless interest rate is r* = 1.005 for one month.
+
+1) Draw a binomial tree of the possible stock and option prices.
+2) Calculate the risk-neutral probability.
+3) Use the risk-neutral probability to calculate the option's value.
+
+Option Valuation Principles – Part 3
+Option Valuation
+===== IMAGE =====
+Another Example
+Call (X=75)
+★ Draw the binomial tree.
+90 15
+65 0
+★ Calculate the risk-neutral probability.
+q(90) + (1-q)(65) / 80 = 1.005 => q = .616
+★ Calculate the option's value.
+.616(15) + (1-.616)(0) / 1.005 = $9.194
+===== IMAGE =====
+Another Example
+★ Look at your valuation again. What parameters affect the option's value?
+C
+S
+X
+r
+y
+T
+D
+
+Option Valuation Principles – Part 4
+Option Valuation
+===== IMAGE =====
+Put Options
+All of the principles we've developed also apply to put options. The only difference is the option payoff for each asset price at expiration.
+Example. You want to value a one-month X = 75 put option on a stock. The stock price is $80 and in one month it will be either $90 or $65 (with equal probability). The riskless interest rate is r* = 1.005 for one month.
+80 < 90
+65
+===== IMAGE =====
+Put Options
+★ Draw a one-step binomial tree of the possible stock and option prices.
+Put Payoff
+90 0
+80
+65 10
+★ What is the option's value?
+0(.616) + (10)(1-.616)
+1.005
+= $3.821
+Δ = (0-10)/(90-65) = -0.40
+★ How is the Δ different for a put option (versus a call)? What does this imply about the replicating portfolio for a put option?
+
+Time Value
+
+An option's value is typically greater than its intrinsic value due to the option's time value, i.e., value that arises because the option doesn't expire today.
+
+C
+
+(6.40) Option Value → •
+(4.0) Intrinsic Value → •
+
+70 74.10 S
+
+Option value usually increases with greater time to expiration (T). Why?
+
+===== IMAGE =====
+
+Exotic Options
+
+In fact, we can use this same approach to value other types of options. Again, the only difference is the option payoffs at expiration.
+
+Example. Consider a different type of option on the same stock. If the stock price is greater than $80 in one month, the option pays $1,000; otherwise, the payoff is $500. The riskless interest rate is r* = 1.005.
+
+90 Option
+1000
+65 500
+
+.616(1000) + (1-.616)(500)
+1.005
+= $863.98
+
+===== IMAGE =====
+
+Exotic Options
+
+C = ΔS + B
+
+To verify that our valuation is correct:
+• The option's Δ is 20, so
+• If we buy Δ = 20 shares and B = -$796.02 bonds, we replicate the option:
+
+20(80) + (-796.02)
+ΔS + B
+
+20(90) + (-796.02)(1.005) = 1000
+20(65) + (-796.02)(1.005) = 500
+
+Binomial Asset Prices – Part 1
+Option Valuation
+===== IMAGE =====
+Option Valuation in "Real Life"
+Example. Consider a three-month call option on the S&P 500. The current index level is 2820 and the option exercise price is 2875. The index dividend yield is 1%, the index volatility rate is 20% and the riskless interest rate is 3%.
+★ What seems like a fair price for the call option?
+— The option pays off if $S_T > X$.
+— What is the probability that $S_T > X$?
+===== IMAGE =====
+Option Valuation in "Real Life"
+The value of a European call option is
+$$
+E [ C _ { T } ] e ^ { - r _ { C } T }
+$$
+To calculate E[C_T] we need a model of the asset's price. But we know from the riskless hedge argument that we obtain the correct option value by
+- Pretending that the expected return on the asset equals the riskless interest rate, and
+- Using the riskless interest rate (instead of $r_C$) to discount E[C_T].
+
+Binomial Asset Prices
+
+We can model how the asset price changes over time by constructing an N-step binomial tree (i.e., the length of each time step is dt = T/N).
+
+u = e^{+\sigma\sqrt{dt}}
+d = e^{-\sigma\sqrt{dt}}
+
+S --q--> uS --q--> u^2S
+       \
+        dS --q--> S
+              \
+               d^2S
+
+<-- dt --> <-- dt -->
+
+where:
+r* = e^{r(dt)}    (riskless interest rate per time step)
+b* = e^{b(dt)}    (cost of carry rate per time step)
+q = (b* - d) / (u - d)    (upstep probability)
+
+===== IMAGE =====
+
+Binomial Asset Prices
+
+A five-step binomial tree of the S&P 500 index over the next three months:
+
+2820.00 -- 2948.98 -- 3083.85 -- 3224.90 -- 3372.39 -- 3526.63
+        \            \            \            \
+         2820.00 -- 2948.98 -- 3083.85 -- 3224.90
+        /            /            /            /
+       2696.66 -- 2578.72 -- 2465.94 -- 2358.09 -- 2254.96
+
+Note that we have N + 1 prices at the end of the tree.
+
+===== IMAGE =====
+
+Binomial Asset Prices
+
+It's easy to construct the binomial tree in Excel. The "trick" is to structure it as a triangle and then the cell formulas can be copied throughout the tree.
+
+My-Binomial (5 step) - Excel
+File Home Insert Page Layout Formulas Data Review View ACROBAT Tell me... Jeff Flemi... Share
+
+C13    =B13*u
+
+A   B       C        D        E        F        G        H        I
+1
+2   INPUT PARAMETERS          BINOMIAL SETTINGS
+3   S     2820.00             N          5
+4   X     2875.00             dt         0.0500
+5   r     0.0300              u          1.0457
+6   b     0.0200              d          0.9563
+7   σ     0.2000              r*         1.0015
+8   T     0.2500              b*         1.0010
+9                           q          0.5000
+10
+11  ASSET PRICES
+12          0        1        2        3        4        5        prob
+13  2820.00 2948.98 3083.85 3224.90 3372.39 3526.63              3.1%
+14          2696.66 2820.00 2948.98 3083.85 3224.90              15.6%
+15                  2578.72 2696.66 2820.00 2948.93              31.3%
+16                          2465.94 2578.72 2696.66              31.2%
+17                                  2358.09 2465.94              15.6%
+18                                          2254.96              3.1%
+19
+
+We can calculate these probabilities using the =binom.dist() function
+
+INPUT PARAMETERS
+S 2820.00
+X 2875.00
+r 0.0300
+b 0.0200
+σ 0.2000
+T 0.2500
+
+BINOMIAL SETTINGS
+N 5
+dt 0.0500
+u 1.0457
+d 0.9563
+r* 1.0015
+b* 1.0010
+q 0.5000
+
+ASSET PRICES
+0 1 2 3 4 5 6 7 8 9 10
+2820.00 2948.98 3083.85 3224.90 3372.39 3526.63
+2696.66 2820.00 2948.98 3083.85 3224.90
+2578.72 2696.66 2820.00 2948.98
+2465.94 2578.72 2696.66
+2358.09 2465.94
+2254.96
+===== IMAGE =====
+Binomial Asset Prices – Part 2
+Option Valuation
+===== IMAGE =====
+Time Value
+
+• For call options, the value of additional time is greater when inflation (r) is higher or there is greater uncertainty about asset price (σ).
+
+• For put options, the value of additional time is greater when inflation (r) is lower or there is greater uncertainty about asset price (σ).
+
+The easiest way to see the effect of the asset's yield (y) is to consider options on a dividend-paying stock:
+• The stock price falls on the ex-dividend date, and
+• This is bad news for a call option, good news for a put.
+
+Binomial Asset Prices
+
+Note that our choice for the probability of a price increase at each step (q) affects the expected return on the asset.
+
+Using our definition of q implies that
+• E[S_T] = Se^(bT),
+• For an investor who owns the underlying asset, the expected payoff after adding in the dividend yield is Se^(rT).
+
+===== IMAGE =====
+
+Binomial Asset Prices
+
+Note that our choice for the probability of a price increase at each step (q) affects the expected return on the asset.
+
+Using our definition of q implies that
+• E[S_T] = Se^(bT),
+• For an investor who owns the underlying asset, the expected payoff after adding in the dividend yield is Se^(rT).
+
+Thus, the expected return on the asset in our binomial tree equals the riskless interest rate, which is precisely what we need for risk-neutral option valuation.
+
+===== IMAGE =====
+
+Binomial Asset Prices
+
+Our choice of volatility rate (σ) also influences the asset price distribution because this affects the degree of uncertainty about S_T.
+
+Let's compute the return corresponding to each possible asset price in our binomial tree, i.e., ln(S_T/S), and plot the returns against their probabilities.
+
+Binomial Asset Prices
+
+Normally distributed returns is a reasonable approximation for most assets
+(see 60 years of S&P 500 index returns below).
+
+Frequency
+
+Standardized One-Day Return
+===== IMAGE =====
+Binomial Option Valuation – Part 1
+Option Valuation
+===== IMAGE =====
+Binomial Option Valuation
+
+Given our binomial tree of asset prices, we can value options using the risk-neutral valuation approach we developed earlier:
+• Compute the possible option payoffs at the end of the tree,
+• Step back one period, and at each branch of the tree:
+— Compute the option's expected payoff using the probability q, and
+— Discount the expected payoff by r*,
+• Continue working backward until we reach the current value of the option.
+
+Binomial Option Valuation
+
+Given our binomial tree of asset prices, we can value options using the risk-neutral valuation approach we developed earlier:
+• Compute the possible option payoffs at the end of the tree,
+• Step back one period, and at each branch of the tree:
+— Compute the option's expected payoff using the probability q, and
+— Discount the expected payoff by r*,
+• Continue working backward until we reach the current value of the option.
+
+Example. Consider a three-month European call option on the S&P 500 with an exercise price of 2875. The current index level is 2820, the dividend yield is 1%, the volatility rate is 20% and the riskless interest rate is 3%.
+===== IMAGE =====
+Binomial Option Valuation
+
+★ Value the option using a five-step binomial tree.
+
+MAX[0, S_T - X]
+3526.63
+651.63
+3372.39
+500.02
+3224.90
+349.90
+3083.85
+211.62
+2948.98
+73.98
+2820.00
+36.93
+2696.66
+0.00
+2578.72
+0.00
+2465.94
+0.00
+2254.96
+0.00
+3224.90
+355.29
+2948.98
+124.09
+2696.66
+18.44
+2465.94
+0.00
+3083.85
+239.33
+2820.00
+71.16
+2578.72
+9.21
+2948.98
+155.01
+2696.66
+40.12
+2820.00
+97.42
+===== IMAGE =====
+Binomial Option Valuation
+
+★ Value the option using a five-step binomial tree.
+
+3526.63
+651.63
+3372.39
+500.02
+3224.90
+349.90
+3083.85
+211.62
+2948.98
+73.98
+2820.00
+36.93
+2696.66
+0.00
+2578.72
+0.00
+2465.94
+0.00
+2254.96
+0.00
+3224.90
+355.29
+2948.98
+124.09
+2696.66
+18.44
+2465.94
+0.00
+3083.85
+239.33
+2820.00
+71.16
+2578.72
+9.21
+2948.98
+155.01
+2696.66
+40.12
+2820.00
+97.42
+
+(q(651.63) + (1-q)(349.90)) / r*
+
+Note that we will get the same answer if we simply compute E[C_T] and discount back the length of the tree by e^{-rT}.
+===== IMAGE =====
+Directional Effects
+
+Call Options    Put Options
+Asset price (S)         +           -
+Exercise price (X)      -           +
+Time to expiration (T)  +           +
+Volatility (σ)          +           +
+Riskless rate (r)       +           -
+Dividend yield (y)      -           +
+===== IMAGE =====
+σ       0.2000    r*      1.0015
+T       0.2500    b*      1.0010
+                  q       0.5000
+
+ASSET PRICES
+0       1       2       3       4       5       prob    ups     E(ST)
+2820.00
+        2948.98
+                3083.85               3526.63   0.22    0.03    5.00    110.21
+        2696.66               3224.90  3372.39 0.13    0.16    4.00    503.90
+                2578.72               2948.98  3083.85 0.04    0.31    3.00    921.56
+                        2465.94       2696.66  2820.00 -0.04   0.31    2.00    842.70
+                                2358.09 2465.94 2578.72 -0.13  0.16    1.00    385.29
+                                        2254.96 2465.94 -0.22  0.03    0.00    70.46
+                                                                                        2834.14
+
+EUROPEAN CALL PRICES
+0       1       2       3       4       5       prob    ups     E(CT)
+97.42
+        155.01
+                239.33               651.63    0.03    5.00    20.36
+        40.12               355.29   500.02   0.16    4.00    54.67
+                9.21                124.09    211.62  0.31    3.00    23.12
+                        0.00        18.44     36.93   0.31    2.00    0.00
+                                0.00 0.00     0.00    0.16    1.00    0.00
+                                        0.00  0.00    0.03    0.00    0.00
+                                                                                        98.15
+
+Binomial Option Valuation – Part 2
+Option Valuation
+===== IMAGE =====
+Put Options
+
+We can value put options using the same approach. The only difference is in how we compute the option payoffs at the end of the tree.
+
+Example. Consider a three-month European put option on the S&P 500 with an exercise price of 2875. The current index level is 2820, the dividend yield is 1%, the volatility rate is 20% and the riskless interest rate is 3%.
+===== IMAGE =====
+Put Options
+★ Value the option using a five-step binomial tree.
+
+2820.00
+137.98
+
+2948.98
+69.73
+
+2696.66
+206.65
+
+3083.85
+22.19
+
+2820.00
+117.48
+
+2578.72
+296.44
+
+3224.90
+0.00
+
+2948.98
+44.45
+
+2696.66
+190.86
+
+2465.94
+402.91
+
+3372.39
+0.00
+
+3083.85
+0.00
+
+2820.00
+89.03
+
+2578.72
+293.26
+
+2358.09
+513.78
+
+3526.63
+0.00
+
+3224.90
+0.00
+
+2948.98
+0.00
+
+2696.66
+178.34
+
+2465.94
+409.06
+
+2254.96
+620.04
+
+(q(178.34) + (1-q)(409.06)) / r*
+
+Put Options
+
+★ Value the option using a five-step binomial tree.
+
+2820.00
+137.98
+
+2948.98
+69.73
+
+2696.66
+206.65
+
+3083.85
+22.19
+
+2820.00
+117.48
+
+2578.72
+296.44
+
+3224.90
+0.00
+
+2948.98
+44.45
+
+2696.66
+190.86
+
+2465.94
+402.91
+
+3372.39
+0.00
+
+3083.85
+0.00
+
+2820.00
+89.03
+
+2578.72
+293.26
+
+2358.09
+513.78
+
+3526.63
+0.00
+
+3224.90
+0.00
+
+2948.98
+0.00
+
+2696.66
+178.34
+
+2465.94
+409.06
+
+2254.96
+620.04
+
+★ Verify the put's value using put-call parity.
+
+===== IMAGE =====
+
+X 2875.00 dt 0.0500
+r 0.0300 u 1.0457
+b 0.0200 d 0.9563
+σ 0.2000 r* 1.0015
+T 0.2500 b* 1.0010
+q 0.5000
+
+ASSET PRICES
+0 1 2 3 4 5 prob ups E(ST) 9 10
+2820.00 2948.98 3083.85 3224.90 3372.39 3526.63 0.22 0.03 5.00 110.21
+2696.66 2820.00 2948.98 3083.85 3224.90 0.13 0.16 4.00 503.90
+2578.72 2696.66 2820.00 2948.98 0.04 0.31 3.00 921.56
+2465.94 2578.72 2696.66 -0.04 0.31 2.00 842.70
+2358.09 2465.94 -0.13 0.16 1.00 385.29
+2254.96 -0.22 0.03 0.00 70.46
+2834.14
+
+EUROPEAN PUT PRICES
+0 1 2 3 4 5 prob ups E(CT) 9 10
+137.98 69.73 22.19 0.00 0.00 0.00 0.03 5.00 0.00
+206.65 117.48 44.45 0.00 0.00 0.16 4.00 0.00
+296.44 190.86 89.03 0.00 0.31 3.00 0.00
+402.91 293.26 178.34 0.31 2.00 55.73
+513.78 409.06 0.16 1.00 63.91
+620.04 0.03 0.00 19.38
+
+===== IMAGE =====
+
+Binomial Option Valuation – Part 3
+Option Valuation
+
+American Options
+
+American options can be exercised at any time, not just at expiration. We can easily generalize the binomial model to account for early exercise opportunities.
+
+As we work back through the tree, at each node we compare:
+• The discounted value of the option (i.e., the value if we don't exercise), and
+• The exercisable value, X - S in the case of a put option.
+If X - S is greater, we use this value as we continue back through the tree.
+===== IMAGE =====
+Example. Consider a three-month American put option on the S&P 500 with an exercise price of 2875. The current index level is 2820, the dividend yield is 1%, the volatility rate is 20% and the riskless interest rate is 3%.
+===== IMAGE =====
+American Options
+★ Value the option using a five-step binomial tree.
+MAX[0, X-S_T]
+2820.00
+139.31
+2948.98
+70.11
+2696.66
+208.93
+3083.85
+22.19
+2820.00
+118.23
+2578.72
+300.26
+3224.90
+0.00
+2948.98
+44.45
+2696.66
+192.37
+2465.94
+409.06
+3372.39
+0.00
+3083.85
+0.00
+2820.00
+89.03
+2578.72
+296.28
+2358.09
+516.91
+3526.63
+0.00
+3224.90
+0.00
+2948.98
+0.00
+2696.66
+178.34
+2465.94
+409.06
+2254.96
+620.04
+
+Option Price Dynamics
+
+★ Consider the two-month X = 70 call option on CarMax. Graph the option's intrinsic value, lower price bound and the actual value.
+
+C
+
+1.40 Option Value →
+Intrinsic Value →
+Lower Price Bound (4.57)
+
+70 74.10 S
+
+★ How would the graph differ if the current stock price is, say, S = 65?
+
+===== IMAGE =====
+
+American Options
+
+★ Value the option using a five-step binomial tree.
+
+2820.00
+139.31
+
+2948.98
+70.11
+
+2696.66
+208.93
+
+3083.85
+22.19
+
+2820.00
+118.23
+
+2578.72
+300.26
+
+3224.90
+0.00
+
+2948.98
+44.45
+
+2696.66
+192.37
+
+2465.94
+409.06
+
+3372.39
+0.00
+
+3083.85
+0.00
+
+2820.00
+89.03
+
+2578.72
+296.28
+
+2358.09
+516.91
+
+3526.63
+0.00
+
+3224.90
+0.00
+
+2948.98
+0.00
+
+2696.66
+178.34
+
+2465.94
+409.06
+
+2254.96
+620.04
+
+MAX [ X - S_t, (q(178.34) + (1-q)(409.06)) / r* ]
+
+===== IMAGE =====
+
+A B C D E F G H I J K L M
+X 2875.00 dt 0.0500
+r 0.0300 u 1.0457
+b 0.0200 d 0.9563
+σ 0.2000 r* 1.0015
+T 0.2500 b* 1.0010
+q 0.5000
+
+ASSET PRICES
+0 1 2 3 4 5 prob ups E(ST) 9 10
+2820.00 2948.98 3083.85 3224.90 3372.39 3526.63 0.22 0.03 5.00 110.21
+2696.66 2820.00 2948.98 3083.85 3224.90 0.13 0.16 4.00 503.90
+2578.72 2696.66 2820.00 2948.98 0.04 0.31 3.00 921.56
+2465.94 2578.72 2696.66 2.00 842.70
+2358.09 2465.94 -0.13 0.16 1.00 385.29
+2254.96 -0.22 0.03 0.00 70.46
+2834.14
+
+american PUT PRICes
+0 1 2 3 4 5 prob ups E(CT) 9 10
+139.31 70.11 22.19 0.00 0.00 0.00 0.03 5.00 0.00
+208.93 118.23 44.45 0.00 0.00 0.16 4.00 0.00
+300.26 192.37 89.03 0.00 0.31 3.00 0.00
+409.06 296.28 178.34 0.31 2.00 55.73
+516.91 409.06 0.16 1.00 63.91
+620.04 0.03 0.00 19.38
+137.98 139.02
+
+Binomial Option Valuation - Part 4
+Option Valuation
+===== IMAGE =====
+American Options
+The early exercise value of an American call option is small (zero) if dividends are small (zero).
+
+* Consider an American call option on the stock in our previous example but suppose the dividend yield is zero.
+- What is the payoff if you exercise the option?
+$S_t - X$
+- What is the minimum value of the option if not exercised?
+$C \ge S_t - X e^{-rt}$
+===== IMAGE =====
+American Options
+If early exercise has no value, then the American and European option values are the same. Below is a different example where early exercise has value.
+
+Example. Consider a three-month American call option on the S&P 500. The index level is 2820, the option exercise price is 2600, the dividend yield is 2.5%, the volatility rate is 30% and the riskless interest rate is 3%.
+
+* Value the option using a five-step binomial tree.
+
+INPUT PARAMETERS          BINOMIAL SETTINGS
+S       2820.00           N       5
+X       2600.00           dt      0.0500
+r       0.0300            u       1.0694
+b       0.0050            d       0.9351
+σ       0.3000            r*      1.0015
+T       0.2500            b*      1.0003
+                          q       0.4851
+
+ASSET PRICES
+0       1       2       3       4       5       prob    ups     E(ST)
+2820.00 3015.66 3224.90 3448.65 3687.93 3943.81 0.34    0.03    5.00    105.94
+        2637.03 2820.00 3015.66 3224.90 3448.65 0.20    0.14    4.00    491.66
+                2465.94 2637.03 2820.00 3015.66 0.07    0.30    3.00    912.68
+                        2305.95 2465.94 2637.03 -0.07   0.32    2.00    847.13
+                                2156.33 2305.95 -0.20   0.17    1.00    393.14
+                                        2016.43 -0.34   0.04    0.00    72.98
+                                                                2823.53
+
+===== IMAGE =====
+
+AMERICAN CALL PRICES
+0       1       2       3       4       5       prob    ups     E(CT)
+292.70  436.94  624.93  848.65  1087.93 1343.81 0.03    5.00    36.10
+        157.65  261.11  415.98  624.90  848.65  0.14    4.00    120.99
+                60.64   115.97  220.37  415.66  0.30    3.00    125.80
+                        8.69    17.94   37.03   0.32    2.00    11.90
+                                0.00    0.00    0.17    1.00    0.00
+                                        0.00    0.04    0.00    0.00
+
+292.58                                      294.78
+
+===== IMAGE =====
+
+Option Price Dynamics
+
+Now consider how an option's value changes when the asset price changes.
+In general, the option value changes by less than the change in asset price:
+• For deep in-the-money options, the price changes are about the same, but
+• For deep out-of-the-money options, the change in option value is trivial.
+
+★ Consider how the Mar 70 call option's value changes if:
+  — S = 150, and then S increases by $1.
+  — S = 10, and then S increases by $1.
+
+Option Price Dynamics
+
+Our examples show that an option's value is convex in asset price. This implies that the value of a call option is shaped as follows:
+
+The option's value converges to the lower price bound as $\sigma \to 0$, and converges to the intrinsic value as $T \to 0$.

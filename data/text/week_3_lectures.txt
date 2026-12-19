@@ -1,0 +1,683 @@
+The Basics of Hedging
+Hedging with Forward and Futures Contracts
+Jeff Fleming
+Futures and Options
+
+
+The Basics of Hedging
+In Week 1, we showed that futures (or forward) contracts can be used to 
+hedge a firm’s exposure to financial risk.
+• Now we can integrate this idea with our understanding of futures pricing.
+The basic idea is that to hedge an exposure to financial risk, we need to take 
+an offsetting position in the futures (or forward) market.
+
+
+The Basics of Hedging
+The hedge’s effectiveness depends on the extent to which futures and spot 
+prices converge over time. 
+
+
+The Basics of Hedging
+If a firm has a long position in the spot market (i.e., it benefits when spot prices 
+increase), the firm can hedge by selling futures.  This is called a short hedge.
+What risk does the firm face in the spot market?  How can the firm hedge 
+this risk by trading futures contracts?
+Example.  A gold mining company plans to sell 5,000 oz. of gold in 
+December.  The spot price is $896.70/oz. and the Dec futures price is 
+$900.60.  The NYMEX gold futures contract calls for delivery of 100 oz. of 
+gold in New York during the month of December. 
+
+
+The Basics of Hedging
+Recall that futures and spot prices converge at expiration (i.e., ்்
+).  
+Thus, if the hedge is held to expiration, it locks in a selling price of ଴.
+A short hedge is appropriate when a firm owns (or will own) an asset with the 
+intent of selling it: 
+• A farmer who grows wheat, 
+• An exporter who sells goods denominated in euros, or 
+• A mutual fund manager who owns stocks or bonds.
+
+
+The Basics of Hedging
+If a firm has a short position in the spot market (i.e., it benefits when spot prices 
+decrease), the firm can hedge by buying futures.  This is called a long hedge.
+What risk does the refinery face in the spot market?  How can it hedge this 
+risk by trading futures contracts?
+Example.  A refinery plans to buy 25,000 bbls. of oil in May.  The current spot 
+price is $70.40 and the May futures price is $70.80.  The NYMEX oil futures 
+contract calls for delivery of 1,000 bbls. of light sweet crude oil in Cushing, OK 
+during the month of May.
+
+
+The Basics of Hedging
+A long hedge that is held to expiration locks in a purchase price of ଴.
+A long hedge is appropriate when a firm plans to take ownership of an asset 
+in the future and wants to lock in its purchase price today: 
+• A coffeehouse in Seattle, 
+• An importer who will buy goods denominated in yen, or 
+• A hedge fund that has a short position in the S&P 500 portfolio.
+
+
+
+
+Basis Risk
+Hedging with Forward and Futures Contracts
+Jeff Fleming
+Futures and Options
+
+
+Basis Risk
+In general, we can write the payoff for a short hedge initiated at time 0 and 
+held until time 1 as follows: 
+ଵ
+଴
+ଵ
+଴
+ଵ
+ଵ
+A hedge is said to be perfect if the asset position is deliverable against the 
+futures contract and the hedge is held to maturity.
+• Under these conditions, ଵ
+ଵ
+
+
+Basis Risk
+But most hedges are imperfect, i.e., there is a mismatch between the asset 
+position and the futures contract with respect to time and/or deliverability.
+• Using June futures to hedge oil for delivery in May, or 
+• Using NYMEX futures to hedge oil for delivery in Long Beach, CA.
+
+
+Basis Risk
+When a hedge is imperfect, the hedged payoff depends on the terminal basis 
+which is risky.  This risk is called basis risk.
+
+
+Unwinding Early
+Time mismatches occur when the desired contract month is not available or 
+the hedger wants to avoid delivery under the futures contract. 
+• Hedgers can use a longer-dated contract and unwind early.
+What is the refinery’s hedged purchase price in May?
+Example.  Recall the refinery that plans to buy oil in May.  Suppose it hedges 
+with the June futures contract (five months) and unwinds the position in May.  
+The current spot price is $70.40, the June futures price is $70.90, the cost of 
+carry is $0.10 per month, and the convenience yield is zero. 
+
+
+Unwinding Early
+Suppose that carrying costs increase to $0.20 per month in May.  Is this 
+possible?  How would this affect the refinery’s hedged purchase price?
+This form of basis risk is usually small for most financial assets.  But the risk is 
+much greater for physical commodities because 
+Carrying Costs. 
+Suppose the convenience yield increases to $0.50 in May.  How would this 
+affect the refinery’s hedged purchase price?
+
+
+Cross Hedging
+Mismatches often occur between the hedger’s asset position and the asset 
+specified for delivery in the futures contract.  This is called cross hedging.
+• Using NYMEX futures to hedge oil for delivery in Long Beach, CA, or 
+• Using S&P 500 futures to hedge a portfolio of stocks.
+What is the refinery’s hedged purchase price if the spot prices for delivery in 
+Long Beach and in Cushing change by the same amount?
+Example.  Suppose the refinery plans to buy oil in May for delivery in Long 
+Beach, CA.  It buys NYMEX futures contracts for delivery in Cushing, OK.  
+
+
+Cross Hedging
+What happens if the price in Long Beach goes up and the futures price 
+goes down?  Can this happen?
+
+
+Cross Hedging
+Cross hedging reduces risk as long as the futures price co-moves with the 
+price of the asset being hedged ( ∗):
+଴
+ଵ
+ଵ
+∗
+The cost of carry model links ଵto ଵby no-arbitrage.  But there is not 
+necessarily a relation between ଵand ଵ
+∗.
+
+
+
+
+Regression-based Hedging
+Hedging with Forward and Futures Contracts 
+Jeff Fleming
+Futures and Options
+
+
+Regression-based Hedging
+For cross-hedging situations, we need to determine the number of futures 
+contracts to trade in order to most effectively hedge our asset position.
+• The solution is called the optimal hedge ratio ( ி
+∗).
+Does it make sense that hedging with T-bond futures might be effective?
+Example.  Suppose we want to hedge a portfolio of Citigroup bonds.  Futures 
+on the bonds are not traded so we consider hedging with T-bond futures. 
+
+
+Regression-based Hedging
+To estimate the optimal hedge ratio, we need to first estimate how well the 
+futures price co-moves with the asset price.
+Change in asset price over 
+some interval (e.g., a week)
+
+
+Regression-based Hedging
+To estimate the optimal hedge ratio, we need to first estimate how well the 
+futures price co-moves with the asset price.
+Change in futures price 
+over the same interval
+
+
+Regression-based Hedging
+To estimate the optimal hedge ratio, we need to first estimate how well the 
+futures price co-moves with the asset price.
+
+
+Regression-based Hedging
+To estimate the optimal hedge ratio, we need to first estimate how well the 
+futures price co-moves with the asset price.
+
+
+Regression-based Hedging
+To estimate the optimal hedge ratio, we need to first estimate how well the 
+futures price co-moves with the asset price.
+
+
+Regression-based Hedging
+We also need to adjust for scale.  So let’s re-define 
+∗as the change in total 
+value of our asset position and 
+the change in value of one futures contract.
+
+
+Regression-based Hedging
+Now consider the following regression:
+∗
+଴
+ଵ
+What does our estimate 
+of 
+ଵrepresent?
+
+
+Now consider the following regression:
+∗
+଴
+ଵ
+We can write the profit on a hedged portfolio as
+∗
+ி
+଴
+ଵ
+ 
+ி
+If we choose ி
+∗
+ଵ:
+• The hedged portfolio is independent of changes in the futures price, and 
+• By the nature of OLS regression, the portfolio’s variance is minimized.
+Regression-based Hedging
+
+
+Regression-based Hedging
+What is the optimal hedge ratio?  Why?
+Is there any risk remaining after we hedge?
+Example.  Suppose we regress weekly price changes for the value of our 
+Citigroup bond portfolio (
+େ୆) on weekly price changes for a T-bond futures 
+contract (
+୘୆୊), and we obtain the following results:
+େ୆
+଴
+୘୆୊
+(
+)
+The regression 
+ଶis 61.42%.
+
+
+Regression-based Hedging
+The regression 
+𝟐measures the percentage of the total variance that is 
+explained by the regression.  Specifically, 
+ଶ
+ఌଶ/ ௌ
+ଶ, where
+•
+ௌ
+ଶis the variance of the unhedged position, and 
+•
+ఌଶis the variance that remains after hedging (according to the regression).
+Thus, we can use 
+ଶas a measure of hedging effectiveness.
+What is the effectiveness of hedging Citigroup bonds with T-bond futures?
+Can you think of any way we might improve our hedging effectiveness?
+
+
+Regression-based Hedging
+We can generalize the regression approach to include multiple sources of risk.
+We simply regress the asset price changes on price changes for futures 
+contracts that correspond to each type of risk:
+∗
+଴
+ଵ
+ଵ
+ଶ
+ଶ
+௡
+௡
+The coefficient estimates for ଵ, 
+ଶ, … 
+௡, respectively, can be used to hedge 
+each of the n sources of risk.
+
+
+Regression-based Hedging
+Are we better off hedging with both futures contracts?
+What are the optimal hedge ratios?
+Example.  Suppose we expand our Citigroup bond regression to include 
+weekly price changes for both a T-bond futures contract (
+୘୆୊) and an S&P 
+500 futures contract (
+ୗ୔୊), and we obtain the following results:
+େ୆
+଴
+୘୆୊
+ୗ୔୊
+(
+)         (
+)
+The regression 
+ଶis 64.09%.
+
+
+
+
+Why Do Firms Hedge?
+Hedging
+Jeff Fleming
+Futures and Options
+
+
+Why Do Firms Hedge?
+To this point, we’ve examined how firms can hedge using futures contracts.  
+But we haven’t provided any motivation for why firms should hedge.
+What is the present value of the firm’s revenues?
+― Without hedging:்ି
+௥೒்
+― With hedging: 
+଴ି
+௥்
+Whether hedging adds value depends on the relation between ଴, ்
+, and 
+the required rate of return on the asset ௚.
+Example.  Consider a gold mining firm that plans to sell gold in three months.  
+The firm is evaluating whether to hedge its revenues by selling gold futures.
+
+
+Why Do Firms Hedge?
+Consider a speculator who adopts the following investment strategy:
+The NPV of the speculator’s strategy is ்ି
+௥೒்
+଴ି
+௥்
+In equilibrium, the NPV should be zero.
+• This result implies that hedging shouldn’t affect the value of the firm. 
+
+
+Why Do Firms Hedge?
+In a world without market imperfections, hedging simply alters the firm’s risk-
+return profile.  This shouldn’t affect the value of the firm. 
+However, when there are market imperfections (e.g., taxes, contracting costs, 
+investment constraints), hedging can increase firm value.
+Consider the impact of expected bankruptcy costs.  Why does the firm care 
+about these costs?
+
+
+Why Do Firms Hedge?
+Hedging reduces the uncertainty of the firm’s cash flows.
+Hedging can increase firm value if reducing this uncertainty lowers the costs 
+imposed by market imperfections.
+
+
+Why Do Firms Hedge?
+Let’s add some market imperfections to see how hedging can increase value. 
+Suppose that if ଵ
+$1,000, ABC must forgo $100 worth of positive NPV 
+projects because it lacks investment capital. 
+Or suppose that if ଵ
+$1,000, ABC must issue new bonds and incur issue 
+costs of $100.  Or that the expected cost of bankruptcy increases by $100.
+Example.  In one year, the value of ABC’s future cash flows ( ଵ) will be either 
+$1,000 or $2,000 (with equal probability).  If ABC hedges, the value is certain 
+to be $1,500.  Assume that these are all risk-adjusted amounts.
+
+
+Why Do Firms Hedge?
+Market imperfections can provide many reasonable motives for hedging: 
+• Reduce the probability of financial distress, 
+• Increase the firm’s debt capacity,
+• Minimize the need to raise external capital, and
+• Reduce expected tax payments (if tax rates are convex).
+The empirical evidence is generally consistent with these motives: 
+• Firms with greater incentives for hedging (e.g., greater leverage, more tax 
+credits or tax loss carryforwards) tend to more actively hedge.
+
+
+
+
+Hedging with Swaps – Part 1
+Hedging 
+Jeff Fleming
+Futures and Options
+
+
+A Commodity Swap
+Diagram the swap.
+Example.  An oil producer and a refiner enter a swap through a dealer.  The 
+swap is for one year with quarterly payments.  The producer receives a fixed 
+price of $76 and pays a floating price (the end-of quarter nearby NYMEX 
+futures price).  The refiner pays $76.50 fixed and receives floating.
+
+
+Interest Rate Swaps
+Interest rate swaps are the most common type of swaps.
+• One party agrees to pay a fixed interest rate in exchange for a floating rate, 
+• The floating rate is usually the London Interbank Offer Rate (LIBOR).
+Note that the principal amount is never exchanged (i.e., that’s why we called it 
+notional principal).  
+Does either party in our example bear much default risk?
+Example.  Firm A enters a 2-year swap with Firm B where A pays 6-month 
+LIBOR on a notional principal of $100 million.  In return, B pays A a fixed rate 
+of 5%.  The payments are made semiannually beginning in six months.
+
+
+Interest Rate Swaps
+Note that the floating rate is set six months before it is paid.  This is consistent 
+with the mechanics of most floating-rate instruments: 
+• The interest rate is set at the beginning of the period to which it applies, and
+• The interest payment is made at the end of the period.
+
+
+Interest Rate Swaps
+Interest rate swaps can be used to convert a floating-rate loan into a fixed-rate 
+loan (or vice versa).
+Suppose Firm B has borrowed $100 million at LIBOR plus 80 basis points 
+for two years.  The firm then enters into the interest rate swap with Firm A. 
+
+
+Interest Rate Swaps
+Interest rate swaps can also be used to convert a floating-rate investment into 
+a fixed-rate investment (or vice versa).
+Suppose Firm A owns a $100 million investment that pays LIBOR minus 20 
+basis points.  The firm then enters into the interest rate swap with Firm B. 
+
+
+
+
+Hedging with Swaps – Part 2
+Hedging 
+Jeff Fleming
+Futures and Options
+
+
+Comparative Advantage
+It is often argued that comparative advantage is a motivation for interest rate 
+swaps (i.e., one firm has an advantage in the fixed vs. floating rate markets).
+Given this setup, both firms could benefit if they each borrow in their market of 
+comparative advantage and then enter a swap to get their desired exposure.
+
+
+Comparative Advantage
+What interest rate does Firm A end up paying after the swap?  Firm B?
+Does this arrangement benefit both firms?  What is the source of the 
+(apparent) benefit?
+Example.  Firm A wants to borrow $10 million at a floating rate and Firm B 
+wants to borrow the same amount fixed.  But, to capitalize on comparative 
+advantage, A borrows fixed at 6% and B borrows floating at LIBOR + 1.0%, 
+and they enter a swap where A pays LIBOR and receives 5.8% fixed.
+
+
+Comparative Advantage
+Whether the comparative advantage argument is valid is an open question, but 
+it seems like any real advantage would be eliminated by arbitrage.
+Perhaps the advantage isn’t really an advantage after all.
+• The floating rates are only valid for six months, but 
+• The fixed rates probably apply to a longer horizon.
+Based on these rates, which firm has the greater default risk?
+
+
+Comparative Advantage
+Suppose Firm B falls on hard times and for the next six-month period needs 
+to borrow at LIBOR + 2%.  What is its “fixed rate” after the swap?
+Suppose Firm B’s next six-month borrow rate is LIBOR + 4%.  Is Firm B’s  
+“fixed rate” really fixed?
+Does Firm A bear any consequences of Firm B’s greater default risk?
+
+
+
+
+Hedging with Swaps – Part 3
+Hedging 
+Jeff Fleming
+Futures and Options
+
+
+Currency Swaps
+Currency swaps are the second most common type of swaps.
+• One party agrees to pay interest and principal payments on a loan 
+denominated in one currency, and 
+• Receives interest and principal payments denominated in another currency.
+Example.  ABC, a U.S. firm, wants to borrow in Japan.  It issues $100 million 
+bonds in the U.S. with 7% semiannual coupons.  It then enters a swap paying 
+a fixed 3.2% rate on a ¥10 billion loan and receiving 7% fixed in dollars.
+
+
+Note that unlike other swaps, the principal usually is exchanged for a currency 
+swap – at both origination and the end of the swap.  Why?
+• The principal amount is set using the spot exchange rate at origination. 
+Currency Swaps
+
+
+
+
+Hedging with Swaps – Part 4
+Hedging 
+Jeff Fleming
+Futures and Options
+
+
+Currency Swaps
+The comparative advantage argument makes more sense for currency swaps.
+XYZ is a better credit risk in our example, but there may be other reasons   
+why XYZ has a comparative advantage borrowing in the Japanese market: 
+• It is a better-known company to Japanese investors, 
+• It frequently issues bonds in this market, and/or 
+• There may be disparities in the tax on interest income in the two countries.
+
+
+Currency Swaps
+Suppose XYZ issues ¥10b bonds at 2%, and then swaps the 2% rate in yen 
+for a 6.2% rate in dollars.  Show how the swap benefits both ABC and XYZ.
+Does the dealer make any money on this transaction?  Does he face any 
+risk (and if so how could it be hedged)?
+
+
+
+
+Hedging with Options
+Hedging
+Jeff Fleming
+Futures and Options
+
+
+Options Review
+A call option is the right to buy an asset for a specified price (the exercise 
+price) on or before a specified date. 
+• European-style options can be exercised only at expiration.
+• American-style options can be exercised at any time (including at 
+expiration).
+
+
+Options Review
+What is the option’s payoff if the spot price of oil is $100 in four months?  
+What if ்
+= $60? 
+Example.  Suppose the spot price of oil is $78.90/bbl.  For $7.25, you can 
+buy a four-month call option on oil with an exercise price of $80.
+
+
+A put option is similar to a call but the right is to sell the underlying asset.
+Suppose you buy a four-month put option with X = 80.  What is the option’s 
+payoff if the spot price of oil is $100 in four months?  What if ்
+= $60? 
+Options Review
+
+
+Price Caps and Floors
+Hedging with options is different than hedging with futures contracts because 
+of the one-sided nature of option payoffs.
+What is ABC’s risk exposure?
+Example.  ABC will produce a thousand barrels of oil this year and will sell 
+the oil in December.  The Dec futures price is $80/bbl.
+
+
+Price Caps and Floors
+Suppose ABC buys Dec put options with X = 80 for $12.05/bbl.  What is 
+ABC’s hedged selling price in December?
+
+
+Price Caps and Floors
+Buying put options against its long asset position: 
+• ABC pays an upfront premium, and 
+• Guarantees a minimum selling price (i.e., a price floor).
+What would be different if ABC buys X = 84 puts that cost $14.35/bbl?  
+Does it make sense that these options cost more?
+
+
+Price Caps and Floors
+Hedging with options would be slightly different if the underlying exposure is a 
+short position (e.g., a buyer of oil). 
+What is XYZ’s risk exposure?
+Example.  XYZ is a refinery that will buy a thousand barrels of oil in Decem-
+ber.  The Dec futures price is $80/bbl.
+
+
+Price Caps and Floors
+Suppose XYZ buys Dec call options with X = 96 for $7.00/bbl.  What is 
+XYZ’s hedged purchase price in December?
+XYZ is naturally short oil.  Since the call options pay off when prices increase, 
+buying calls establishes a maximum purchase price (i.e., a price cap).
+
+
+Price Collars
+For many end-users, the “downside” to hedging with options is the upfront 
+cost.  However, we could structure the position to reduce this. 
+• A price collar (from ABC’s perspective) combines a long put and a short 
+call. The collar guarantees a price within a certain range.
+What is ABC’s hedged selling price if it creates the 64/120 collar?
+Example.  ABC likes the idea of a price floor but wants to reduce its upfront 
+cost.  Suppose the firm buys Dec put options at X = 64 for $4.90/bbl. and it 
+sells Dec call options at X = 120 for $3.00/bbl.
+
+
+Price Collars
+How would the collar differ if ABC sells X = 112 call options for $4.00?
+
+
+Price Collars
+We can create a zero-cost collar by choosing the exercise prices such that 
+the call and put options have the same value. 
+How would ABC create a zero-cost collar with the floor at $64?
+Price floors and collars both limit a firm’s exposure to spot prices.  The 
+difference between them is in how you pay for the protection:
+• An upfront premium vs. a short option position that gives away “upside”.
+Let’s consider two other ways we could “pay” for this protection...
+
+
+Price Collars
+How would you create a participating collar?
+
+
+
+
+Price Collars
+How would you create a protected collar?
+
+
+
+
+
+
+Put-Call Parity
+Basic No-arbitrage Conditions for Option Prices 
+Jeff Fleming
+Futures and Options
+
+
+Put-Call Parity
+You may have noticed that the payoff for buying a put option combined with a 
+long asset position looks similar to the payoff for buying a call option. 
+• The payoffs would be identical if we also borrow PV(X).
+What is the net effect of your transactions?
+Example.  Suppose you buy a share of stock for $59.10, a two-month put 
+option on the stock with X = 60 for $5.75, and you borrow PV($60) for two 
+months at the riskless interest rate of 4%.  The stock doesn’t pay dividends.
+
+
+Put-Call Parity
+This relation is called put-call parity: 
+
+
+Put-Call Parity
+Note that this relation is valid only when the call and put options have the same 
+exercise price and same time to expiration and only for European options.
+Could we synthetically create a put option by trading a call?
+If the synthetic strategy has the same payoff as the actual option, then the cost 
+of the two positions must be the same.
+
+
+Put-Call Parity
+More generally, we can write the put-call parity relation as 
+where b is the asset’s cost of carry rate.  It the put-call parity relation is 
+violated, then arbitrage profits could be earned.
+Is the put-call parity relation satisfied?
+Example.  Suppose the S&P 500 index is at 2820.00, the index dividend yield 
+is 1.5%, and the riskless interest rate is 4%.  The prices for six-month call and 
+put options on the index with X = 2875 are 70.00 and 88.50.
+
+
+Put-Call Parity
+What effect would your transactions have on market prices? 
+
+
+
+
+Lower Price Bounds
+Basic No-arbitrage Conditions for Option Prices 
+Jeff Fleming
+Futures and Options
+
+
+Lower Price Bounds
+We cannot value options using a simple buy and hold arbitrage strategy.  But 
+we can use this approach to determine an option’s lower price bound.
+If a European call trades for less than this, arbitrage profits would be possible.
+Is the lower price bound satisfied?
+Example.  Consider a two-month X = 70 call option on CarMax.  The current 
+stock price is 74.10, the riskless interest rate is 4%, and CarMax will not pay 
+any dividends for the next two months.  Suppose the option is trading for 4.10.
+
+
+Lower Price Bounds
+By similar arguments, the lower price bound for a European put option is
+The actual value of an option is usually greater than its lower price bound.
+
+

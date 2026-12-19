@@ -1,0 +1,573 @@
+Dynamic Option Replication
+Options Applications 
+Jeff Fleming
+Futures and Options
+
+
+Dynamic Option Replication
+Recall that underlying our valuation approach is the idea that we can replicate 
+an option by investing in 
+shares of the asset and 
+riskless bonds. 
+Let’s see how this works when we have a multi-step binomial tree.
+Example.  Consider a three-month European call option on the S&P 500 with 
+an exercise price of 2875.  The current index level is 2820, the dividend yield 
+is 1%, the volatility rate is 20% and the riskless interest rate is 3%
+
+
+Dynamic Option Replication
+Holding the asset pays off ௨or ௗplus any dividend yield 
+The option delta measures the relation between the option payoff and the 
+payoff from holding the asset:   
+
+
+Dynamic Option Replication
+How would you replicate the S&P 500 call option? 
+The price of the option must equal the cost of forming this portfolio ($97.42) 
+otherwise there would be an arbitrage opportunity.
+
+
+Dynamic Option Replication
+But note that the option’s delta changes throughout the tree: 
+Therefore, in order to replicate the option over time, we must dynamically 
+rebalance the replicating portfolio.
+
+
+What if the stock price falls to 2696.66?
+Dynamic Option Replication
+How would you rebalance the portfolio after the first time step if the stock 
+price rises to 2948.98?  
+Suppose you are an options dealer who sells this option to a customer.  
+How could you hedge the risk of your position?
+
+
+
+
+The Black-Scholes Model – Part 1
+Options Applications 
+Jeff Fleming
+Futures and Options
+
+
+The Black-Scholes Model
+Recall that with the binomial model we want to use a large number of time 
+steps so the distribution of returns converges to a normal distribution.
+• Why don’t we instead just start with this assumption?  
+In other words, let’s just assume that log asset prices are normally distributed 
+with an (annualized) mean of 
+and volatility of .
+
+
+The Black-Scholes Model
+What size return is needed for the option to finish in the money?
+What is the probability of realizing such a return?
+Example.  Consider a three-month European call option on the S&P 500 with 
+an exercise price of 2875.  The current index level is 2820, the dividend yield 
+is 1%, the volatility rate is 20% and the riskless interest rate is 3%.
+
+
+The Black-Scholes Model
+If we assume that asset returns are normally distributed, then we can: 
+• Analytically compute the option’s expected payoff at expiration, and 
+• Discount the expected payoff by the riskless interest rate.
+-3          -2          -1       
+0          1          2       
+3
+
+
+The Black-Scholes Model
+The solution to this problem is called the Black-Scholes model: 
+To implement the model:  (1) Calculate the values of ଵand ଶ, (2) look up the 
+probabilities 
+ଵand 
+ଶ, and (3) calculate the option’s value.
+
+
+The Black-Scholes Model
+It’s easy to program the Black-Scholes model into Excel.  The key is to use 
+the norm.s.dist( ) function to “look up” the probabilities. 
+Calculate the option’s value using the Black-Scholes model.
+Example.  Consider a three-month European call option on the S&P 500 with 
+an exercise price of 2875.  The current index level is 2820, the dividend yield 
+is 1%, the volatility rate is 20% and the riskless interest rate is 3%.
+
+
+
+
+The Black-Scholes Model – Part 2
+Options Applications 
+Jeff Fleming
+Futures and Options
+
+
+
+
+The Black-Scholes Model
+The option value obtained using the binomial approach converges to the 
+Black-Scholes value as we increase the number of time steps.
+
+
+The Black-Scholes Model
+Note that the form of the Black-Scholes model is consistent with the 
+replicating portfolio idea (i.e., 
+).
+Also note that we can analytically compute the option deltas:
+
+
+The Black-Scholes Model
+An important limitation of the Black-Scholes model is that it is valid only for 
+European options. 
+• Analytic solutions for American option values do not exist; 
+• But we can use the binomial model to approximate American option values.
+
+
+
+
+Applying Option Valuation Models – Part 1
+Options Applications 
+Jeff Fleming
+Futures and Options
+
+
+Applying Option Valuation Models
+We can use the Black-Scholes and binomial models to value options on assets 
+other than just stocks.  We simply plug in the appropriate cost of carry rate:
+Most exchange-traded options are options on futures rather than options 
+directly on the underlying asset (e.g., options on oil futures).
+• In this case, the underlying asset is a futures contract, 
+• The cost of carry for a futures contract is zero:  the contract has no storage 
+cost, does not earn any yield, and incurs no opportunity cost of funds.
+
+
+
+
+Applying Option Valuation Models – Part 2
+Options Applications 
+Jeff Fleming
+Futures and Options
+
+
+
+
+
+
+Applying Option Valuation Models – Part 3
+Options Applications 
+Jeff Fleming
+Futures and Options
+
+
+Applying Option Valuation Models
+Using either the Black-Scholes or binomial models, the value of an option is a 
+function of six parameters: 
+The values for most of these parameters are easy to observe.
+Do we have all the parameter values needed to price the option?
+Example.  Consider an American call option on S&P 500 futures with an 
+exercise price of 2825.  The current futures price is 2800.50, the option 
+expires in 164 days and the riskless interest rate is 2.4962%
+
+
+Implied vs. Historical Volatility
+The main unknown is , the (constant) volatility from now until expiration.  
+• If we all agree on { , , , , }, then quoting
+is equivalent to quoting .
+Concept Check 5.1
+We used 
+and obtained an option value of $63.52.
+• The market price of the option is $78.
+• The market must’ve used a different 
+than we did! 
+
+
+Implied vs. Historical Volatility
+One way to estimate the 
+volatility rate is to calculate 
+the standard deviation of 
+past returns (i.e., the 
+historical volatility). 
+Based on this information, 
+the annualized volatility 
+(standard deviation) is
+
+
+Implied vs. Historical Volatility
+Concept Check 5.1
+Using 
+, we obtain an option value of $75.14.
+• The market price of the option is $78.
+We can increase the amount of information in our volatility estimate by using 
+more datapoints. 
+Would we get a “better” estimate by using a year of data?  two years?
+
+
+Implied vs. Historical Volatility
+Historical volatility does not necessarily reflect current market conditions.  If 
+volatility changes over time, past returns may not be so relevant.
+The implied volatility is the volatility rate that when used in our option pricing 
+model generates the option’s market price. 
+Concept Check 5.1
+If we use 
+, we obtain an option value of $78 (the market price).
+
+
+
+
+What does the implied volatility represent?
+
+
+CBOE Volatility Index
+The CBOE Volatility Index (VIX) is a real-time measure of market expectations 
+regarding stock market volatility.  
+• VIX was introduced in 1993, and 
+• Is frequently cited in the financial press.
+
+
+CBOE Volatility Index
+The original design was to construct the index as a weighted average of eight 
+implied volatilities from S&P 100 options: 
+• Nearby and second nearby at-the-money calls and puts, 
+• Weighted to represent the implied volatility for a 30-day, at-the-money option.
+In 2003, the CBOE changed the methodology to use S&P 500 options, a more 
+complex weighting scheme, and a broader range of strike prices.
+• CBOE then introduced futures (2004) and options (2006) on the VIX.
+• We now have volatility indexes on ETFs, individual stocks, commodities, etc.
+
+
+
+
+Applying Option Valuation Models – Part 4
+Options Applications 
+Jeff Fleming
+Futures and Options
+
+
+Implied Vol
+Asset
+Eurodollars 
+5-year treasury notes
+Euro FX 
+Treasury bonds 
+Japanese yen 
+Gold
+Nasdaq 100
+Corn
+Soybeans
+Natural gas
+Crude oil
+Implied Volatilities for Other Assets
+Suppose we calculate the implied 
+volatilities for some other assets.  
+Which assets should have the 
+highest volatility?  the lowest?
+Should a three-month and a six-
+month option on an asset have the 
+same implied volatilities?
+Implied Vol
+1.4%
+2.6%
+7.0%
+7.5%
+7.6%
+9.9%
+17.9%
+20.5%
+20.5%
+21.0%
+24.8%
+
+
+Dynamics of Option Prices
+What is the option’s value?  Why is this greater than the intrinsic value?
+How does the option’s value change if the index immediately falls to 2720?
+Example.  Consider a three-month call option on the S&P 500.  The current 
+index level is 2820 and the option’s exercise price is 2775.  The dividend yield 
+is 1%, the volatility rate is 20%, and the riskless interest rate is 3%. 
+
+
+Dynamics of Option Prices
+Recall that an option’s value depends on six parameters:
+•
+and 
+determine the option’s intrinsic value, 
+•
+and 
+(and ) impact the asset’s growth rate, and  
+•
+(and ) influences the range of possible option payoffs.  
+
+
+Dynamics of Option Prices
+The value of a put option depends on the same six parameters as a call option.
+For both calls and puts, the option value converges to the lower price bound as 
+and to the intrinsic value 
+. 
+
+
+Zero-cost Collars Revisited
+Suppose XYZ is offered the following deal.  For zero upfront cost, a dealer 
+will provide a price collar that caps the price at $96 and sets a floor at $70.
+•
+Is this a fair deal?
+•
+What should the floor be in order to make this a fair deal?
+Example.  XYZ will buy oil in a year.  It can cap its purchase price by buying 
+a call option on oil futures with an exercise price of $96.  The current futures 
+price is $80, the volatility rate is 20% and the riskless interest rate is 4%.
+
+
+
+
+Applying Option Valuation Models – Part 5
+Options Applications 
+Jeff Fleming
+Futures and Options
+
+
+Zero-cost Collars Revisited
+Suppose instead that the collar has a cap at $90.  Where should the floor  
+be in order to make this a fair deal?
+Suppose instead that the collar has a cap at $80.  Where should the floor  
+be in order to make this a fair deal?  What is XYZ’s hedged purchase price?
+
+
+
+
+Managing a Dealer’s Book
+Options Applications 
+Jeff Fleming
+Futures and Options
+
+
+Managing a Dealer’s Book
+A market maker or dealer, in the course of doing business, accumulates a 
+portfolio of positions that is exposed to various risks: 
+The most obvious risk is that the asset price changes, i.e., market risk.
+Example.  ABC Trading is a futures option market maker.  Near the end of 
+today’s trading, ABC holds the following portfolio: 
+Quantity
+Options
+Time
+Price
+Delta
+150
+X = 45 Calls
+2/12
+5.325
+0.852
+225
+X = 55 Calls
+3/12
+0.828
+0.238
+200
+X = 50 Puts
+3/12
+2.455
+0.468
+The current three-month futures price is 50, = 6%, and 
+= 25%.
+
+
+Managing a Dealer’s Book
+What is the market risk of ABC’s inventory position?
+A dealer is typically interested in profiting from volume, not in speculating on 
+market moves.  He needs to measure his exposures and manage them.  
+
+
+Managing a Dealer’s Book
+A portfolio’s exposure to a given risk is simply the quantity-weighted exposure 
+of each of the portfolio’s components: 
+What is the market risk of ABC’s portfolio?
+How could ABC hedge the market risk of its portfolio?
+
+
+Managing a Dealer’s Book
+How could ABC create a delta-neutral position by trading three-month, at-
+the-money call options (
+, 
+)?
+
+
+Managing a Dealer’s Book
+Note that these hedges are imperfect because 
+they are delta neutral only at F = 50.
+
+
+
+
+Real Options – Part 1
+Options Applications 
+Jeff Fleming
+Futures and Options
+
+
+Real Options
+A real option is the flexibility to change the course of an investment project as 
+conditions change and/or new information comes available.
+• An example is an abandonment option.  When a project starts to become 
+unprofitable, the firm can terminate it and realize some liquidation value.
+Example.  Air Jordan is a start-up airline.  The airline requires an initial 
+investment of $2.1b.  After one year, the value of all future cash flows will be 
+either $3.2b (60% chance) or $1.25b.
+
+
+Real Options
+So far, this is just a simple investment project (i.e., there’s no option).  But let’s 
+begin by considering how we would ordinarily evaluate such a project. 
+To calculate the NPV, we need to find the required return on a “comparable” 
+security.  Suppose we find another airline stock that’s priced to earn ௌ
+∗
+.
+What determines whether this security is a valid “comparable”?
+Assuming ௌ
+∗
+is valid, what is the NPV of the Air Jordan project?
+
+
+An Example: Abandonment Option
+Once we incorporate flexibility into the project (e.g., the abandonment option), 
+the comparable security is no longer relevant. 
+What are the possible values of the project after one year?
+Can we calculate the project’s NPV using the discount rate of 1.21?  If not, 
+would you guess that the relevant discount rate is higher or lower than 1.21?
+Example.  Suppose that Air Jordan will have the opportunity to sell its planes 
+for $1.75b in one year if demand for its new air service turns out to be low.  
+The riskless interest rate is ∗
+.
+
+
+An Example: Abandonment Option
+Alternatively, we can view the project as an option.  And we can value it using 
+standard option valuation techniques.
+What probability and discount rate should we use?
+What is the value of Air Jordan including the abandonment option?
+
+
+An Example: Abandonment Option
+The option valuation approach implies that we can “replicate” the project by 
+holding 
+shares of the asset and 
+in riskless bonds.
+How would you verify that this is the “replicating” portfolio?
+Can we really trade this “replicating” portfolio?  
+•
+Does this invalidate the option valuation approach?
+
+
+An Example: Abandonment Option
+The cost of forming the “replicating” portfolio is $2.2469b.  Of this amount: 
+• $1.4872b (or 66.19%) is invested in the asset (i.e., the base project), and
+• $0.7597b (or 33.81%) is invested in riskless bonds.
+Therefore, the required rate of return on the portfolio is
+How would you interpret this rate of return?  What is the value of the project 
+(including the option) if we discount its expected cash flows by 1.166%?
+
+
+An Example: Abandonment Option
+The benefit of the option valuation approach becomes more apparent for more 
+complex (and more realistic) situations. 
+Use a three-step binomial tree to value the Air Jordan project.
+Example.  Suppose that Air Jordan’s value without the option is $2.0b.  The 
+value changes over time with a volatility of 47% and the firm can sell its planes 
+anytime during the next three years for $1.75b.  The riskless rate is ∗
+.
+
+
+
+
+Real Options – Part 2
+Options Applications 
+Jeff Fleming
+Futures and Options
+
+
+An Example: Abandonment Option
+Note that the option delta (i.e., the project’s risk) changes constantly over the 
+life of the option as the likelihood of exercising managerial flexibility changes.
+Could we value this project using ordinary NPV analysis?
+
+
+Implications for Project Valuation
+A real option allows management to exercise flexibility during the course of a 
+project as conditions change and/or new information becomes available. 
+This flexibility may arise in a variety of forms:
+• Abandonment option.  Sell the planes if demand turns out to be low.
+• Option to expand.  The opportunity to make follow-on investments.
+• Strategic option.  Execute a test-phase in order to evaluate a project.
+• Timing option.  Start and/or stop mining as gold prices fluctuate.
+• Guarantee.  Receive a loan guarantee from our parent company. 
+
+
+Implications for Project Valuation
+It is important to recognize real options because they only increase a project’s 
+value (i.e., take advantage of good fortune or make the best of bad luck).
+In our airline example, how does the flexibility alter the project cash flows?
+Using NPV analysis to value real options is incorrect.  It cannot capture how 
+risk changes over the life of the project as the prospect of exercising changes.
+In contrast, it is relatively straightforward (in theory) to value real options using 
+standard option valuation techniques.
+
+
+
+
+Other Real Options Examples – Part 1
+Options Applications 
+Jeff Fleming
+Futures and Options
+
+
+Option to Expand
+Investing in a project can often create opportunities to invest in other 
+potentially more profitable projects in the future.
+What are the NPVs of Q1 and Q2?  Should we invest in the Q-project?
+Example.  The Q-project is a two-part project.  Q1 costs $600 and its expected 
+cash flows are $100/year forever.  In two years, we can follow up with Q2 
+which costs $1200 and has expected cash flows of $200/year.  The Q-project’s 
+cost of capital is 20%, its volatility rate is 50%, and the riskless rate is 8%.
+
+
+
+
+Other Real Options Examples – Part 2
+Options Applications 
+Jeff Fleming
+Futures and Options
+
+
+Option to Expand
+NPV analysis misses that we don’t have to invest in Q2.  We have a call option 
+– if Q2 becomes +NPV in two years, only then will we invest $1200 to do it. 
+What is the current value of Q2?
+Use the Black-Scholes model to value the option on Q2.  What is the value 
+of the Q1/Q2 combination? 
+
+
+Timing Option
+Some firms have flexibility to alter their production or consumption decisions 
+as input or output prices vary over time. 
+If production begins today, what is the value of the project?
+Example.  OPEK Corp. has discovered a new oil field.  For a one-time cost of 
+$5500, the field produces 10 bbls/yr forever.  The current oil price is $60/bbl, 
+but each year it can increase by 25% (4/9 chance) or decrease by 20%.  The 
+cost of capital is 10% and the riskless interest rate is ∗=1.05.
+
+
+Timing Option
+How does the value of the cash flows change with the price of oil?
+Suppose OPEK has a lease on the oil field that expires in one year unless the 
+firm begins production.  Assume the decision to begin projection is irreversible.
+When should the firm begin production? 
+
+
+Timing Option
+Suppose OPEK’s lease expires in two years rather than one.  Development 
+costs are $5500 if production begins after year 1 and $5800 if after year 2. 
+How should we approach valuing this?
+
+
+Timing Option
+What is the value of the option to defer production?
+How much should OPEK be willing to pay for the second year of the lease? 
+When should OPEK begin production?
+
+

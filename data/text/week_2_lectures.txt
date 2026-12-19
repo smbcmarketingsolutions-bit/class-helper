@@ -1,0 +1,576 @@
+Forward and Futures Prices
+Forward, Futures and Swap Prices 
+Jeff Fleming
+Futures and Options
+
+
+Forward and Futures Prices
+The prices for forward and futures contracts, like those for any asset, are 
+determined by supply and demand.
+Forward and futures prices must also be related to the price of the underlying 
+asset, otherwise arbitrage opportunities would exist.
+
+
+Consider the differences between buying the S&P 500 index portfolio and 
+buying a forward contract on the S&P 500.
+Buying forward creates the same risky exposure to asset price as buying spot.
+The only differences in the two positions are due to:
+• The time value of money,
+• Any dividends (or other income) received from holding the asset, and 
+• Any storage costs associated with physical ownership.
+Forward and Futures Prices
+
+
+After accounting for the cash flow differences, we can determine what 
+the forward price should be relative to the spot price.  
+Forward and Futures Prices
+Consider the differences between buying the S&P 500 index portfolio and 
+buying a forward contract on the S&P 500.
+
+
+
+
+No-arbitrage Conditions
+Forward and Futures Prices  
+Jeff Fleming
+Futures and Options
+
+
+No-arbitrage Conditions
+We can form a synthetic forward contract by buying the spot asset, carrying 
+it to delivery, and borrowing funds to finance the position. 
+Example.  Consider a six-month forward contract on corn.  The current spot 
+price of corn is $4.18/bu., the cost of storing corn is $0.10/bu. per month 
+(paid in advance), and the riskless interest rate is 5%.
+Suppose you buy the forward contract.  What are your cash flows?
+
+
+The cost of forming the synthetic forward contract is 
+where PVS is the present value of storage costs (e.g., warehouse rental, 
+spoilage, insurance, etc.)  
+Suppose instead that you buy corn and hold it for six months.  What are 
+your cash flows?  What if you finance the position by borrowing funds?
+No-arbitrage Conditions
+
+
+Intuitively, we could re-write the cost of the synthetic as
+Suppose instead that you buy corn and hold it for six months.  What are 
+your cash flows?  What if you finance the position by borrowing funds?
+No-arbitrage Conditions
+
+
+No-arbitrage Conditions
+The price of a forward contract must be less than or equal to the cost of 
+forming a synthetic forward contract, 
+otherwise costless arbitrage profits could be earned.
+Could you earn costless arbitrage profits?  How?
+Example.  Suppose the current price of a six-month forward contract on 
+corn is $5.02.  The current spot price is $4.18, the riskless interest rate is 
+5%, and the cost of storing corn is $0.10/bu. per month (paid in advance).
+
+
+No-arbitrage Conditions
+Costless arbitrage means:
+• The upfront cost is zero, and
+• The profits are riskless (i.e., you are guaranteed not to lose money). 
+If costless arbitrage is possible, then arbitrage trading can continue until  
+prices change and the profits disappear. 
+
+
+We will assume that at least some market participants can borrow at the 
+riskless interest rate.  We usually estimate this using LIBOR or the Overnight 
+Indexed Swap (OIS) rate.  See the Hull book for a discussion. 
+Whose carrying costs matter?
+No-arbitrage Conditions
+
+
+
+
+The Cost of Carry Model
+Forward and Futures Prices 
+Jeff Fleming
+Futures and Options
+
+
+The Cost of Carry Model
+We have shown that for physical commodities
+The intuition is that the forward price cannot be greater than the cost of buying 
+spot and carrying it to delivery.  This idea is called the cost of carry model.
+• The cost of carry model is strictly valid only for forward contracts, but
+• Under certain conditions, forward and futures prices should be the same.
+
+
+The Cost of Carry Model
+The difference between F and S is called the basis.  According to the cost of 
+carry model, the size of the basis depends on the asset’s carrying costs.
+Recall that the spot price of corn is $4.18, storage costs are $0.10/month, 
+and the riskless interest rate is 5%.
+• What is the basis for a six-month forward contract on corn?  Why isn’t 
+the basis equal to zero?
+• What happens to the basis when the riskless interest rate increases to 
+say 10%?  Why?
+
+
+The Cost of Carry Model
+So far we’ve been focusing on physical commodities: 
+For financial assets, the idea is the same but the carrying costs are different:
+• We still incur the cost of funds, but
+• There are no costs of physical storage, and 
+• We may receive some form of yield from holding the asset (e.g., dividends).
+
+
+Cost of Carry Model: Stocks and Bonds
+The cost of carry model for an asset that pays a known cash income during 
+the forward period (e.g., dividends, coupon payments) is  
+where PVI is the present value of the income stream.
+How would you create a synthetic forward contract?
+Example.  Consider a four-month forward contract on ABC stock.  The 
+current stock price is $30, the stock will pay a dividend of $0.45 in three 
+months, and the riskless interest rate is 5%.
+
+
+Cost of Carry Model: Stocks and Bonds
+We can create a synthetic forward contract by moving the income stream 
+using riskless borrowing. 
+How much does it cost to create a four-month forward contract on ABC?
+― What is the effect of the dividend on the cost?  Why?
+― Can the cost of the synthetic ever be less than the spot price? 
+
+
+Does the forward price satisfy the cost of carry model?
+Cost of Carry Model: Stocks and Bonds
+Example.  Suppose the current price of a four-month forward contract on 
+ABC is $30.25.  The current stock price is $30, the stock will pay a dividend 
+of $0.45 in three months, and the riskless interest rate is 5%.  
+
+
+How could you earn costless arbitrage profits?
+Cost of Carry Model: Stocks and Bonds
+
+
+Cost of Carry Model: Stocks and Bonds
+If dividends are paid as a percentage yield (rather than a fixed dollar amount), 
+then the cost of carry model can be written as
+where y is the average annual yield expressed with continuous compounding.
+Suppose the S&P 500 index level is 2793.84, the index dividend yield is 
+2%, and the riskless interest rate is 2.74%.
+― What should be the 346-day futures price?
+
+
+Cost of Carry Model: Currencies
+For currencies, the carrying costs are similar to those for stocks and bonds but 
+now the yield comes from earning the foreign cost of funds.
+The cost of carry model for currency prices stated in U.S. dollars is 
+which often goes by another name, covered interest rate parity.
+
+
+Does the forward price satisfy the cost of carry model?
+Cost of Carry Model: Currencies
+Example.  Suppose the five-month forward price of Canadian dollars is 
+$0.81.  The current spot price is $0.80, the riskless interest rate in the U.S. 
+is 5%, and the Canadian riskless interest rate is 3%.  
+
+
+How could you earn costless arbitrage profits?
+Are the carrying costs positive or negative?
+Cost of Carry Model: Currencies
+
+
+Reverse Arbitrage and Convenience Yield
+Forward and Futures Prices 
+Jeff Fleming
+Futures and Options
+
+
+Reverse Arbitrage and Convenience Yield
+If the underlying asset can be sold short (or is owned for investment purposes), 
+then the forward price cannot be less than the cost of the synthetic forward,
+otherwise reverse arbitrage profits could be earned.
+Example.  Suppose the current price of a four-month forward contract on 
+ABC is $29.75.  The current stock price is $30, the stock will pay a dividend 
+of $0.45 in three months, and the riskless interest rate is 5%.
+
+
+How could you earn costless arbitrage profits?
+Reverse Arbitrage and Convenience Yield
+
+
+Reverse Arbitrage and Convenience Yield
+Note that the reverse arbitrage is possible (even without short selling) as long 
+as there are investors who own the asset for investment purposes.
+Suppose you already own ABC because you think it is a good investment.  
+What would you do if you observe the prices described in our example?
+
+
+Reverse Arbitrage and Convenience Yield
+In markets where reverse arbitrage is possible (i.e., financial markets), the 
+cost of carry model must hold as an equality,
+Most physical commodities (except gold, silver, etc.) are held for consumption 
+or production purposes rather than as investments.  In this case, 
+• Reverse arbitrage is not possible, and 
+• The cost of carry model only implies an upper bound on the forward price, 
+
+
+Does the forward price satisfy the cost of carry model?
+How could you earn arbitrage profits if F > 63.06?
+Reverse Arbitrage and Convenience Yield
+Example.  Suppose the current price of oil is $60.00/bbl., the riskless 
+interest rate is 5%, and the cost of storing oil is $0.25/bbl. per month (in 
+present value).  The six-month forward price of oil is $62.00/bbl.  
+What if F = 62.00?
+
+
+Reverse Arbitrage and Convenience Yield
+Owners of the commodity aren’t willing to sell spot and buy forward contracts 
+because forward contracts cannot be consumed.  
+In this case, we sometimes write the cost of carry model as 
+where CY is called the convenience yield associated with physical ownership.
+What is the convenience yield in our example?
+
+
+We can summarize our results by writing a generalized version of the cost of 
+carry model: 
+Intuition:  The current forward (or futures) price must equal the current spot 
+price plus the cost of carrying the underlying asset to delivery.
+Special cases:
+Generalized Cost of Carry Model
+• Stocks/bonds
+
+
+We can summarize our results by writing a generalized version of the cost of 
+carry model: 
+Intuition:  The current forward (or futures) price must equal the current spot 
+price plus the cost of carrying the underlying asset to delivery.
+Special cases:
+Generalized Cost of Carry Model
+• Currencies
+
+
+• Precious
+Commodities
+We can summarize our results by writing a generalized version of the cost of 
+carry model: 
+Intuition:  The current forward (or futures) price must equal the current spot 
+price plus the cost of carrying the underlying asset to delivery.
+Special cases:
+Generalized Cost of Carry Model
+
+
+• Non-precious
+Commodities
+We can summarize our results by writing a generalized version of the cost of 
+carry model: 
+Intuition:  The current forward (or futures) price must equal the current spot 
+price plus the cost of carrying the underlying asset to delivery.
+Special cases:
+Generalized Cost of Carry Model
+
+
+
+
+Cost of Carry Model:  Applications – Part 1
+Forward, Futures and Swap Prices 
+Jeff Fleming
+Futures and Options
+
+
+It is often convenient to write the cost of carry model with the carrying costs 
+expressed as an annualized and continuously compounded rate ( ):
+Cost of carry rates for different assets
+Physical commodity
+Stocks and bonds
+Foreign currency
+୙ୗ
+୤୭୰ୣ୧୥୬
+Cost of Carry Model: Applications
+
+
+What should be the forward price?
+What would you do if the actual forward price is say 1365.00?
+Cost of Carry Model: Applications
+Example.  Consider a four-month forward contract on gold.  The spot price of 
+gold is $1325.00/oz., the riskless interest rate is 5% and storage costs are 
+incurred at the rate of 3% (continuously compounded and annualized).  
+
+
+Cost of Carry Model: Applications
+Let’s consider some actual futures prices: 
+The Mar S&P 500 futures contract expires in 73 days.  The riskless interest 
+rate is 2.1632%.  Assume that the S&P 500 dividend yield is 2.5%
+What is the asset’s cost of carry rate?
+
+
+
+
+Cost of Carry Model:  Applications – Part 2
+Forward, Futures and Swap Prices 
+Jeff Fleming
+Futures and Options
+
+
+Concept Check 2.1
+If we assume that y = 2.5%, then we have:
+.଴ଶଵ଺ଷଶି.଴ଶହ଻ଷ/ଷ଺ହ
+We can use the actual futures price (2796.75) to solve for the implied 
+dividend yield:
+ଶ଻ଽ଺.଻ହ
+ଶ଻ଽଷ.଼ସ
+ଷ଺ହ
+଻ଷ
+
+
+Implied Carrying Costs
+Given the observed spot and futures prices, we can use the cost of carry 
+model to calculate the implied cost of carry rate.
+Let’s calculate the implied dividend yields for the other S&P 500 futures 
+contracts in Concept Check 2.1.
+୎ୟ୬ ୲୭ ୎୳୬
+ଶ଼଴଴.ହ଴
+ଶ଻ଽଷ.଼ସ
+ଷ଺ହ
+ଵ଺ସ
+୎ୟ୬ ୲୭ ୗୣ୮
+ଶ଼଴଻.଻ହ
+ଶ଻ଽଷ.଼ସ
+ଷ଺ହ
+ଶସ଼
+୎ୟ୬ ୲୭ ୈୣୡ
+ଶ଼ଵସ.଻ହ
+ଶ଻ଽଷ.଼ସ
+ଷ଺ହ
+ଷସ଺
+• Does it make sense that all these yields are approximately the same?
+
+
+Implied Carrying Costs
+Consider the DJIA and Nasdaq 100 futures prices from Concept Check 2.1.
+What is the implied dividend yield for the DJIA?
+ଶସଽଶ
+ଶସଽଵଽ.଺଺
+ଷ଺ହ
+଻ଷ
+As we would expect, the implied dividend yield for the Nasdaq is lower than 
+those for the DJIA and S&P 500:
+଻ଷ଴ଵ.ହ଴
+଻ଶ଼ଶ.଺଴
+ଷ଺ହ
+଻ଷ
+
+
+
+
+Cost of Carry Model:  Applications – Part 3
+Forward, Futures and Swap Prices 
+Jeff Fleming
+Futures and Options
+
+
+Concept Check 2.2
+If we assume that ୑ୣ୶୧ୡ୭= 4%, then we have:
+.଴ଶଵ଺ଷଶି.଴ସ଻ଵ/ଷ଺ହ
+We can use the actual futures price (.05226) to solve for the implied riskless 
+interest rate in Mexico:
+୑ୣ୶୧ୡ୭
+.଴ହଶଶ଺
+.଴ହଶ଼ଷ
+ଷ଺ହ
+଻ଵ
+Why is the futures price less than the spot price?
+
+
+Concept Check 2.2
+The spot price of Japanese yen is $0.90092 (per 100) and the March futures 
+price is $0.90250.  What is the implied riskless interest rate in Japan?
+୎ୟ୮ୟ୬
+.ଽ଴ଶହ଴
+.ଽ଴଴ଽଶ
+ଷ଺ହ
+଻ଵ
+As we would expect, the implied riskless interest rate for Canada falls in 
+between the implied rates for Mexico and Japan:
+େୟ୬ୟ
+.଻଺ଷଵ଴
+.଻଺ଶହସ
+ଷ଺ହ
+଻ଵ
+
+
+Physical Commodities
+Recall that the cost of carry model for (non-precious) physical commodities 
+implies only an upper bound on the forward or futures price: 
+As a result, we generally cannot infer much about the implied cost of carry 
+rates for physical commodities.
+
+
+Physical Commodities
+Suppose the spot price of oil is $75.  What is the cost of carry until March?  
+until June?
+
+
+
+
+Cost of Carry Model:  Applications – Part 4
+Forward, Futures and Swap Prices 
+Jeff Fleming
+Futures and Options
+
+
+Concept Check 2.3
+Treasury futures are interesting because the underlying bond typically doesn’t 
+exist.  How many 15-year 6% coupon bonds are there?
+• The short can deliver any eligible bond.  The long then pays a price equal 
+to the value of that bond relative to the value of the hypothetical underlying.
+• The hypothetical underlying bond pays 6% semiannual coupons (i.e., 
+).
+
+
+Concept Check 2.3
+If we assume the spot bond price is $100,000, then we have:
+.଴ଶସଽ଺ଶି.଴ହଽଵଵ଻ସ/ଷ଺ହ
+We can use the actual futures price ($144,250) to solve for the implied spot 
+bond price:ି
+(.଴ଶସଽ଺ଶି.଴ହଽଵ)ଵ଻ସ/ଷ଺ହ
+Does it make sense that the implied spot price is greater than par value?
+
+
+Fair Value
+Instead of calculating an implied cost of carry rate, we can use the actual cost 
+of carry rate along with the forward price to calculate an implied spot price.
+Calculate the implied spot price for the 5-year treasury note.ି
+(.଴ଶସଽ଺ଶି.଴ହଽଵ)ଵ଻ସ/ଷ଺ହ
+As we would expect, the implied spot price for the 10-year note is in between 
+the implied spot prices for the 5-year note and the 15-year bond:ି
+(.଴ଶସଽ଺ଶି.଴ହଽଵ)ଵ଻ସ/ଷ଺ହ
+
+
+Fair Value
+Traders and the financial press often use stock index futures prices to gauge 
+the level of the stock market.
+How do you think “fair value” is calculated?
+
+
+Fair Value
+A “fair value” calculation might be especially relevant when the futures market 
+is open (i.e., overnight trading) but the spot market is not.
+
+
+
+
+Cost of Carry Model: Implications for Prices
+Forward, Futures and Swap Prices 
+Jeff Fleming
+Futures and Options
+
+
+The Forward Curve
+The relation between the spot price and forward prices for different delivery 
+dates is called the forward curve (or the term structure of futures prices).
+• We can infer the shape of the forward curve using the cost of carry model.
+
+
+Why is the March S&P 500 futures price higher than the spot index 
+level?  Why is the June futures price even higher?
+Should the forward curve always be upward sloping?
+• What should be the shape for bonds?
+• What should be the shape for currencies?
+• What should be the shape for physical commodities?
+The Forward Curve
+
+
+Convergence of the Basis
+The cost of carry model implies that the futures and spot prices should 
+converge over time as the cost of carrying to delivery decreases.
+What should be the price of a Dec futures contract on gold?
+On July 1, what should be the Dec futures price if the spot price is now 
+$1500?  What if the spot price is now $900?
+Example.  Suppose today is January 1.  The spot price of gold is $1200/oz. 
+and the cost of carrying gold is $5.00 per month. 
+
+
+Convergence of the Basis
+What should be the basis at expiration?
+
+
+Link Between Pricing and Hedging
+Derivatives dealers implicitly use the cost of carry model when they hedge the 
+risk associated with their inventory positions. 
+If the dealer sells forward, how would he hedge the position?
+Example.  A customer calls DealsRUs wanting a 37-day forward contract 
+on jet fuel.  The current price of jet fuel is $450/mt, the dealer’s storage 
+costs are $10/mt (paid in advance), and the riskless interest rate is 6%.
+
+
+Link Between Pricing and Hedging
+What price should the dealer charge for the forward contract?
+This behavior underscores the important link between the pricing and hedging 
+of a derivative security.
+
+
+
+
+Swaps
+Forward, Futures and Swap Prices 
+Jeff Fleming
+Futures and Options
+
+
+Plain Vanilla Swaps
+A swap is an agreement to exchange periodic payments based on the price of 
+some underlying asset (e.g., commodity prices, interest rates, currency rates).
+A plain vanilla swap is a simple exchange of fixed for floating payments.
+At Origination
+• Negotiate terms of transaction
+(notional volume, reference prices, swap dates and duration)
+• No exchange of cash flows
+On Each Settlement Date
+• Service payments are exchanged
+
+
+A Commodity Swap
+Diagram the swap.
+How would the producer’s first quarter cash flow differ if it sells a forward 
+contract at $76 instead of entering the swap?  Why enter the swap?
+Example.  An oil producer and a refiner enter a swap through a dealer.  The 
+swap is for one year with quarterly payments.  The producer receives a fixed 
+price of $76 and pays a floating price (the end-of quarter nearby NYMEX 
+futures price).  The refiner pays $76.50 fixed and receives floating.
+
+
+A Commodity Swap
+A plain vanilla swap is a similar to a series of forward contracts, but
+• Swap payments are cash only (no physicals), 
+• Agreement is for multiple periods, and
+• Fixed price is set throughout the duration of the agreement.
+What is the producer’s net selling price of oil if the first quarter floating price 
+turns out to be $80?  What if the floating price is $70?
+What is the refiner’s net purchase price?
+
+
+Comparison to Forward Contracts
+A swap is equivalent to a series of cash-settled forward contracts that each 
+have the same delivery price.  We can use this to price and/or hedge a swap.
+How could the producer replicate the first swap payment using oil forward 
+contracts? 
+Example.  Consider the oil producer’s swap.  Suppose the forward prices 
+corresponding to each of the swap dates are 72.05, 74.40, 76.65 and 78.75. 
+The riskless interest rates are 5.9%, 6.2%, 6.4% and 6.5% (simple interest).
+
+
+Comparison to Forward Contracts
+How could the producer replicate the last swap payment using oil forward 
+contracts? 
+
+
+Valuing a Swap
+If the swap payment for a given date is greater (less) than the corresponding 
+forward price, the payment has positive (negative) value to the producer.
+
+
+Valuing a Swap
+Since there’s no exchange of payments at origination, the fixed payment (
+) 
+must be set so the total value of the swap is zero.
+Determine the fixed price for the swap in our example.
+How would the fixed price change if the 1Q forward price is actually 74.00? 
+
+

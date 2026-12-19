@@ -34,7 +34,7 @@ TEMPLATE_DIR = APP_DIR / "templates"
 BASE_URL = os.environ.get("BRIGHTO_BASE_URL", "https://llm.brighto.io")
 SOLVE_MODEL = os.environ.get("SOLVE_MODEL", "qwen4-35b-a3b")
 CHECK_MODEL = os.environ.get("CHECK_MODEL", "deepseek-v4.1-flash-fast")
-MAX_GUIDE_CHARS = int(os.environ.get("MAX_GUIDE_CHARS", "150000"))
+MAX_GUIDE_CHARS = int(os.environ.get("MAX_GUIDE_CHARS", "400000"))
 
 GUIDES: str | None = None
 

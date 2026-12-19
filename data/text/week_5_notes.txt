@@ -1,0 +1,233 @@
+Dynamic Option Replication
+Options Applications
+===== IMAGE =====
+The Black-Scholes Model
+Example. Consider a three-month European call option on the S&P 500 with an exercise price of 2875. The current index level is 2820, the dividend yield is 1%, the volatility rate is 20% and the riskless interest rate is 3%.
+★ What size return is needed for the option to finish in the money?
+ln(2875/2820) - μ
+σ
+===== IMAGE =====
+The Black-Scholes Model
+The solution to this problem is called the Black-Scholes model:
+C = Se^(b-r)T N(d_1) - Xe^(-rT) N(d_2)
+P = Xe^(-rT) N(-d_2) - Se^(b-r)T N(-d_1)
+where
+N() = Standard normal distribution function
+d_1 = [ln(S/X) + (b + 1/2 σ^2)T] / σ√T
+d_2 = d_1 - σ√T
+
+The Black-Scholes Model
+
+The solution to this problem is called the Black-Scholes model:
+C = Se^(b-r)T N(d_1) - Xe^(-rT) N(d_2)
+P = Xe^(-rT) N(-d_2) - Se^(b-r)T N(-d_1)
+
+where
+N() = Standard normal distribution function
+d_1 = [ln(S/X) + (b + 1/2 σ^2)T] / σ√T
+d_2 = d_1 - σ√T
+
+To implement the model: (1) Calculate the values of d_1 and d_2, (2) look up the probabilities N(d_1) and N(d_2), and (3) calculate the option's value.
+===== IMAGE =====
+The Black-Scholes Model
+
+It's easy to program the Black-Scholes model into Excel. The key is to use the norm.s.dist( ) function to "look up" the probabilities.
+
+Example. Consider a three-month European call option on the S&P 500 with an exercise price of 2875. The current index level is 2820, the dividend yield is 1%, the volatility rate is 20% and the riskless interest rate is 3%.
+
+★ Calculate the option's value using the Black-Scholes model.
+===== IMAGE =====
+Black-Scholes model
+c = Se^(b-r)T N(d_1) - Xe^(-rT) N(d_2)
+p = Xe^(-rT) N(-d_2) - Se^(b-r)T N(-d_1)
+
+Input parameters
+S 2820.00
+X 2875.00
+r 0.0300
+b 0.0200
+σ 0.2000
+T 0.2500
+
+d1 -0.09316
+d2 -0.19316
+
+N(d1) 0.46289
+N(d2) 0.42342
+
+Call value 93.86
+Call delta 0.462
+
+Put value 134.42
+Put delta -0.536
+
+The Black-Scholes Model – Part 2
+Options Applications
+===== IMAGE =====
+The Black-Scholes Model
+The option value obtained using the binomial approach converges to the Black-Scholes value as we increase the number of time steps.
+Call Value
+$125
+$115
+$105
+$95
+$85
+$75
+1 2 3 4 5 6 7 8 9 10 20 50 200 BS
+Time Steps
+===== IMAGE =====
+The Black-Scholes Model
+Note that the form of the Black-Scholes model is consistent with the replicating portfolio idea (i.e., C = ΔS + B).
+C = S[e^(b-r)T N(d1)] - Xe^(-rT) N(d2)
+P = Xe^(-rT) N(-d2) - S[e^(b-r)T N(-d1)]
+Δ ≥ 0   B < 0
+Δ ≤ 0   B > 0
+
+Black-Scholes model
+c = Se^(-b*rT) N(d1) - Xe^(-rT) N(d2)
+p = Xe^(-rT) N(-d2) - Se^(-b*rT) N(-d1)
+
+Input parameters
+S       2820.00
+X       2875.00
+r       0.0300
+b       0.0200
+σ       0.2000
+T       0.2500
+
+d1      -0.09316
+d2      -0.19316
+N(d1)   0.46289
+N(d2)   0.42342
+
+Call value    93.86
+Call delta    0.462
+
+Put value     134.42
+Put delta     -0.536
+===== IMAGE =====
+The Black-Scholes Model
+
+An important limitation of the Black-Scholes model is that it is valid only for European options.
+- Analytic solutions for American option values do not exist;
+- But we can use the binomial model to approximate American option values.
+===== IMAGE =====
+Dynamic Option Replication
+
+Recall that underlying our valuation approach is the idea that we can replicate an option by investing in Δ shares of the asset and B riskless bonds.
+
+Let's see how this works when we have a multi-step binomial tree.
+
+Example. Consider a three-month European call option on the S&P 500 with an exercise price of 2875. The current index level is 2820, the dividend yield is 1%, the volatility rate is 20% and the riskless interest rate is 3%
+
+Applying Option Valuation Models – Part 1
+Options Applications
+===== IMAGE =====
+Applying Option Valuation Models
+We can use the Black-Scholes and binomial models to value options on assets other than just stocks. We simply plug in the appropriate cost of carry rate:
+Asset	Cost of Carry Rate
+Stocks and bonds	r - y
+Currencies	r_d - r_f
+Physical commodities	r + s
+Forward or futures contracts	0
+Most exchange-traded options are options on futures rather than options directly on the underlying asset (e.g., options on oil futures).
+• In this case, the underlying asset is a futures contract,
+• The cost of carry for a futures contract is zero: the contract has no storage cost, does not earn any yield, and incurs no opportunity cost of funds.
+===== IMAGE =====
+Applying Option Valuation Models -
+Part 3
+
+Dynamic Option Replication
+Holding the asset pays off $S_u$ or $S_d$ plus any dividend yield $y(dt)$:
+2820.00
+97.42
+2948.98$e^{01(.05)}$
+155.01
+2696.66$e^{01(.05)}$
+40.12
+The option delta measures the relation between the option payoff and the payoff from holding the asset:
+$\Delta = \frac{C_u - C_d}{(S_u - S_d)e^{y(dt)}}$
+===== IMAGE =====
+Dynamic Option Replication
+★ How would you replicate the S&P 500 call option?
+Buy 0.4551 shares
+Borrow $1186.02
+0.4551(2948.98)$e^{01(.05)}$ - 1186.02(1.0015)
+0.4551(2696.66)$e^{01(.05)}$ - 1186.02(1.0015)
+===== IMAGE =====
+Dynamic Option Replication
+★ How would you replicate the S&P 500 call option?
+Buy 0.4551 shares
+Borrow $1186.02
+0.4551(2948.98)$e^{01(.05)}$ - 1186.02(1.0015) = 155.01
+0.4551(2696.66)$e^{01(.05)}$ - 1186.02(1.0015) = 40.12
+
+Dynamic Option Replication
+But note that the option's delta changes throughout the tree:
+Option Value
+Stock Price
+Delta
+2820.00
+97.42 0.46
+2948.98
+155.01 0.64
+2696.66
+40.12 0.26
+3083.85
+239.33 0.84
+2820.00
+71.16 0.42
+2578.72
+9.21 0.08
+3224.90
+355.29 1.00
+2948.98
+124.09 0.66
+2696.66
+18.44 0.15
+2465.94
+0.00 0.00
+3372.39
+500.02 1.00
+3083.85
+211.62 1.00
+2820.00
+36.93 0.29
+2578.72
+0.00 0.00
+2358.09
+0.00 0.00
+3526.63
+651.63
+3224.90
+349.90
+2948.98
+73.98
+2696.66
+0.00
+2465.94
+0.00
+2254.96
+0.00
+===== IMAGE =====
+Dynamic Option Replication
+★ How would you rebalance the portfolio after the first time step if the stock price rises to 2948.98? What if the stock price falls to 2696.66?
+Buy 0.6371 shares
+Borrow $1723.63
+0.6371(3083.85)e^(.01(.05)) - 1723.63(1.0015) = 183.81
+0.6371(2820.00)e^(.01(.05)) - 1723.63(1.0015) = 59.4
+Buy 0.2566 shares
+Borrow $651.95
+0.2566(2820.00)e^(.01(.05)) - 651.95(1.0015)
+0.2566(2578.72)e^(.01(.05)) - 651.95(1.0015) = 6.33
+★ Suppose you are an options dealer who sells this option to a customer. How could you hedge the risk of your position?
+===== IMAGE =====
+The Black-Scholes Model – Part 1
+Options Applications
+
+The Black-Scholes Model
+
+Recall that with the binomial model we want to use a large number of time steps so the distribution of returns converges to a normal distribution.
+— Why don't we instead just start with this assumption?
+
+In other words, let's just assume that log asset prices are normally distributed with an (annualized) mean of b and volatility of σ.

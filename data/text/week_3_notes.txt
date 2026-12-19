@@ -1,0 +1,950 @@
+The Basics of Hedging
+Hedging with Forward and Futures Contracts
+===== IMAGE =====
+Basis Risk
+In general, we can write the payoff for a short hedge initiated at time 0 and held until time 1 as follows:
+π = S₁ + (F₀ - F₁)
+= F₀ - (F₁ - S₁)
+A hedge is said to be perfect if the asset position is deliverable against the futures contract and the hedge is held to maturity.
+===== IMAGE =====
+Basis Risk
+But most hedges are imperfect, i.e., there is a mismatch between the asset position and the futures contract with respect to time and/or deliverability.
+• Using June futures to hedge oil for delivery in May, or
+• Using NYMEX futures to hedge oil for delivery in Long Beach, CA.
+
+Based on the images provided, here is the verbatim transcription of the text, including the handwritten notes:
+
+Basis Risk
+
+When a hedge is imperfect, the hedged payoff depends on the terminal basis which is risky. This risk is called *basis risk*.
+
+Price
+Feb
+Mar
+Apr
+May
+Jun
+F
+S
+S^x
+Time to Futures Maturity
+
+===== IMAGE =====
+
+Basis Risk
+
+When a hedge is imperfect, the hedged payoff depends on the terminal basis which is risky. This risk is called *basis risk*.
+
+Price
+Feb
+Mar
+Apr
+May
+Jun
+70.90 = F
+70.40 = S
+Time to Futures Maturity
+
+===== IMAGE =====
+
+Unwinding Early
+
+Time mismatches occur when the desired contract month is not available or the hedger wants to avoid delivery under the futures contract.
+• Hedgers can use a longer-dated contract and *unwind early*.
+
+Example. Recall the refinery that plans to buy oil in May. Suppose it hedges with the June futures contract (five months) and unwinds the position in May. The current spot price is $70.40, the June futures price is $70.90 the cost of carry is $0.10 per month, and the convenience yield is zero.
+
+★ What is the refinery's hedged purchase price in May?
+
+F <= 70.40 + .10(5)
+S_may + .10(1)
+- CY
+Buy oil
+- S_may
+Buy futures
+F_may - 70.90
+-70.90
+
+Unwinding Early
+
+★ Suppose that carrying costs increase to $0.20 per month in May. Is this possible? How would this affect the refinery's hedged purchase price?
+
+= -70.90 + (F_may - S_may)
+= -70.90 + (cc(1) + CY)
+
+This form of basis risk is usually small for most financial assets. But the risk is much greater for physical commodities because F ≤ S + Carrying Costs.
+
+★ Suppose the convenience yield increases to $0.50 in May. How would this affect the refinery's hedged purchase price?
+
+===== IMAGE =====
+
+Cross Hedging
+
+Mismatches often occur between the hedger's asset position and the asset specified for delivery in the futures contract. This is called cross hedging.
+• Using NYMEX futures to hedge oil for delivery in Long Beach, CA, or
+• Using S&P 500 futures to hedge a portfolio of stocks.
+
+Example. Suppose the refinery plans to buy oil in May for delivery in Long Beach, CA. It buys NYMEX futures contracts for delivery in Cushing, OK.
+
+★ What is the refinery's hedged purchase price if the spot prices for delivery in Long Beach and in Cushing change by the same amount?
+
+===== IMAGE =====
+
+Cross Hedging
+
+F
+S
+S*_LB
+
+f_T = S_T
+
+★ What happens if the price in Long Beach goes up and the futures price goes down? Can this happen?
+
+Cross Hedging
+
+Cross hedging reduces risk as long as the futures price co-moves with the price of the asset being hedged (S*):
+
+π = F_0 - (F_1 - S*_1)
+
+The cost of carry model links F_1 to S_1 by no-arbitrage. But there is not necessarily a relation between F_1 and S*_1.
+===== IMAGE =====
+Regression-based Hedging
+Hedging with Forward and Futures Contracts
+===== IMAGE =====
+The Basics of Hedging
+
+In Week 1, we showed that futures (or forward) contracts can be used to hedge a firm's exposure to financial risk.
+
+- Now we can integrate this idea with our understanding of futures pricing.
+
+The basic idea is that to hedge an exposure to financial risk, we need to take an offsetting position in the futures (or forward) market.
+
+Regression-based Hedging
+
+For cross-hedging situations, we need to determine the number of futures contracts to trade in order to most effectively hedge our asset position.
+• The solution is called the optimal hedge ratio ($n_F^*$).
+
+Example. Suppose we want to hedge a portfolio of Citigroup bonds. Futures on the bonds are not traded so we consider hedging with T-bond futures.
+
+★ Does it make sense that hedging with T-bond futures might be effective?
+===== IMAGE =====
+Regression-based Hedging
+
+To estimate the optimal hedge ratio, we need to first estimate how well the futures price co-moves with the asset price.
+
+Change in asset price over some interval (e.g., a week)
+4
+2
+$\Delta S^*$
+0
+-2
+-4
+-4 -2 0 2 4
+$\Delta F$
+===== IMAGE =====
+Regression-based Hedging
+
+We also need to adjust for scale. So let's re-define $\Delta S^*$ as the change in total value of our asset position and $\Delta F$ the change in value of one futures contract.
+
+Bond prices - Excel
+File Home Insert Page Layout Formulas Data Review View ACROBAT Tell me what you want to do... Jeff Fleming Share
+G8 $=(\mathrm{D} 8-\mathrm{D} 7) / 100 * \$ \mathrm{F} \$ 2$
+A B C D E F G H I J K L
+1 Par value of bond portfolio 5,000,000
+2 Size of one T-bond futures contract 100,000
+3
+4 Bond Futures
+5 Date Price Price $\Delta S^*$ $\Delta F$
+6 7-Jan 96.50 104.25
+7 14-Jan 98.25 106.72 87,500.00 2,468.75
+8 21-Jan 98.00 106.31 -12,500.00 -406.25
+9 28-Jan 99.00 107.28 50,000.00 968.75
+10 4-Feb 99.50 109.06 25,000.00 1,781.25
+11 11-Feb 99.63 110.28 6,250.00 1,218.75
+12 18-Feb 100.13 110.53 25,000.00 250.00
+13 25-Feb 100.50 110.25 37,500.00 -281.25
+2,031.75
+219.25
+Data Analysis
+Analysis Tools
+F-Test Two-Sample for Variances
+Fourier Analysis
+Histogram
+Moving Average
+Random Number Generation
+Rank and Percentile
+Regression
+Sampling
+t-Test: Paired Two Sample for Means
+t-Test: Two-Sample Assuming Equal Variances
+OK
+Cancel
+Help
+
+Regression-based Hedging
+
+Regression-based Hedging
+
+Now consider the following regression:
+
+ΔS* = α₀ + α₁ΔF + ε
+
+What does our estimate of α₁ represent?
+===== IMAGE =====
+Regression-based Hedging
+
+Now consider the following regression:
+
+ΔS* = α₀ + α₁ΔF + ε
+
+We can write the profit on a hedged portfolio as
+
+π = ΔS* + n_FΔF
+===== IMAGE =====
+Regression-based Hedging
+
+Now consider the following regression:
+
+ΔS* = α₀ + α₁ΔF + ε
+
+We can write the profit on a hedged portfolio as
+
+π = ΔS* + n_FΔF
+= [α₀ + α₁ΔF + ε] + n_FΔF
+
+If we choose n*_F = -α₁:
+• The hedged portfolio is independent of changes in the futures price, and
+• By the nature of OLS regression, the portfolio's variance is minimized.
+
+Regression-based Hedging
+
+Example. Suppose we regress weekly price changes for the value of our Citigroup bond portfolio ($\Delta S_{CB}$) on weekly price changes for a T-bond futures contract ($\Delta F_{TBF}$), and we obtain the following results:
+
+$\Delta S_{CB} = \alpha_0 + 18.34\Delta F_{TBF} + \varepsilon$
+$(t = 10.38)$
+
+The regression $R^2$ is 61.42%.
+
+★ What is the optimal hedge ratio? Why?
+
+$$n_f^* = -\alpha_1$$
+$$sell\ 18.34\ TBF$$
+
+===== IMAGE =====
+
+Regression-based Hedging
+
+The regression $R^2$ measures the percentage of the total variance that is explained by the regression. Specifically, $R^2 = 1 - \sigma_\varepsilon^2/\sigma_S^2$, where
+• $\sigma_S^2$ is the variance of the unhedged position, and
+• $\sigma_\varepsilon^2$ is the variance that remains after hedging (according to the regression).
+Thus, we can use $R^2$ as a measure of hedging effectiveness.
+
+★ What is the effectiveness of hedging Citigroup bonds with T-bond futures?
+61.42%.
+
+★ Can you think of any way we might improve our hedging effectiveness?
+
+===== IMAGE =====
+
+Regression-based Hedging
+
+We can generalize the regression approach to include multiple sources of risk.
+
+We simply regress the asset price changes on price changes for futures contracts that correspond to each type of risk:
+
+$\Delta S^* = \alpha_0 + \alpha_1\Delta F_1 + \alpha_2\Delta F_2 + \dots + \alpha_n\Delta F_n + \varepsilon$
+
+The coefficient estimates for $\alpha_1, \alpha_2, \dots \alpha_n$, respectively, can be used to hedge each of the $n$ sources of risk.
+
+Regression-based Hedging
+
+Example. Suppose we expand our Citigroup bond regression to include weekly price changes for both a T-bond futures contract ($\Delta F_{TBF}$) and an S&P 500 futures contract ($\Delta F_{SPF}$), and we obtain the following results:
+
+$\Delta S_{CB} = \alpha_0 + 17.37\Delta F_{TBF} + 5.66\Delta F_{SPF} + \varepsilon$
+(t = 8.34) (t = 2.49)
+
+The regression $R^2$ is 64.09%.
+
+Sell 17.37 TBF
+Sell 5.66 SPF
+===== IMAGE =====
+The Basics of Hedging
+
+The hedge's effectiveness depends on the extent to which futures and spot prices converge over time.
+
+Price
+S
+F
+Time to Futures Maturity
+===== IMAGE =====
+Why Do Firms Hedge?
+Hedging
+
+Why Do Firms Hedge?
+
+To this point, we've examined how firms can hedge using futures contracts.
+But we haven't provided any motivation for why firms should hedge.
+
+Example. Consider a gold mining firm that plans to sell gold in three months. The firm is evaluating whether to hedge its revenues by selling gold futures.
+
+★ What is the present value of the firm's revenues?
+— Without hedging: E(S_T)e^(-r_g T)
+
+===== IMAGE =====
+Why Do Firms Hedge?
+
+To this point, we've examined how firms can hedge using futures contracts.
+But we haven't provided any motivation for why firms should hedge.
+
+Example. Consider a gold mining firm that plans to sell gold in three months. The firm is evaluating whether to hedge its revenues by selling gold futures.
+
+★ What is the present value of the firm's revenues?
+— Without hedging: E(S_T)e^(-r_g T)
+— With hedging: F_0 e^(-rT)
+
+Whether hedging adds value depends on the relation between F_0, E(S_T), and the required rate of return on the asset r_g.
+
+===== IMAGE =====
+Why Do Firms Hedge?
+
+★ Consider a speculator who adopts the following investment strategy:
+
+Position                                Time 0              Time T
+Buy gold futures                           0                 S_T - F_0
+Invest F_0 e^(-rT) in riskless bonds  -F_0 e^(-rT)              +F_0
+
+The NPV of the speculator's strategy is
+
+E(S_T)e^(-r_g T) - F_0 e^(-rT)
+
+Why Do Firms Hedge?
+
+In a world without market imperfections, hedging simply alters the firm's risk-return profile. This shouldn't affect the value of the firm.
+
+However, when there are market imperfections (e.g., taxes, contracting costs, investment constraints), hedging can increase firm value.
+
+★ Consider the impact of expected bankruptcy costs. Why does the firm care about these costs?
+===== IMAGE =====
+Probability
+Unhedged
+After Hedging
+Value of the Firm
+Hedging reduces the uncertainty of the firm's cash flows.
+Hedging can increase firm value if reducing this uncertainty lowers the costs imposed by market imperfections.
+===== IMAGE =====
+Why Do Firms Hedge?
+unhedged -> V_1 = 50% (1000) + 50% (2000)
+hedged -> V_1 = 1500
+Example. In one year, the value of ABC's future cash flows (V₁) will be either $1,000 or $2,000 (with equal probability). If ABC hedges, the value is certain to be $1,500. Assume that these are all risk-adjusted amounts.
+
+Let's add some market imperfections to see how hedging can increase value.
+
+★ Suppose that if V₁ = $1,000, ABC must forgo $100 worth of positive NPV projects because it lacks investment capital.
+
+★ Or suppose that if V₁ = $1,000, ABC must issue new bonds and incur issue costs of $100. Or that the expected cost of bankruptcy increases by $100.
+
+Hedging with Swaps – Part 1
+Hedging
+===== IMAGE =====
+A Commodity Swap
+
+Example. An oil producer and a refiner enter a swap through a dealer. The swap is for one year with quarterly payments. The producer receives a fixed price of $76 and pays a floating price (the end-of-quarter nearby NYMEX futures price). The refiner pays $76.50 fixed and receives floating.
+
+★ Diagram the swap.
+
+Producer → Dealer → Refiner
+← ← ← ← ← ←
+===== IMAGE =====
+Interest Rate Swaps
+
+Interest rate swaps are the most common type of swaps.
+• One party agrees to pay a fixed interest rate in exchange for a floating rate,
+• The floating rate is usually the London Interbank Offer Rate (LIBOR).
+
+Example. Firm A enters a 2-year swap with Firm B where A pays 6-month LIBOR on a notional principal of $100 million. In return, B pays A a fixed rate of 5%. The payments are made semiannually beginning in six months.
+
+The Basics of Hedging
+
+If a firm has a long position in the spot market (i.e., it benefits when spot prices increase), the firm can hedge by selling futures. This is called a short hedge.
+
+Example. A gold mining company plans to sell 5,000 oz. of gold in December. The spot price is $896.70/oz. and the Dec futures price is $900.60. The NYMEX gold futures contract calls for delivery of 100 oz. of gold in New York during the month of December.
+
+★ What risk does the firm face in the spot market? How can the firm hedge this risk by trading futures contracts?
+The Risk: S↓
+To hedge: Sell futures
+50 contracts
+locks in 900.60/oz
+
+===== IMAGE =====
+
+Interest Rate Swaps
+
+Interest rate swaps are the most common type of swaps.
+• One party agrees to pay a fixed interest rate in exchange for a floating rate,
+• The floating rate is usually the London Interbank Offer Rate (LIBOR).
+A LIBOR B
+5%
+Example. Firm A enters a 2-year swap with Firm B where A pays 6-month LIBOR on a notional principal of $100 million. In return, B pays A a fixed rate of 5%. The payments are made semiannually beginning in six months.
+
+Note that the principal amount is never exchanged (i.e., that's why we called it notional principal).
+★ Does either party in our example bear much default risk?
+
+===== IMAGE =====
+
+Interest Rate Swaps
+
+Date LIBOR rate Firm A's payment Firm B's payment Net Flow (A to B)
+Today 4.20% — — —
+6 Months 4.80% 2.10m 2.50m -0.40m
+12 Months 5.30% 2.40m 2.50m -0.10m
+18 Months 5.50% 2.65m 2.50m +0.15m
+24 Months 5.60% 2.75m 2.50m +0.25m
+
+Note that the floating rate is set six months before it is paid. This is consistent with the mechanics of most floating-rate instruments:
+• The interest rate is set at the beginning of the period to which it applies, and
+• The interest payment is made at the end of the period.
+
+Interest Rate Swaps
+
+Interest rate swaps can be used to convert a floating-rate loan into a fixed-rate loan (or vice versa).
+
+★ Suppose Firm B has borrowed $100 million at LIBOR plus 80 basis points for two years. The firm then enters into the interest rate swap with Firm A.
+
+| Date | LIBOR rate | Interest payment | Swap payment | Net Payment |
+|---|---|---|---|---|
+| Today | 4.20% | — | — | — |
+| 6 Months | 4.80% | 2.50m | 0.40m | 2.90m |
+| 12 Months | 5.30% | 2.80m | 0.10m | 2.90m |
+| 18 Months | 5.50% | 3.05m | -0.15m | 2.90m |
+| 24 Months | 5.60% | 3.15m | -0.25m | 2.90m |
+
+===== IMAGE =====
+
+Hedging with Swaps – Part 2
+Hedging
+
+===== IMAGE =====
+
+Comparative Advantage
+
+It is often argued that **comparative advantage** is a motivation for interest rate swaps (i.e., one firm has an advantage in the fixed vs. floating rate markets).
+
+| Borrower | Fixed Rate | Floating Rate |
+|---|---|---|
+| Firm A | 6.0% | 6-month LIBOR + 0.4% |
+| Firm B | 7.2% | 6-month LIBOR + 1.0% |
+
+Given this setup, both firms could benefit if they each borrow in their market of comparative advantage and then enter a swap to get their desired exposure.
+
+Comparative Advantage
+
+Example. Firm A wants to borrow $10 million at a floating rate and Firm B wants to borrow the same amount fixed. But, to capitalize on comparative advantage, A borrows fixed at 6% and B borrows floating at LIBOR + 1.0%, and they enter a swap where A pays LIBOR and receives 5.8% fixed.
+
+★ What interest rate does Firm A end up paying after the swap? Firm B?
+
+6%.
+Firm A
+LIBOR
+5.8%.
+Firm B
+LIBOR + 1%.
+LIBOR + 0.2%
+(vs. LIBOR + 0.4%)
+6.8% fixed
+(vs. 7.2%)
+
+===== IMAGE =====
+
+Comparative Advantage
+
+Whether the comparative advantage argument is valid is an open question, but it seems like any real advantage would be eliminated by arbitrage.
+
+Perhaps the advantage isn't really an advantage after all.
+
+Borrower          Fixed Rate          Floating Rate
+Firm A            6.0%                6-month LIBOR + 0.4%
+Firm B            7.2%                6-month LIBOR + 1.0%
+
+• The floating rates are only valid for six months, but
+• The fixed rates probably apply to a longer horizon.
+
+★ Based on these rates, which firm has the greater default risk?
+
+===== IMAGE =====
+
+Comparative Advantage
+
+6.0%
+Firm A
+LIBOR
+5.8%
+Firm B
+LIBOR + 1.0%
+4.0%
+2.6%
+6.8% fixed
+vs. fixed
+2.8 fixed
+
+★ Suppose Firm B falls on hard times and for the next six-month period needs to borrow at LIBOR + 2%. What is its "fixed rate" after the swap?
+
+★ Suppose Firm B's next six-month borrow rate is LIBOR + 4%. Is Firm B's "fixed rate" really fixed?
+
+★ Does Firm A bear any consequences of Firm B's greater default risk?
+
+Hedging with Swaps – Part 3
+Hedging
+===== IMAGE =====
+Currency Swaps
+
+Date          Cash Flow on Bonds    Cash Flow on Swap
+                                  Dollars      Yen        Net
+Today         +$100.0m             -$100.0m    +¥10.00b   +¥10.00b
+1st Coupon    -$3.5m               +$3.5m      -¥0.16b    -¥0.16b
+2nd Coupon    -$3.5m               +$3.5m      -¥0.16b    -¥0.16b
+3rd Coupon    -$3.5m               +$3.5m      -¥0.16b    -¥0.16b
+:
+At Maturity   -$103.5m             +$103.5m    -¥10.16b   -¥10.16b
+
+Note that unlike other swaps, the principal usually is exchanged for a currency swap – at both origination and the end of the swap. Why?
+• The principal amount is set using the spot exchange rate at origination.
+===== IMAGE =====
+The Basics of Hedging
+
+The hedge's effectiveness depends on the extent to which futures and spot prices converge over time.
+
+Price
+
+900.60 = F
+896.70 = S
+
+F_T = S_T
+600
+
+Time to Futures Maturity
+
+Hedging with Swaps – Part 4
+Hedging
+===== IMAGE =====
+Currency Swaps
+The comparative advantage argument makes more sense for currency swaps.
+Borrower                                in Dollars        in Yen
+Firm ABC (U.S. firm)                     7.0%             3.5%
+Firm XYZ (Japanese firm)                 6.5%             2.0%
+XYZ is a better credit risk in our example, but there may be other reasons why XYZ has a comparative advantage borrowing in the Japanese market:
+• It is a better-known company to Japanese investors,
+• It frequently issues bonds in this market, and/or
+• There may be disparities in the tax on interest income in the two countries.
+===== IMAGE =====
+Currency Swaps
+★ Suppose XYZ issues ¥10b bonds at 2%, and then swaps the 2% rate in yen for a 6.2% rate in dollars. Show how the swap benefits both ABC and XYZ.
+7% $100m
+ABC
+3.2% ¥10b
+7% $100m
+Dealer
+2% ¥
+6.2 $
+XYZ
+2% ¥10b
+pays 3.2% ¥10b
+(vs. 3.5% ¥)
+Dealer
+pays 6.2% $
+(vs. 6.5% $)
+pays .8% $
+receives 1.2% ¥
+
+Hedging with Options
+Hedging
+===== IMAGE =====
+Options Review
+A call option is the right to buy an asset for a specified price (the exercise price) on or before a specified date.
+• European-style options can be exercised only at expiration.
+• American-style options can be exercised at any time (including at expiration).
+===== IMAGE =====
+Example. Suppose the spot price of oil is $78.90/bbl. For $7.25, you can buy a four-month call option on oil with an exercise price of $80.
+★ What is the option's payoff if the spot price of oil is $100 in four months? What if S_T = $60?
+C_T = Max[0, S_T - X]
+$
+80
+S_T
+Short Call
+S_T
+100
+60
+C_T
+20
+0
+
+A put option is similar to a call but the right is to sell the underlying asset.
+
+* Suppose you buy a four-month put option with X = 80. What is the option's payoff if the spot price of oil is $100 in four months? What if S_T = $60?
+
+P_T = Max[0, X - S_T]
+
+$
+80
+S̃_T
+Short put
+
+S_T     P_T
+100     0
+60      20
+
+===== IMAGE =====
+
+Price Caps and Floors
+
+* Suppose XYZ buys Dec call options with X = 96 for $7.00/bbl. What is XYZ's hedged purchase price in December?
+
+Hedged Price
+160
+120
+80
+40
+0
+0 40 80 120 160
+Oil Price in December
+
+buy oil
+buy call
+
+S_T < 96      S_T > 96
+-S_T          -S_T
+0             S_T - 96
+-S_T          -96
+
+risk exposure
+buy futures
+
+===== IMAGE =====
+
+Price Collars
+
+For many end-users, the "downside" to hedging with options is the upfront cost. However, we could structure the position to reduce this.
+
+* A price collar (from ABC's perspective) combines a long put and a short call. The collar guarantees a price within a certain range.
+
+Example. ABC likes the idea of a price floor but wants to reduce its upfront cost. Suppose the firm buys Dec put options at X = 64 for $4.90/bbl. and it sells Dec call options at X = 120 for $3.00/bbl.
+
+* What is ABC's hedged selling price if it creates the 64/120 collar?
+
+Price Collars
+
+Spot          $S_T < 64$          $64 < S_T < 120$          $S_T > 120$
+buy put       $S_T$               $S_T$                     $S_T$
+sell call     $64 - S_T$          $0$                       $0$
+              $0$                 $0$                       $-(S_T - 120)$
+
+Hedged Price
+160
+120
+80
+40
+0
+0   40   80   120   160
+Oil Price in December
+
+★ How would the collar differ if ABC sells X = 112 call options for $4.00?
+
+===== IMAGE =====
+
+The Basics of Hedging
+
+Recall that futures and spot prices converge at expiration (i.e., $F_T = S_T$).
+Thus, if the hedge is held to expiration, it locks in a selling price of $F_0$.
+
+Position                    $S_T = 600$          $S_T = 1200$
+Selling price in spot market  600                1200
+Futures profits (losses)      $F_{00.60} - 600$  $F_{00.60} - 1200$
+                              $F_{00.60}$        $F_{00.60}$
+
+A short hedge is appropriate when a firm owns (or will own) an asset with the intent of selling it:
+• A farmer who grows wheat,
+• An exporter who sells goods denominated in euros, or
+• A mutual fund manager who owns stocks or bonds.
+
+===== IMAGE =====
+
+Price Collars
+
+We can create a zero-cost collar by choosing the exercise prices such that the call and put options have the same value.
+
+★ How would ABC create a zero-cost collar with the floor at $64?
+$C(X) = 4.90$
+$X = 106.12$
+
+Price floors and collars both limit a firm's exposure to spot prices. The difference between them is in how you pay for the protection:
+• An upfront premium vs. a short option position that gives away "upside".
+Let's consider two other ways we could "pay" for this protection...
+
+Price Collars
+
+★ How would you create a participating collar?
+
+Hedged Price
+160
+Ordinary Collar
+Participating Collar
+120
+80
+40
+0
+0 40 80 120 160
+Oil Price in December
+
+===== IMAGE =====
+
+Participating
+Spot
+put option
+Sell Call (1/2)
+X=92
+
+S_T < 64
+S_T
+64 - S_T
+0
+64
+
+64 < S_T < 92
+S_T
+0
+0
+S_T
+
+S_T > 92
+S_T
+0
+-1/2(S_T - 92)
+1/2 S_T + 1/2(92)
+
+===== IMAGE =====
+
+Price Collars
+
+★ How would you create a protected collar?
+
+Hedged Price
+160
+Ordinary Collar
+Protected Collar
+120
+80
+40
+0
+0 40 80 120 160
+Oil Price in December
+
+```text
+protected
+Collar
+
+Spot
+buy put
+sell call (x=88)
+buy call (x=104)
+
+S_T < 64
+S_T
+64 - S_T
+0
+0
+64
+
+64 < S_T < 88
+S_T
+0
+0
+0
+S_T
+
+88 < S_T < 104
+S_T
+0
+-(S_T - 88)
+0
+88
+
+S_T > 104
+S_T
+0
+-(S_T - 88)
+S_T - 104
+S_T - 16
+```
+
+===== IMAGE =====
+
+```text
+Price Collars
+
+★ How would you create a protected collar?
+
+Hedged Price
+160
+Ordinary Collar
+Protected Collar
+120
+80
+40
+0
+0
+40
+80
+120
+160
+Oil Price in December
+```
+
+===== IMAGE =====
+
+```text
+Put-Call Parity
+Basic No-arbitrage Conditions for Option Prices
+```
+
+Put-Call Parity
+You may have noticed that the payoff for buying a put option combined with a long asset position looks similar to the payoff for buying a call option.
+• The payoffs would be identical if we also borrow PV(X).
+
+Example. Suppose you buy a share of stock for $59.10, a two-month put option on the stock with X = 60 for $5.75, and you borrow PV($60) for two months at the riskless interest rate of 4%. The stock doesn't pay dividends.
+
+★ What is the net effect of your transactions?
+===== IMAGE =====
+Put-Call Parity
+
+Position                  Today           In Two Months
+                                      if S_T < 60      if S_T >= 60
+Buy stock                 -59.10          S_T           S_T
+Buy put option            -5.75           60 - S_T      0
+Borrow PV($60)            +59.60          -60           -60
+                          -----           -----         -----
+                          -5.25           0             S_T - 60
+
+This relation is called put-call parity:
+
+Buy Call = Buy Put + Buy Asset + Borrow PV(X)
+===== IMAGE =====
+Put-Call Parity
+
+Note that this relation is valid only when the call and put options have the same exercise price and same time to expiration and only for European options.
+
+★ Could we synthetically create a put option by trading a call?
+
+The Basics of Hedging
+
+If a firm has a short position in the spot market (i.e., it benefits when spot prices decrease), the firm can hedge by buying futures. This is called a *long hedge*.
+
+**Example.** A refinery plans to buy 25,000 bbls. of oil in May. The current spot price is $70.40 and the May futures price is $70.80. The NYMEX oil futures contract calls for delivery of 1,000 bbls. of light sweet crude oil in Cushing, OK during the month of May.
+
+★ What risk does the refinery face in the spot market? How can it hedge this risk by trading futures contracts?
+The risk: S_T ↑
+To hedge: Buy futures
+25 contracts
+lock in a buy price of $70.80
+
+===== IMAGE =====
+
+If the synthetic strategy has the same payoff as the actual option, then the cost of the two positions must be the same.
+
+===== IMAGE =====
+
+Put-Call Parity
+
+More generally, we can write the put-call parity relation as
+
+C = P + Se^(b-r)T - Xe^(-rT)
+
+where b is the asset's cost of carry rate. It the put-call parity relation is violated, then arbitrage profits could be earned.
+b = r - y
+
+**Example.** Suppose the S&P 500 index is at 2820.00, the index dividend yield is 1.5%, and the riskless interest rate is 4%. The prices for six-month call and put options on the index with X = 2875 are 70.00 and 88.50.
+
+★ Is the put-call parity relation satisfied?
+C = 88.50 + 2820e^((.025-.04)(6/12)) - 2875e^(-.04(6/12))
+= 69.36
+
+Put-Call Parity
+
+In Six Months
+Position	Today	if $S_T < 2875$	if $S_T \ge 2875$
+Sell call option	+70.00	0	$-(S_T - 2875)$
+Buy put option	-88.50	$2875 - S_T$	0
+Buy stock	-2820.00	$+S_T$	$+S_T$
+PV of dividends	+21.07	—	—
+Borrow PV($2875)	+2818.07	-2875	-2875
+64¢	0	0
+
+===== IMAGE =====
+
+Put-Call Parity
+
+In Six Months
+Position	Today	if $S_T < 2875$	if $S_T \ge 2875$
+Sell call option	+70.00	0	$-(S_T - 2875)$
+Buy put option	-88.50	$2875 - S_T$	0
+Buy stock	-2820.00	$+S_T$	$+S_T$
+PV of dividends	+21.07	—	—
+Borrow PV($2875)	+2818.07	-2875	-2875
+64¢	0	0
+
+★ What effect would your transactions have on market prices?
+
+===== IMAGE =====
+
+Lower Price Bounds
+Basic No-arbitrage Conditions for Option Prices
+
+Lower Price Bounds
+
+We cannot value options using a simple buy and hold arbitrage strategy. But we can use this approach to determine an option's lower price bound.
+C = Se^(b-r)T - Xe^(-rT) + P
+>= Se^(b-r)T - Xe^(-rT) (because P >= 0)
+If a European call trades for less than this, arbitrage profits would be possible.
+
+===== IMAGE =====
+
+Example. Consider a two-month X = 70 call option on CarMax. The current stock price is 74.10, the riskless interest rate is 4%, and CarMax will not pay any dividends for the next two months. Suppose the option is trading for 4.10.
+
+* Is the lower price bound satisfied? No
+C >= 74.10 e^(.04-.04)2/12 - 70e^(-.04(2/12)) (4.57)
+
+===== IMAGE =====
+
+Lower Price Bounds
+
+Position Today In Two Months
+if S_T < 70 if S_T >= 70
+Buy call option -4.10 0 S_T - 70
+Sell stock +74.10 -S_T -S_T
+Lend PV($70) -69.53 +70 +70
++0.47 70-S_T 0
+
+By similar arguments, the lower price bound for a European put option is
+P >= Xe^(-rT) - Se^(b-r)T
+
+The actual value of an option is usually greater than its lower price bound.
+
+The Basics of Hedging
+
+A long hedge that is held to expiration locks in a purchase price of F_0.
+
+Position
+S_T = 60
+S_T = 80
+
+Purchase price in spot market
+Futures profits (losses)
+
+A long hedge is appropriate when a firm plans to take ownership of an asset in the future and wants to lock in its purchase price today:
+• A coffeehouse in Seattle,
+• An importer who will buy goods denominated in yen, or
+• A hedge fund that has a short position in the S&P 500 portfolio.
+
+===== IMAGE =====
+
+Basis Risk
+
+Hedging with Forward and Futures Contracts
