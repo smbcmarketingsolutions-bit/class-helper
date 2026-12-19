@@ -8,9 +8,11 @@ second model.
 ## How it works
 
 - `/api/solve` — sends the screenshot plus the full course training material
-  (`data/text/*.txt`, extracted from the week 1–5 pre-readings/homework/solutions PDFs)
-  to the BRIGHTO gateway; solver model `qwen4-35b-a3b` returns structured answers incl.
-  an Excel spec per question.
+  (`data/text/*.txt`: week 1–5 pre-readings/homework/solutions/lectures + transcribed class
+  notes) to the BRIGHTO gateway; **both** models solve independently in parallel —
+  `deepseek-v4.1-flash-fast` is primary, `qwen4-35b-a3b` produces the checker version
+  (shown via "Show qwen version" / exported as a separate workbook). Answers are structured
+  and include an Excel spec per question.
 - `/api/export` — builds an `.xlsx`: for template questions it copies the course template,
   fills the named input cells (`S`, `X`, `r`, `sigma`, `T`, …) and writes live formulas
   (Black-Scholes `d1/d2`, `N(d)`, call/put values and deltas via `NORM.S.DIST`); otherwise a
@@ -23,9 +25,9 @@ second model.
 |---|---|---|
 | `BRIGHTO_API_KEY` | — (required) | Gateway key; set in Railway → Variables. Never committed. |
 | `BRIGHTO_BASE_URL` | `https://llm.brighto.io` | Open WebUI gateway; chat route is `/api/chat/completions`. |
-| `SOLVE_MODEL` | `qwen4-35b-a3b` | Solving model (needs vision for screenshots). |
-| `CHECK_MODEL` | `deepseek-v4.1-flash-fast` | Double-checker model. |
-| `MAX_GUIDE_CHARS` | `150000` | Caps embedded training text. |
+| `SOLVE_MODEL` | `deepseek-v4.1-flash-fast` | Primary solver (vision for screenshots). |
+| `CHECK_MODEL` | `qwen4-35b-a3b` | Checker: independent second solve + double-check verdict. |
+| `MAX_GUIDE_CHARS` | `400000` | Caps embedded training text. |
 
 All requests send `"stream": false` and `"thinking": {"type": "disabled"}`. A missing key
 fails with a clear message naming the variable; 401s say to check `BRIGHTO_API_KEY`.

@@ -94,7 +94,10 @@ $("#go").onclick = async () => {
 function render(j) {
   const out = $("#out");
   out.innerHTML = "";
+  const qmap = {};
+  (j.checker_answers || []).forEach(a => { qmap[String(a.number)] = a; });
   (j.answers || []).forEach((a, i) => {
+    const qa = qmap[String(a.number)];
     const d = document.createElement("div");
     d.className = "answer";
     d.innerHTML = `
@@ -103,27 +106,36 @@ function render(j) {
       <div class="sol">${esc(a.solution)}</div>
       ${a.final_answer ? `<div class="final"><strong>Answer:</strong> ${esc(a.final_answer)}</div>` : ""}
       ${a.source ? `<div class="src">Based on: ${esc(a.source)}</div>` : ""}
+      ${qa ? `<div class="qvers" hidden>
+        <div class="sol">${esc(qa.solution)}</div>
+        ${qa.final_answer ? `<div class="final"><strong>Checker answer:</strong> ${esc(qa.final_answer)}</div>` : ""}
+        ${qa.source ? `<div class="src">Based on: ${esc(qa.source)}</div>` : ""}
+      </div>` : ""}
       <div class="row-btns">
-        <button class="small export">Export in Excel</button>
+        <button class="small export">Export in Excel (${esc(j.solver_model || "primary")})</button>
+        ${qa ? `<button class="small exportq">Export qwen version</button>
+                <button class="small showq">Show qwen version</button>` : ""}
         <button class="small check">Double check solution</button>
       </div>
       <div class="vc"></div>`;
+    if (qa) {
+      d.querySelector(".exportq").onclick = async ev => {
+        const btn = ev.target; btn.disabled = true; btn.textContent = "Exporting…";
+        try { await downloadXlsx(qa.excel, "Q" + (a.number ?? i+1) + "-qwen", qa); }
+        catch (e) { alert("Export failed: " + e.message); }
+        btn.disabled = false; btn.textContent = "Export qwen version";
+      };
+      d.querySelector(".showq").onclick = ev => {
+        const el = d.querySelector(".qvers");
+        el.hidden = !el.hidden;
+        ev.target.textContent = el.hidden ? "Show qwen version" : "Hide qwen version";
+      };
+    }
     d.querySelector(".export").onclick = async ev => {
       const btn = ev.target; btn.disabled = true; btn.textContent = "Exporting…";
-      try {
-        const r = await fetch("/api/export", {
-          method:"POST", headers:{ "Content-Type":"application/json" },
-          body: JSON.stringify({ excel: a.excel || null, label: "Q" + (a.number ?? i+1),
-            question: a.question, solution: a.solution, final_answer: a.final_answer, source: a.source })
-        });
-        if (!r.ok) throw new Error((await r.json()).detail || "export failed");
-        const blob = await r.blob();
-        const aEl = document.createElement("a");
-        aEl.href = URL.createObjectURL(blob);
-        aEl.download = `MGMT642_Q${a.number ?? i+1}.xlsx`;
-        aEl.click();
-      } catch (e) { alert("Export failed: " + e.message); }
-      btn.disabled = false; btn.textContent = "Export in Excel";
+      try { await downloadXlsx(a.excel, "Q" + (a.number ?? i+1), a); }
+      catch (e) { alert("Export failed: " + e.message); }
+      btn.disabled = false; btn.textContent = `Export in Excel (${j.solver_model || "primary"})`;
     };
     d.querySelector(".check").onclick = async ev => {
       const btn = ev.target; btn.disabled = true; btn.textContent = "Checking…";
@@ -135,9 +147,9 @@ function render(j) {
           body: JSON.stringify({ solution:
             `Question: ${a.question}\n\nSource files cited by the solver: ${a.source || "none"}\n\nSolution:\n${a.solution}\n\nFinal answer: ${a.final_answer || ""}` })
         });
-        const j = await r.json();
-        if (!r.ok) throw new Error(j.detail || "HTTP " + r.status);
-        showVerdict(vc, j.verdict, a);
+        const j2 = await r.json();
+        if (!r.ok) throw new Error(j2.detail || "HTTP " + r.status);
+        showVerdict(vc, j2.verdict, a);
       } catch (e) {
         vc.innerHTML = `<div class="verdict v-disagree">Check failed: ${esc(e.message)}</div>`;
       }
@@ -145,12 +157,33 @@ function render(j) {
     };
     out.appendChild(d);
   });
+  if (j.checker_failed) {
+    const w = document.createElement("div");
+    w.className = "err";
+    w.textContent = "The qwen checker run did not return answers for this screenshot; only the primary version is shown.";
+    out.appendChild(w);
+  }
   if (j.notes) {
     const n = document.createElement("div");
     n.className = "answer"; n.textContent = "Notes: " + j.notes;
     out.appendChild(n);
   }
 }
+
+async function downloadXlsx(excel, label, a) {
+  const r = await fetch("/api/export", {
+    method:"POST", headers:{ "Content-Type":"application/json" },
+    body: JSON.stringify({ excel: excel || null, label,
+      question: a.question, solution: a.solution, final_answer: a.final_answer, source: a.source })
+  });
+  if (!r.ok) throw new Error((await r.json()).detail || "export failed");
+  const blob = await r.blob();
+  const aEl = document.createElement("a");
+  aEl.href = URL.createObjectURL(blob);
+  aEl.download = `MGMT642_${label}.xlsx`;
+  aEl.click();
+}
+
 
 function showVerdict(el, v, a) {
   const cls = v.verdict === "agree" ? "v-agree" : v.verdict === "partial" ? "v-partial" : "v-disagree";

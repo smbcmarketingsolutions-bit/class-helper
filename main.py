@@ -32,8 +32,8 @@ TEXT_DIR = APP_DIR / "data" / "text"
 TEMPLATE_DIR = APP_DIR / "templates"
 
 BASE_URL = os.environ.get("BRIGHTO_BASE_URL", "https://llm.brighto.io")
-SOLVE_MODEL = os.environ.get("SOLVE_MODEL", "qwen4-35b-a3b")
-CHECK_MODEL = os.environ.get("CHECK_MODEL", "deepseek-v4.1-flash-fast")
+SOLVE_MODEL = os.environ.get("SOLVE_MODEL", "deepseek-v4.1-flash-fast")
+CHECK_MODEL = os.environ.get("CHECK_MODEL", "qwen4-35b-a3b")
 MAX_GUIDE_CHARS = int(os.environ.get("MAX_GUIDE_CHARS", "400000"))
 
 GUIDES: str | None = None
@@ -323,12 +323,30 @@ async def solve(image: UploadFile = File(...), question: str = Form("")):
             {"type": "text", "text": user_msg},
         ]},
     ]
-    out = extract_json(await chat(messages, SOLVE_MODEL))
-    if not isinstance(out.get("answers"), list) or not out["answers"]:
-        raise HTTPException(502, "Solver returned no answers.")
-    for a in out["answers"]:
-        a.setdefault("excel", None)
-    return out
+
+    async def _solve_with(model):
+        try:
+            out = extract_json(await chat(messages, model))
+            if not isinstance(out.get("answers"), list) or not out["answers"]:
+                return None
+            for a in out["answers"]:
+                a.setdefault("excel", None)
+            return out
+        except Exception:
+            # The checker run must never sink the whole request; surface its failure instead.
+            return None
+
+    ds_out, qw_out = await asyncio.gather(_solve_with(SOLVE_MODEL), _solve_with(CHECK_MODEL))
+    if ds_out is None:
+        raise HTTPException(502, "Primary solver returned no usable answers.")
+    return {
+        "solver_model": SOLVE_MODEL,
+        "checker_model": CHECK_MODEL,
+        "answers": ds_out["answers"],
+        "notes": ds_out.get("notes"),
+        "checker_answers": qw_out["answers"] if qw_out else None,
+        "checker_failed": qw_out is None,
+    }
 
 
 @app.post("/api/doublecheck")
