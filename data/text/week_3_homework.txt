@@ -1,0 +1,287 @@
+  
+MGMT 642 
+FUTURES AND OPTIONS 
+ 
+Lead Faculty:   
+Prof. Jeff Fleming 
+ 
+ 
+WEEK 3 
+HOMEWORK 
+ 
+Questions 
+ 
+1. Suppose you are a producer of a physical commodity and you hedge by selling futures.  Does a 
+“perfect hedge” always succeed in locking in a selling price equal to the current spot price?   
+ 
+2. What is meant by the term “basis risk” in the context of hedging? 
+ 
+3. Consider an oil company executive who argues, “It’s pointless for us to hedge using oil futures be-
+cause oil prices are just as likely to rise as they are to fall.”  Discuss this point of view.  
+ 
+4. What are some sensible economic reasons for why nonfinancial corporations hedge?  
+ 
+5. Why is the default risk less for an interest rate swap than for a loan on the same principal amount?  
+ 
+6.  Consider a bank that pays floating interest rates on deposits (e.g., interest checking or savings) and 
+receives fixed interest rates on its loans to customers.  What is the risk created by this mismatch 
+and how can the bank hedge this risk using swaps? 
+ 
+7. A refinery will buy oil in one year.  To hedge its purchase price, should the firm trade call or put 
+options?  Should it buy or sell them?  What will be the firm’s net purchase price of oil in one year?     
+ 
+Problems 
+ 
+1. HeatOil, Inc. (HOI) plans to buy heating oil in December (six months from now).  The firm is con-
+cerned that the price in December might be unexpectedly high, so it hedges the risk by buying Dec 
+heating oil futures.  The current spot price of heating oil is $1.5795/gal and the Dec futures price is 
+$1.6810/gal (the riskless interest rate is 5%, storage costs are $0.01/gal per month paid in advance, 
+and the convenience yield is zero).  In answering the following questions, assume that the cost of 
+carry model holds at all points in time and ignore the marking to market of futures profits.  
+ 
+a. Verify that the current price of Dec heating oil futures satisfies the cost of carry model. 
+ 
+b. Suppose HOI holds its position until the futures contract expires in December.  At this time, the 
+firm buys heating oil in the spot market for $1.8000/gal and sells Dec futures to close its futures 
+position.  Based on the spot price of $1.8000, what should the Dec futures price be at this time?  
+If HOI closes its position at this price, what are the firm’s profits on the futures position?  What 
+is the firm’s hedged purchase price of heating oil (i.e., spot price minus futures profits)?  How 
+would your answers change if the spot price in Dec turned out to be $1.4000 instead? 
+ 
+c. Suppose HOI closes its position in November, a month before the Dec futures contract expires.  
+At this time, the firm buys heating oil in the spot market for $1.8000/gal and sells Dec futures.  
+What is the Dec futures price at this time if the riskless interest rate is still 5%, storage costs are 
+still $0.01/gal, and the convenience yield is zero?  If HOI closes its position at this price, what  
+
+
+ 
+ 
+– 2 – 
+are the firm’s profits on the futures position?  What is HOI’s hedged purchase price of heating 
+oil?  How would your answers change if the spot price in Nov turned out to be $1.4000 instead? 
+ 
+d. How do your results in part c change if the riskless interest rate in Nov falls to 3%?  or increases 
+to 7%? 
+ 
+e. How do your results in part c change if the convenience yield increases to $0.0500/gal in Nov? 
+ 
+f. How do your results in part c change if the spot prices paid by HOI are actually $0.0500 greater 
+or $0.0500 less than those stated in the question.  It turns out the futures contract is based on 
+heating oil for delivery in New York (these are the spot prices given in the question) but HOI 
+actually buys its heating oil for delivery on the gulf coast. 
+ 
+2. A portfolio manager wants to hedge the interest rate and equity components of his portfolio.  He 
+collects weekly prices for his portfolio and for T-bond and S&P 500 futures for the last year.  The 
+portfolio prices are the dollar values of his entire portfolio and the futures prices are the notional 
+values of one T-bond or S&P 500 futures contract.  Using these definitions, the portfolio manager 
+then constructs weekly price changes () for each variable and estimates the following regressions:  
+ 
+ 
+ 
+V,t = 0 + SPF SPF, t  + TBF TBF, t + t 
+ 
+ 
+ 
+ 
+0 
+t-stat 
+SPF  
+t-stat 
+TBF 
+t-stat 
+R2 
+ 
+ 
+ 
+S&P 500 futures only 
+4,894.1 
+2.70 
+659.7 
+39.01 
+ 
+ 
+0.900 
+ 
+ 
+ 
+T-bond futures only 
+4,702.0 
+1.04 
+ 
+ 
+439.8 
+4.89 
+0.120 
+ 
+ 
+ 
+Both futures 
+3,178.6 
+2.33 
+636.4 
+41.74 
+192.2 
+7.05 
+0.923 
+ 
+ 
+a. Based on the results of the first regression, how many futures contracts should the portfolio man-
+ager trade in order to hedge his portfolio against equity risk?  Should he buy or sell?  Why is 
+this the optimal number of contracts?  What is the anticipated effectiveness of the hedge? 
+ 
+b. Suppose the portfolio manager wants to hedge the portfolio against interest rate risk.  Using the 
+results from the second regression, how many futures contracts should he buy or sell?   
+ 
+c. Suppose the portfolio manager wants to hedge against both equity and interest rate risk.  Should 
+he use the results from the two individual regressions or the results from the last regression which 
+includes both futures contracts?  How many of each type of futures contract should he buy or 
+sell?  Is this hedge “any better” than the hedges in parts a and b?   
+ 
+3. Firms A and B both want to borrow $50 million for ten years, but Firm A wants a floating rate loan 
+while Firm B wants a fixed rate.  The firms can borrow money at the following interest rates:  
+ 
+   
+Borrower 
+Fixed Rate 
+Floating Rate 
+ 
+   
+Firm A 
+7.0% 
+LIBOR + 0.1% 
+   
+Firm B 
+8.4% 
+LIBOR + 0.6% 
+ 
+ 
+All of these rates are compounded semiannually (i.e., just like in the lecture).  Given Firm A’s ad-
+vantage in the fixed rate market, suppose that Firm A borrows fixed and Firm B borrows floating.  
+Then, the two firms enter into an interest rate swap to create their desired exposures (i.e., recall 
+that Firm A wants to end up borrowing at a floating rate).  Structure an interest rate swap that will 
+be equally attractive to the two firms and that will offer the dealer (acting as the intermediary) a fee 
+of 0.1% per annum every six months.  What are the effective borrowing rates for Firms A and B? 
+ 
+
+
+ 
+ 
+– 3 – 
+4.  Swiss, Inc. wants to borrow $10 million at a fixed interest rate, and US Watches wants to borrow a 
+comparable amount of Swiss francs, also at a fixed rate.  The firms have been quoted the following 
+interest rates:  
+ 
+   
+Borrower 
+Francs 
+Dollars 
+ 
+   
+Swiss, Inc. 
+3.5% 
+8.5% 
+   
+US Watches 
+3.0% 
+7.0% 
+ 
+ 
+These rates are compounded semiannually and apply to two-year loans with semiannual payments.  
+To exploit their comparative advantages, US watches borrows in dollars and Swiss, Inc. borrows in 
+francs and then the two firms use a currency swap to synthetically create their desired exposures.  
+ 
+a. Structure a currency swap (through a dealer) that reduces each company’s borrowing rate by 
+0.1% (annualized) relative to the rate it would pay if it directly borrows in the foreign country. 
+ 
+b. Suppose the current spot exchange rate is $0.80 per Swiss franc.  What is the principal amount 
+underlying US Watches’s loan in Swiss francs?  
+ 
+c. Suppose the dealer hedges his exchange rate risk using forwards.  The current Swiss franc 
+forward prices for the next four six-month periods are $0.80, 0.81, 0.82, and 0.83.  Does the 
+dealer make any money on the swap?  (Assume that the dealer doesn’t collect any percentage 
+fees on the exchange of principal at the beginning and end of the swap.) 
+ 
+5.  A gold mining company wants to set a price floor at $735/oz. for its production (50,000 oz.) for 
+this year.  The firm is unwilling to pay an upfront premium for the floor but it would consider some 
+type of zero-cost collar.  The following option prices are available (the contract size is 100 oz.): 
+ 
+ 
+ 
+X 
+Calls 
+Puts 
+ 
+ 
+ 
+735 
+54.90 
+13.20 
+ 
+ 
+780 
+29.10 
+32.10 
+ 
+ 
+795 
+23.10 
+40.80 
+ 
+ 
+810 
+17.70 
+50.10 
+ 
+ 
+825 
+13.20 
+60.60 
+ 
+ 
+840 
+9.90 
+72.30 
+ 
+ 
+For each of the following strategies, describe which options the firm should trade (including buy or 
+sell), the number of contracts to trade, and draw a payoff diagram showing how the firm’s total 
+revenues vary with the year-end spot price of gold. 
+ 
+a. A simple price floor at $735.   
+ 
+b. A collar that guarantees a minimum price of $735 and a maximum price of $825. 
+ 
+c. A protected collar with a floor at $735, a cap at $795, and then a floating price above $840.  
+ 
+d. A participating collar with a hard floor at $735 and a participating cap at $810 (remember, the 
+collar has to be zero-cost).  What would be different if the participating cap begins at $780? 
+ 
+6. Consider call and put options on some asset, say soybeans.  How could you use these options to 
+create a synthetic forward contract on soybeans?  What is the relation between the exercise price of 
+the options and the forward price? 
+ 
+7.  Growth Co.’s stock is currently trading at $46.00/share.  Two-month European call and put options 
+on the stock with X = 40 are trading for $6.75 and $0.25, respectively.  Two-month European calls 
+and puts with X = 50 are trading at $1.00 and $4.75, respectively.  The riskless interest rate is 6% 
+and the stock will not pay any dividends during the next two months.  
+ 
+
+
+ 
+ 
+– 4 – 
+a. Do the X = 40 options satisfy put-call parity?  If not, describe the arbitrage transactions that you 
+would undertake, the amount of your profits, and when your profits are received.  
+ 
+b. Do the X = 50 options satisfy put-call parity?  If not, describe the arbitrage transactions that you 
+would undertake, the amount of your profits, and when your profits are received.  
+ 
+c. Suppose that Growth Co. will pay a $0.20 dividend in one month.  Where would the dividend 
+payment show up in your arbitrage transactions from part a?  How then does this change the 
+put-call parity relation for options on a dividend-paying stock (i.e., how would you adjust the 
+transactions to “zero-out” the dividend)? 
+  
+ 
+ 
+ 
+ 

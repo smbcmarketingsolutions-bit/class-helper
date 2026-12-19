@@ -1,0 +1,287 @@
+ 
+ 
+  
+MGMT 642 
+FUTURES AND OPTIONS 
+ 
+Lead Faculty:   
+Prof. Jeff Fleming 
+ 
+ 
+WEEK 5 
+HOMEWORK SOLUTIONS 
+ 
+Questions 
+ 
+1. The model assumes returns are normally distributed with an annualized mean of r and annualized 
+volatility of . 
+ 
+2. An option is more risky because it is a levered investment in the underlying asset:  i.e., a dollar in-
+crease in the asset price has a much greater percentage effect (positive or negative) on the option’s 
+value.  Moreover, an option’s risk changes as the asset price changes because this changes the 
+option’s delta and therefore the degree of leverage.  
+ 
+3. We can use either model to value European-style options but using the Black-Scholes model is 
+more efficient.  The Black-Scholes model provides an analytic solution while the binomial model is 
+an approximation method that requires a large number of time steps to provide an accurate value.  
+For American-style options, we should use the binomial model because the Black-Scholes model 
+does not include the possibility of early exercise.  Recall how the Black-Scholes model is obtained:  
+we assume that the asset returns over the life of the option are normally distributed; we use this as-
+sumption to compute the expected option payoff; and then we discount the expected payoff back to 
+today.  Thus, we never incorporate the possibility of exercising early.  
+ 
+4.  In general, an asset’s carrying costs are the cost of funds plus storage costs minus any yield (e.g., 
+dividends).  For a futures contract, the cost of funds is zero because there is no initial investment.  
+Unlike other assets, no money is tied up in the asset and the investor therefore doesn’t incur an 
+opportunity cost.  In addition, there is no cost of physically storing a futures contract and, unlike a 
+stock or bond, the owner does not receive any form of yield.  Thus, the total carrying cost is zero.  
+ 
+5.  Under the second alternative, the volatility of the stock is greater so the manager’s stock options 
+are worth more.  This illustrates a potential agency conflict between managers and shareholders –– 
+even if the second alternative has a slightly lower NPV than the first, the manager may have a 
+personal incentive to choose the lower NPV project.  
+ 
+6.  If the firm were obligated to invest in Q2 in two years, then it would be appropriate to simply add 
+the NPVs of the individual projects.  However, investing in Q1 creates an option to invest in Q2, 
+not an obligation.  In other words, the firm can wait two years, see how the value of Q2 changes, 
+and then determine whether to invest.  If it turns out that the value of the project is greater than the 
+$1200 initial cost, then the firm exercises its option.  It is this option to wait and see that creates 
+value.  Therefore, the total value of the Q-project is the value of investing in Q1 (–$100) plus the 
+value of the call option on Q2 (+$105.90). 
+ 
+7. a.  This is an option to exchange one asset for another (i.e., coal for natural gas, or vice versa).  We 
+could think of it as a call option on natural gas where the exercise price is the price of coal.  If natural 
+gas is more expensive than coal, then the firm exercises the option and pays the lower coal price.   
+ 
+ 
+b.  The value of any option increases as the underlying uncertainty increases. 
+
+
+ 
+ 
+– 2 – 
+ 
+c.  If coal and natural gas prices are highly correlated, there is less potential benefit in shifting from 
+one to the other so the option is less valuable. 
+ 
+Problems 
+ 
+1.  The Black-Scholes call and put values are $4.37 and $4.64 (see below for the spreadsheet).  The 
+binomial call values are $4.54 (5-step tree) and $4.42 (10-step tree).  These values converge to the 
+Black-Scholes value of $4.37 as we increase the number of time steps.  We see a similar pattern in 
+the put valuations:  $4.80 (5-step tree), $4.69 (10-step tree), and $4.64 (Black-Scholes). 
+ 
+ 
+ 
+2.  a.  The American call option value is $3.88.  My spreadsheet for this valuation is shown below.  If   
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+– 3 – 
+we value this same option using our European spreadsheet, we get an option value of $3.86.  Thus, 
+the difference between the American and European values is $0.02 which represents the value of 
+exercise early.   
+ 
+ 
+b.  The American put option value is $7.12.  In this case, the European value of the option is $7.06 
+and the value of early exercise is $0.06. 
+ 
+ 
+c.  To find the implied volatility, we need to solve for the volatility rate that gives an American call 
+value of $4.25.  We can do this using the goal seek function in Excel.  Starting with the spread-
+sheet from part a, go to the menu bar: click on “Data”, then select “What If Analysis”, and then 
+“Goal Seek.”  Tell goal seek that you want to set cell B28 equal to the value of 4.25 by changing 
+cell C7.  Click “OK,” and then goal seek returns the answer:  the implied volatility is 32.21%.  My 
+spreadsheet showing this calculation is shown below.  
+ 
+ 
+ 
+ 
+d.  This is similar to solving for an implied volatility, except now we want to solve for the exercise 
+price that sets the American put value equal to $4.25.  Starting with your spreadsheet from part b, 
+set the volatility rate equal to 32.21% (i.e., the implied volatility from part c), and now tell goal 
+seek to set cell B28 equal to the value of 4.25 by changing cell C4.  The solution is X = 59.09.   
+ 
+3.  a.  The value of the put option is $0.0207.  The Black-Scholes spreadsheet is shown at the top of 
+the next page.   
+
+
+ 
+ 
+– 4 – 
+ 
+ 
+ 
+ 
+b.  The cost of carry rate (continuously compounded) is 0.8%.  Therefore, according to the cost of 
+carry model, the futures price should be F = S ebT, or 1.3506e(.008)2/12 = 1.3524.  
+ 
+ 
+c.  If the current two-month futures price is 1.3524, the value of a two-month European put option 
+on the futures contract is $0.0207.  The Black-Scholes spreadsheet is shown below.  It makes sense 
+that the answers in parts a and c are the same because the option payoff at expiration is the same in 
+both cases, i.e., FT = ST.  
+ 
+ 
+ 
+ 
+4.  My discussion follows the spreadsheet shown on the next page.  We start by building the asset price 
+tree as usual based on the input parameters.  Using this tree, we can determine the possible option 
+payoffs at expiration.  For the cells where ST > 1.44, the payoffs are 100, except for the uppermost 
+cell where ST = 1.5367.  In this case, knock-out occurs because ST > 1.52.  For all of the cells where 
+ST < 1.44, the option payoff is zero.  Now we simply need to work back through the tree.  At each 
+step, we compare the discounted value of the option with the value of exercising immediately.  For 
+example, in cell K28, the discounted value is [0.5019(0) + 0.4981(100)]/1.0007 = 49.7731, while 
+the value of exercising is 100 because St > 1.44.  Thus, the option value is Max(100, 49.7731) = 100 
+
+
+ 
+ 
+– 5 – 
+at this point in the tree.  I used the following formula in cell K28 to incorporate this decision rule: 
+MAX(IF(K13>X,100,0),(L28*q+L29*(1–q))/rStar).  Copying this formula throughout the option 
+price tree, we see that the current value of the option is $11.0978.  
+ 
+ 
+  
+  
+ 
+5. First we need to revise the option payoffs in the notes.  The revised payoffs are shown below.  To 
+compute the option values, we simply begin working back through the tree.  At node A, the dis-
+counted value of the option is [2145(0.34) + 120(1 – 0.34)] / 1.05 = 776.62,and the value of exer-
+cising at node A is 7500 – 5500 = 2000.  Thus, the option’s value at node A is Max[776.62, 2000] 
+= 2000.  At node B, the discounted value is [120(0.34) + 0] / 1.05 = 39.25 and the exercisable 
+value is 0 (the option is out of the money), so the option’s value at node B is 39.25.  Finally, the 
+current value of the option, at node C, is [2000(0.34) + 39.25(1–0.34)] / 1.05 = 678.70.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+       C
+A
+B
+60%(3575) = 2145
+60%(200) = 120 
+0 
+
+
+ 
+ 
+– 6 – 
+ 
+Combining these calculations with the ones we did in class, we have the following NPVs:  
+ 
+ 
+ 
+  
+Deal 
+NPV 
+ 
+  
+1-year lease for $100 
+654.16 – 500 – 100 = 54.16 
+ 
+2-year lease for $150 
+695.07 – 500 – 150 = 45.07 
+  
+2-year lease for $100/40% 
+678.70 – 500 – 100 = 78.70 
+ 
+This shows that the firm should accept the $100/40% deal.  It is interesting to note that it’s not very 
+costly for the firm to agree to the 40% of revenues.  This seems surprising at first because 40% is a 
+big number.  However, if oil prices go up, the firm begins production in year one and avoids the 
+40% cost.  Thus, the expected cost of giving up 40% of the revenues is actually quite low.  
+ 
+6. If NetLink immediately invests in PCTVs, the NPV is 600m – 500m = $100m.  The alternative is to 
+first expand into TVs.  This has an NPV of 100m – 300m = –$200m, plus it creates a call option on 
+the PCTV business.  The exercise price of the call is 550m after one year and 650m after two years, 
+and the underlying asset price dynamics are as follows (where u = e.30, or 1.35):  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+The riskless interest rate is e.095(1) = 1.10 per time step and the risk-neutral upstep probability is q = 
+(1.10 – 0.74) / (1.35 – 0.74) = 0.59.  To compute the value of the option, start at the end of the tree:   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+The option payoffs in two years are simply the PV of revenues received from PCTVs (i.e., ST) less 
+the investment cost (i.e., X2 = 650m).  The exercise price in the middle of the tree is X1 = 550m.  
+The option value at node A is 1079.89m – 550m = 529.89m (immediate exercise) which is greater 
+than the unexercised value of the option, [807.70m(0.59) + 150.00m(1–0.59)] / 1.10 = 488.79m.  At 
+node B, the option value is [150.00m(0.59) + 0] / 1.10 = 80.37m (unexercised) which is greater than 
+the immediate exercise value, 592.65m – 550m = 42.65m.  At node C, the value is [529.89m(0.59) 
++ 80.37m(1–0.59)] / 1.10 = 313.93m.  Since the value of investing in TVs (–$200m) plus the value 
+of the call option on PCTVs (+$313.93m) is +$113.93, the firm should adopt this strategy rather 
+than immediately investing in PCTVs (NPV = +$100m). 
+ 
+7. The present value of the savings is 250/.15 = 1667.67 so the project’s NPV is –1000 + 1666.67 = 
++$667.  Thus, if buying today is the only alternative, the firm should buy today.  
+ 
+Now consider the option to wait a year.  This is a call option with an exercise price of $1000 on the 
+following asset:  
+800.00m
+1079.89m
+592.65m
+1457.70m
+800.00m
+  439.05m
+807.70m
+150.00m
+  
+0
+       C
+A
+B
+
+
+ 
+ 
+– 7 – 
+ 
+ 
+ 
+ 
+ 
+ 
+For example, if the fuel savings turn out to be 450/yr, the asset pays off 450 in the first year and 
+the value of all future savings is 450/.15 = 3000.  The riskless interest rate is e.10(1) = 1.105 per time 
+step, so the risk-neutral upstep probability (q) solves 1.105 = [q(3450) + (1–q)383] / 1667, or q = 
+47.6%.  The option payoff if fuel prices rise is 3000 – 1000 = 2000, and the payoff if prices fall is 
+zero (i.e., the payoff of 333 is less than the exercise price of 1000).  Therefore, the option’s value 
+is [.476(2000) + 0] / 1.105 = $861.  Comparing this to the value of investing today ($667), it makes 
+sense for the firm to postpone the investment. 
+ 
+ 
+1667
+3000
+
+450
+333
+50

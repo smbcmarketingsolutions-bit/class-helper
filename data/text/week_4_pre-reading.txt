@@ -1,0 +1,154 @@
+  
+MGMT 642 
+FUTURES AND OPTIONS 
+ 
+Lead Faculty:   
+Prof. Jeff Fleming 
+ 
+ 
+WEEK 4 
+PRE-READING 
+This handout walks you through the intuition and mechanics of building a binomial tree in Excel to 
+value options.  We will cover this material in more detail in this week’s asynchronous lecture.  But it 
+will help your understanding to build a spreadsheet on your own before the lecture.  To get started, 
+download “Binomial.xlsx” from the LMS; and then read through the instructions below that explain 
+how to build the spreadsheet.  
+ 
+Binomial Asset Prices  
+ 
+Intuitively, we can think of an option’s value as  
+ 
+ 
+C = E[CT] e–rC
+ T 
+ 
+ 
+i.e., the option’s expected payoff E[CT] discounted back by the option’s required rate of return (rC).  
+To operationalize this equation, there are two issues that we need to address:  1) how do we compute 
+the option’s expected payoff, and 2) what is the option’s required rate of return?  The purpose of this 
+pre-reading is to get you thinking about the first of these issues.  
+ 
+An option’s expected payoff depends on the distribution of possible asset prices at the time the option 
+expires.  For example, consider a two-month call option on a stock.  Suppose the current stock price is 
+$50 and the option’s exercise price is $60.  If there is no chance that the stock price will be greater than 
+$60 in two months, then the option’s expected payoff is zero.  On the other hand, if the probability of 
+realizing a stock price much greater than $60 is large, then the option’s expected payoff is large.  
+ 
+In order to model the distribution of stock prices at expiration, we will use the following approach.  
+(Warning: don’t spend too much time studying the details until we get to the example that follows). 
+The time from now until the option’s expiration is T.  We divide this time period into N time steps so 
+that the length of each time step is dt = T /N.  We assume that the asset price follows a binomial process 
+which means that at each time step the asset price either increases or decreases.  If the price increases, 
+the return is u = exp{ (dt)½} where  is the annualized volatility of the asset’s returns.  And if the 
+price decreases, the return is d = 1/u.  We will assume that the probability that the asset price increases 
+at each step is q = (b* – d)/(u – d) where b* = e b(dt) is the asset’s cost of carry rate per time step, and we 
+will define r* = e r(dt) as the riskless interest rate per time step. 
+ 
+ 
+ 
+dt
+dt
+uS
+dS
+u2S
+S
+d 2S
+S
+q
+q
+q
+
+
+ 
+ 
+Now consider a specific example to see how this works.  Suppose we want to use a two-step binomial 
+tree to model the S&P 500 index during the next three months.  The current index level is 2820.00, 
+the riskless interest rate is 3%, the index dividend yield is 1% (i.e., the cost of carry rate is 3% – 1% = 
+2%), and the volatility of S&P 500 returns is 20%.  Using this information, we can now define  
+ 
+ 
+dt = (3/12) / 2 = 0.125 
+ 
+ 
+u = exp{0.20(0.125½)} = 1.073271 
+ 
+ 
+d = 1/u = 0.931731 
+ 
+ 
+r* = exp{0.03(0.125)} = 1.003757 
+ 
+ 
+b* = exp{0.02(0.125)} = 1.002503 
+ 
+ 
+q = (1.002503 – 0.931731) / (1.073271 – 0.931731) = 0.500015 
+  
+And we build the binomial tree as follows: 
+At the first step in the tree, the stock price can either increase to 2820.00(1.073271) = 3026.62 or 
+decrease to 2820.00(0.931731) = 2627.48.  If the stock price increases, then at the next step the price 
+can either increase to 3026.62(1.073271) = 3248.39 or decrease to 3026.62(0.931731) = 2820.00. 
+ 
+At each step in the tree, the probability that the stock price increases is 50.0015% (this was the q that 
+we calculated earlier).  Therefore, the probability that the stock price will be 3248.39 in three months 
+is 25.0015%, the probability that the stock price will be 2820.00 is 50.0000%, and the probability that 
+the stock price will be 2448.11 is 24.9985%.  We could calculate these probabilities in Excel using the 
+function =binom.dist(#up, N, q, 0) where “#up” is the number of upsteps needed to reach that point in 
+the tree.  In this case, we need two upsteps to reach 3248.39, one upstep to reach 2820.00 (i.e., the 
+price can go up and then down or it can go down and then up), and zero upsteps to reach 2448.11.  
+ 
+Obviously, this is a very simplistic view of what can happen to the S&P 500 index level over the next 
+three months (i.e., we are assuming that it will be either 3248.39, 2820.00, or 2448.11).  But we can 
+get a more realistic distribution if we divide the three-month period into more time steps –– we just 
+increase the N in our model.  Fortunately, this is easy to do in Excel.  The key is to construct the tree in 
+the form of a right triangle and then it is easy to copy the formulas throughout the tree: 
+ 
+2820.00
+3026.62
+3248.39
+2627.48
+2820.00
+ 
+2448.11
+ 
+At this point, you should try this on your own.  Open the Binomial.xlsx file that you downloaded from 
+the LMS.  All of the input parameters for the example have been entered into the spreadsheet as well 
+as all of the formulas needed to compute the parameters for the tree.  All you need to do is input the 
+number of time steps you want and then multiply the current stock price by the u’s and the d’s to build 
+the tree.  Note that the “Input Parameters” and “Binomial Settings” have been named (press F3 and 
+click on “paste list” to see all the names).  So, to calculate the asset price in cell C13, just type 
+“=B13*u”.  Try to build the two-step tree that we have already discussed to make sure you can verify 
+my results. 
+ 
+3026.62
+2627.48
+3248.39
+2820.00
+2448.11
+2820.00
+
+
+ 
+ 
+5-step Binomial Tree  
+ 
+Now let’s build a five-step binomial tree to get a feel for a more realistic model of the S&P 500 over 
+the next three months.  You can start with the same spreadsheet as before but remember to change the 
+N under the columns labeled “Binomial Settings.” 
+ 
+When you are finished with the tree, you should have six possible asset prices at the end of the three-
+month period.  Now, in the column next to each asset price, compute the corresponding three-month 
+continuously compounded return, i.e., =ln(ST /S0).  In the next column, use the =binom.dist( ) function 
+described above to compute the probability of realizing each of these returns.  You might want to add 
+up the probabilities to make sure that they sum to one.  
+ 
+Now use your tree to complete the following steps:  
+ 
+a. Compute the expected three-month continuously compounded return. To do this, multiply each of 
+the returns (i.e., =ln(ST /S0)) by their corresponding probabilities and then add them all up.  
+ 
+b. Compute the expected stock price in three months.  Do this the same way as in part a, except now 
+multiply the stock prices (i.e., ST ) by the probabilities.  
+ 
+Save your work.  We will use this spreadsheet as a basis for discussion in the asynchronous lecture. 
+ 

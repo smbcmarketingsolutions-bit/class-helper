@@ -1,0 +1,287 @@
+"""Class Helper - MGMT 642 Futures & Options homework helper.
+
+FastAPI app: upload a screenshot of homework questions, get solutions on
+screen (trained on the course PDFs), export a real Excel workbook with live
+formulas (based on the black-scholes.xlsx / binomial.xlsx course templates),
+and double-check any solution with a second model.
+
+AI goes exclusively through the BRIGHTO gateway (Open WebUI):
+  POST https://llm.brighto.io/api/chat/completions  (Bearer BRIGHTO_API_KEY)
+Solving model : qwen4-35b-a3b            (env SOLVE_MODEL)
+Checker model : deepseek-v4.1-flash-fast (env CHECK_MODEL)
+No secrets are ever hardcoded; BRIGHTO_API_KEY must come from the environment.
+"""
+
+import base64
+import json
+import os
+import pathlib
+import re
+import shutil
+import tempfile
+import urllib.parse
+
+import httpx
+import openpyxl
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse, Response
+from fastapi.staticfiles import StaticFiles
+
+APP_DIR = pathlib.Path(__file__).resolve().parent
+TEXT_DIR = APP_DIR / "data" / "text"
+TEMPLATE_DIR = APP_DIR / "templates"
+
+BASE_URL = os.environ.get("BRIGHTO_BASE_URL", "https://llm.brighto.io")
+SOLVE_MODEL = os.environ.get("SOLVE_MODEL", "qwen4-35b-a3b")
+CHECK_MODEL = os.environ.get("CHECK_MODEL", "deepseek-v4.1-flash-fast")
+MAX_GUIDE_CHARS = int(os.environ.get("MAX_GUIDE_CHARS", "150000"))
+
+GUIDES: str | None = None
+
+
+def load_guides() -> str:
+    global GUIDES
+    if GUIDES is not None:
+        return GUIDES
+    parts = []
+    files = sorted(TEXT_DIR.glob("*.txt"))
+    if not files:
+        raise RuntimeError(f"No guide text found in {TEXT_DIR}")
+    for f in files:
+        parts.append(f"### {f.stem}\n\n{f.read_text(encoding='utf-8', errors='replace')}"[:MAX_GUIDE_CHARS])
+    joined = "\n\n".join(parts)
+    GUIDES = joined[:MAX_GUIDE_CHARS]
+    return GUIDES
+
+
+def require_key() -> str:
+    key = os.environ.get("BRIGHTO_API_KEY", "")
+    if not key:
+        raise HTTPException(
+            status_code=500,
+            detail="BRIGHTO_API_KEY is not set. Add it in Railway -> Variables "
+                   "(Ian enters the value himself; it is never committed).",
+        )
+    return key
+
+
+SOLVE_SYSTEM = """You are the class helper for MGMT 642 Futures and Options. You are trained on
+the complete course material below (weeks 1-5 pre-readings, homework and official solutions, plus
+the two course Excel templates). A student uploads a screenshot of homework questions. Read the
+questions from the screenshot carefully and answer ALL of them, matching the official solutions'
+method and terminology wherever the question overlaps with course material.
+
+Return ONLY a JSON object, no markdown fences, nothing before or after:
+{
+  "answers": [
+    {
+      "number": 1,                     // question number from the screenshot
+      "question": "short restatement of the question",
+      "solution": "full worked solution: reasoning, steps, numbers, units",
+      "final_answer": "the concise final answer",
+      "excel": null                    // OR an excel spec, see below
+    }
+  ],
+  "notes": "optional caveats"
+}
+
+EXCEL SPEC (only when the question benefits from an Excel worksheet; otherwise null):
+{"kind": "template", "template": "blackscholes" | "binomial",
+ "inputs": {"S": 2820, "X": 2875, "r": 0.03, "sigma": 0.2, "T": 0.25},
+ "cells":  {"F11": "=S*EXP(-b*T)*N_d1-X*EXP(-r_*T)*N_d2"}}
+  - "blackscholes": Black-Scholes worksheet. Named inputs: S, X, r (maps to cell C8/r_),
+    b (C9), sigma (C10), T (C11). Cell keys like "C6" set raw values, "F11" may hold a formula.
+  - "binomial": binomial tree worksheet (two sheets 'Call Option'/'Put Option'; inputs live on
+    'Call Option': S=C3, X=C4, r=C5, sigma=C7, T=C8, N=steps=F3). Extra cells via "cells".
+{"kind": "generic", "title": "Sheet title",
+ "rows": [["label", "value-or-=formula"], ["interest rate", 0.05]]}
+  - First cell of a row may be a label; the second may be a number OR a string starting with "="
+    (a live Excel formula). Optional "headers": [[...]].
+
+Prefer a template spec for anything Black-Scholes or binomial-tree related. Never emit markdown
+inside JSON strings beyond plain text."""
+
+CHECK_SYSTEM = """You are the double-checker for MGMT 642 Futures and Options. Another model solved
+a homework screenshot and produced the solution below. Using the same course training material,
+independently re-derive each answer and compare. Be strict on arithmetic and on which formula
+applies (cost of carry, hedging ratios, option payoff bounds, binomial parameters u/d/q, Black-
+Scholes d1/d2/N(d)). Reply ONLY with JSON:
+{"verdict": "agree" | "partial" | "disagree",
+ "per_question": [{"number": 1, "verdict": "...", "comment": "why", "corrected_final_answer": "only if different"}],
+ "summary": "one or two sentences overall"}
+No markdown fences."""
+
+
+def chat(messages: list, model: str) -> str:
+    key = require_key()
+    body = {
+        "model": model,
+        "messages": messages,
+        "stream": False,
+        "thinking": {"type": "disabled"},
+        "temperature": 0.2,
+    }
+    try:
+        r = httpx.post(
+            f"{BASE_URL}/api/chat/completions",
+            headers={"Authorization": f"Bearer {key}"},
+            json=body,
+            timeout=300.0,
+        )
+    except httpx.HTTPError as e:
+        raise HTTPException(502, f"BRIGHTO gateway unreachable: {e}")
+    if r.status_code == 401:
+        raise HTTPException(401, "Gateway rejected the key (401). Check BRIGHTO_API_KEY in Railway -> Variables.")
+    if r.status_code != 200:
+        raise HTTPException(502, f"BRIGHTO gateway returned {r.status_code}: {r.text[:400]}")
+    try:
+        content = r.json()["choices"][0]["message"]["content"]
+    except (KeyError, IndexError, ValueError) as e:
+        raise HTTPException(502, f"Unexpected gateway response shape: {e}: {r.text[:300]}")
+    return content
+
+
+def extract_json(text: str):
+    """Model output should be pure JSON; tolerate fences and prose around it."""
+    text = text.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```[a-zA-Z]*\n?", "", text)
+        text = re.sub(r"\n?```$", "", text.strip())
+    start, end = text.find("{"), text.rfind("}")
+    if start < 0 or end <= start:
+        raise HTTPException(502, "Model did not return JSON. Raw start: " + text[:300])
+    try:
+        return json.loads(text[start:end + 1])
+    except json.JSONDecodeError as e:
+        raise HTTPException(502, f"Model returned invalid JSON: {e}. Raw start: {text[start:start+300]}")
+
+
+BS_DEFAULT_CELLS = {  # completes the blanks the course template leaves for students
+    "F8": "=NORM.S.DIST(F5,TRUE)",
+    "F9": "=NORM.S.DIST(F6,TRUE)",
+    "F11": "=S*EXP(-b*T)*F8-X*EXP(-r_*T)*F9",
+    "F12": "=EXP(-b*T)*F8",
+    "F14": "=X*EXP(-r_*T)*(1-F9)-S*EXP(-b*T)*(1-F8)",
+    "F15": "=-EXP(-b*T)*(1-F8)",
+}
+INPUT_CELLS = {
+    "blackscholes": {"S": "C6", "X": "C7", "r": "C8", "b": "C9", "sigma": "C10", "T": "C11"},
+    "binomial": {"S": "C3", "X": "C4", "r": "C5", "sigma": "C7", "T": "C8", "N": "F3"},
+}
+TEMPLATE_FILES = {"blackscholes": "blackscholes.xlsx", "binomial": "binomial.xlsx"}
+
+app = FastAPI(title="Class Helper - MGMT 642")
+app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
+
+
+@app.get("/")
+def index():
+    return FileResponse(APP_DIR / "static" / "index.html")
+
+
+@app.get("/healthz")
+def healthz():
+    return {"ok": True, "models": {"solve": SOLVE_MODEL, "check": CHECK_MODEL}}
+
+
+@app.post("/api/solve")
+async def solve(image: UploadFile = File(...), question: str = Form("")):
+    if not image.content_type or not image.content_type.startswith("image/"):
+        raise HTTPException(400, "Upload a screenshot image (PNG/JPEG).")
+    raw = await image.read()
+    if len(raw) > 10 * 1024 * 1024:
+        raise HTTPException(400, "Screenshot too large (max 10 MB).")
+    b64 = base64.b64encode(raw).decode()
+    mime = image.content_type
+
+    guides = load_guides()
+    user_msg = (
+        f"[Course training material]\n\n{guides}\n\n"
+        f"[Task] Answer every homework question visible in the attached screenshot.\n"
+        f"{('Student note: ' + question) if question else ''}"
+    )
+    messages = [
+        {"role": "system", "content": SOLVE_SYSTEM},
+        {"role": "user", "content": [
+            {"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}},
+            {"type": "text", "text": user_msg},
+        ]},
+    ]
+    out = extract_json(chat(messages, SOLVE_MODEL))
+    if not isinstance(out.get("answers"), list) or not out["answers"]:
+        raise HTTPException(502, "Solver returned no answers.")
+    for a in out["answers"]:
+        a.setdefault("excel", None)
+    return out
+
+
+@app.post("/api/doublecheck")
+async def doublecheck(payload: dict):
+    solution = payload.get("solution", "")
+    if not solution:
+        raise HTTPException(400, "Missing solution text.")
+    guides = load_guides()
+    messages = [
+        {"role": "system", "content": CHECK_SYSTEM},
+        {"role": "user", "content": [
+            {"type": "text", "text":
+                f"[Course training material]\n\n{guides}\n\n"
+                f"[Candidate solution to verify]\n{solution[:60000]}"},
+        ]},
+    ]
+    verdict = extract_json(chat(messages, CHECK_MODEL))
+    return {"verdict": verdict}
+
+
+@app.post("/api/export")
+async def export(payload: dict):
+    spec = payload.get("excel") or {}
+    kind = spec.get("kind")
+    label = re.sub(r"[^\w\-]+", "_", payload.get("label", "solution"))[:60] or "solution"
+
+    if kind == "template":
+        tname = spec.get("template")
+        if tname not in TEMPLATE_FILES:
+            raise HTTPException(400, f"Unknown template '{tname}'.")
+        src = TEMPLATE_DIR / TEMPLATE_FILES[tname]
+        tmp = pathlib.Path(tempfile.mkdtemp()) / "mgmt642_template.xlsx"
+        shutil.copy(src, tmp)
+        wb = openpyxl.load_workbook(tmp)
+        ws = wb["BlackScholes"] if tname == "blackscholes" else wb["Call Option"]
+        cells = INPUT_CELLS[tname]
+        for name, cell in cells.items():
+            v = (spec.get("inputs") or {}).get(name)
+            if v is not None:
+                ws[cell] = v
+        extra = spec.get("cells") or {}
+        if tname == "blackscholes":
+            for cell, f in BS_DEFAULT_CELLS.items():
+                ws[cell] = extra.pop(cell, f)
+        for cell, v in extra.items():
+            ws[cell] = v
+        wb.save(tmp)
+    elif kind == "generic":
+        wb = openpyxl.Workbook()
+        ws = wb.active
+        ws.title = (spec.get("title") or "Solution")[:31]
+        for row in spec.get("headers") or []:
+            ws.append(row)
+        for row in spec.get("rows") or []:
+            ws.append(row)
+        tmp = pathlib.Path(tempfile.mkdtemp()) / "mgmt642_solution.xlsx"
+        wb.save(tmp)
+    else:
+        raise HTTPException(400, "This answer has no Excel spec.")
+
+    filename = f"MGMT642_{label}.xlsx"
+    data = tmp.read_bytes()
+    shutil.rmtree(tmp.parent, ignore_errors=True)
+    quoted = urllib.parse.quote(filename)
+    resp = Response(
+        content=data,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    )
+    resp.headers["Content-Disposition"] = (
+        f'attachment; filename="{filename}"; filename*=UTF-8\'\'{quoted}'
+    )
+    return resp

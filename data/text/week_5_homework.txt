@@ -1,0 +1,114 @@
+  
+MGMT 642 
+FUTURES AND OPTIONS 
+ 
+Lead Faculty:   
+Prof. Jeff Fleming 
+ 
+ 
+WEEK 5 
+HOMEWORK 
+ 
+Questions 
+ 
+1. What does the Black-Scholes model assume about the distribution of returns on the underlying asset? 
+ 
+2. Is an option more or less risky than the underlying asset?  Why?  How does an option’s risk change 
+when the asset’s price changes? 
+ 
+3.  Should you use the Black-Scholes model or the binomial model to value a European-style option?  
+an American-style option?  Explain.  
+ 
+4. To value futures options, we set the cost of carry rate equal to zero.  Why?  
+ 
+5. Consider a firm manager who owns executive stock options.  The options allow the manager to 
+buy the firm’s stock during the next five years at a price of $100.  The manager now must decide 
+between two alternatives for expanding the firm’s production facilities –– both have the same NPV 
+but the second is more risky.  What effect could the stock options have on the manager’s decision? 
+ 
+6. A classmate of yours still doesn’t understand why the firm should invest in the Q project (Lecture 
+Slides, p. 80).  Explain why the Q1 project should be undertaken even though both Q1 and Q2 
+appear to be negative NPV projects.   
+ 
+7.  A utility is deciding whether to invest in cofiring equipment which would allow the firm to easily 
+switch between burning coal or natural gas depending on which one is cheaper.  
+ 
+a. Describe the option implicit in the cofiring investment.  
+ 
+b. Is the option value higher or lower if coal and natural gas prices are highly volatile? 
+ 
+c. Is the option value higher or lower if coal and natural gas prices are highly correlated? 
+ 
+Problems 
+ 
+1.  Consider a five-month European call option on a stock.  The current stock price is $58.25 and the 
+option’s exercise price is $60.  The volatility of the stock’s returns is 30%, the stock will not pay 
+any dividends during the next five months, and the riskless interest rate is 6%.  Value the option 
+using the Black-Scholes model.  Compare your answers to those obtained using your 5- and 10-
+step binomial trees (Week 4 Homework, Problems 4 and 5). 
+ 
+2.  Use a 10-step binomial tree to value American-style options on oil futures.  The current futures 
+price is $61.70, the volatility rate is 30%, and the riskless interest rate is 6%.     
+ 
+a. Compute the value of a six-month American call option on oil futures with an exercise price of 
+$65.  Re-compute the value assuming that the option is European style.  Compare your answers 
+to determine the value of early exercise. 
+ 
+
+
+ 
+ 
+– 2 – 
+b. Repeat part a for a put option with the same parameters as the call.  
+ 
+c. Suppose the call option in part a is actually trading at a price of $4.25.  Based on this price, 
+what is the implied volatility rate?  
+ 
+d. Suppose you want to create a price collar.  You buy the call option in part a for $4.25 and you 
+also want to sell a put option.  What should be the exercise price of the put in order for the 
+collar to have zero upfront cost?  
+ 
+3. The current spot price of Euros is $1.3506 and the volatility rate is 10%.  The riskless interest rates 
+in the U.S. and in Euros are 4.0% and 3.2%, respectively (both rates are continuously compounded).  
+This implies that the cost of carry rate for Euros is 4.0% – 3.2% = 0.8%, i.e., if we use dollars to 
+buy Euros, we incur a cost of funds of 4.0% (the same as if we buy any other asset) but we receive 
+a yield in the form of access to the foreign interest rate of 3.2%.  
+ 
+a.  Use the Black-Scholes model to value a two-month European-style put option on Euros with an 
+exercise price of $1.35. 
+ 
+b.  Using the cost of carry model, what should be the current two-month futures price of Euros? 
+ 
+c. Assume that the current futures price equals your answer in part b and that the volatility of a 
+futures contract is the same as the volatility of spot.  Use the Black-Scholes model to value a two-
+month European-style put option on Euro futures with an exercise price of $1.35. 
+ 
+4. Consider a two-month exotic option on the Euro.  The option pays $100 if the spot price of Euros 
+exceeds $1.44 and otherwise it pays nothing.  The option can be exercised at any time (as long as 
+St > 1.44) but it gets “knocked out” (i.e., it ceases to exist) if the spot price ever reaches $1.52.  
+The current spot price, volatility rate, and riskless interest rates are as given in Problem 3.  Value the 
+option using a modified version of your ten-step binomial tree from Problem 2.  
+ 
+5.  Consider the OPEK example again (Lecture Slides, p. 85).  Suppose the price of the one-year lease 
+is $100 and the price of the two-year lease is $150.  Alternatively, OPEK could arrange a deal 
+where it obtains the two-year lease for $100 upfront plus a commitment that if production begins in 
+the second year, the firm will pay 40% of all future net revenues (i.e., after subtracting OPEK’s 
+development costs).  Which arrangement should OPEK accept? 
+ 
+6. NetLink is an internet service provider that wants to position itself for the potentially lucrative PCTV 
+business.  By immediately investing in PCTVs, the firm could generate cash flows with a present 
+value of $600m; however, due to its inexperience in TVs, the entry would require an investment of 
+$500m.  Alternatively, the firm could expand first into the TV business.  This would cost $300m 
+and generate cash flows with a present value of $100m.  More importantly, the expansion alters the 
+possibilities in the PCTV business.  The present value of the PCTV revenues increase to $800m 
+(with a volatility of 30%), and it would cost the firm $550m to enter the PCTV business in one year 
+and $650m to enter in two years. After two years, it would be unprofitable to enter the market.  The 
+riskless interest rate is 9.5%.  What should the firm do? 
+ 
+7. Your firm has the opportunity to invest in new energy-efficient equipment.  The equipment costs 
+$1000 and, given current fuel prices, would save the company $250 (after taxes) per year forever.  
+Of course, fuel prices are uncertain, and after one year the expected savings for all future years 
+could turn out to be either $50/year or $450/year (with equal probability).  The project’s cost of 
+capital is 15% and the riskless interest rate is 10% compounded continuously.  What is the project’s 
+NPV if the firm buys today?  What is the value of waiting a year to decide whether to buy? 
+ 

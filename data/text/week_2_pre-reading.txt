@@ -1,0 +1,128 @@
+  
+MGMT 642 
+FUTURES AND OPTIONS 
+ 
+Lead Faculty:   
+Prof. Jeff Fleming 
+ 
+ 
+WEEK 2 
+PRE-READING 
+When valuing derivative securities, it is usually most convenient to use interest rates that are expressed 
+with continuous compounding.  The reason for this is that the trading strategy underlying the valuation 
+often needs to be rebalanced continuously over time, and thus the interest earned on the strategy also 
+needs to be recognized continuously.  You’ve probably seen continuous compounding before so we 
+won’t spend lecture time on the details.  But, in case you need a refresher, this handout explains the 
+intuition and the mechanics.  
+ 
+Compounding Frequency 
+ 
+Suppose you invest $x today and you want to know the future value of the investment.  In general, this 
+can be written as  
+ 
+ 
+FV(x) = x(1 + r/n)nT 
+(1) 
+ 
+where r is the annualized interest rate, T is the length of the holding period in years, and n is the 
+number of compounding periods per year.  For example, if you invest $100 for 18 months at 8% com-
+pounded semiannually, the future value is  
+ 
+FV(100) = 100(1 + 0.08/2)2(1.5) = 112.4864 
+ 
+The intuition is that you earn 4% per six-month period (i.e., 0.08/2) and there are three six-month 
+periods during the 18 months (i.e., 2(1.5)).  Now let’s see what happens as we increase the compound-
+ing frequency. 
+ 
+ 
+Compounding  
+Periods 
+Future 
+Effective 
+ 
+Frequency 
+Per Year 
+Value 
+Annual Rate 
+ 
+ 
+Annual 
+1 
+112.2369 
+8.0000 
+ 
+Semiannual 
+2 
+112.4864 
+8.1600 
+ 
+Quarterly 
+4 
+112.6162 
+8.2432 
+ 
+Monthly 
+12 
+112.7048 
+8.3000 
+ 
+Daily 
+365 
+112.7482 
+8.3278 
+ 
+Hourly 
+8,760 
+112.7496 
+8.3287 
+ 
+Holding the interest rate fixed (8%), the table shows that increasing the compounding frequency in-
+creases the future value of the investment.  This shouldn’t be surprising because the effective interest 
+rate earned on the investment increases with the frequency of compounding.  To compute the effective 
+annual rate, we can use equation (1) to calculate the future value of $1 after one year (i.e., T = 1) and 
+then subtract one from the result.  
+ 
+ 
+
+
+ 
+ 
+ 
+Continuous Compounding 
+ 
+The logic behind continuous compounding is that we let the number of compounding periods in equa-
+tion (1) go to infinity (i.e., n   ).  As this happens, (1 + r/n)nT  erT where e = 2.71828 is the base 
+for natural logarithms.  Thus, the formula for the future value under continuous compounding is 
+  
+ 
+FV(x) = xerT 
+(2) 
+ 
+In the case of our example, we can calculate FV(x) = 100e.08(1.5) using the formula =100*exp(.08*1.5) 
+in Excel.  The answer is 112.7497 which makes sense given our previous results for daily and hourly 
+compounding.  
+ 
+Now consider the present value under continuous compounding.  Dividing both sides of equation (2) 
+by the compounding factor erT, we get FV(x)e–rT = x.  In other words, we obtain the present value by 
+simply multiplying the future value by e–rT.  Therefore, the general formula for the present value under 
+continuous compounding is  
+ 
+ 
+PV(y) = ye–rT 
+(3) 
+ 
+In terms of our example, the present value of 112.7494 paid in 18 months is 112.7494e–.08(1.5) = 100.  
+ 
+We can also use these formulas to compute the continuously compounded rate of return on an invest-
+ment.  For example, consider a zero-coupon bond that is worth $100 today and will pay $112.7494 in 
+18 months.  We want to compute the annualized and continuously compounded interest rate earned on 
+the bond.  Using equation (3), we know that 100 = 112.7494e–rT.  Rearranging to isolate r,  
+ 
+r = ln[112.7494/100] / T 
+ 
+We can calculate this using the formula =ln(112.7494/100)/1.5 in Excel.  The solution is r = 8%.     
+ 
+For the purposes of this course, you should know the present and future value formulas above and you 
+should know how to calculate these values on your laptop (i.e., you will have to do this on the exam).     
+ 
+ 

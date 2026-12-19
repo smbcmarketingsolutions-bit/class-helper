@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class Helper — MGMT 642</title>
+<style>
+  :root { --ink:#1c2333; --accent:#2456d6; --ok:#0a7d3c; --warn:#b35a00; --bad:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", sans-serif; color:var(--ink); background:#f4f6fb; }
+  header { background:var(--ink); color:#fff; padding:14px 22px; display:flex; justify-content:space-between; align-items:baseline; }
+  header h1 { font-size:1.1rem; margin:0; }
+  header span { opacity:.75; font-size:.85rem; }
+  main { max-width:860px; margin:26px auto; padding:0 16px; }
+  #drop { border:2px dashed #b9c2d8; border-radius:12px; background:#fff; padding:34px 20px; text-align:center; cursor:pointer; }
+  #drop.hover { border-color:var(--accent); background:#eef3ff; }
+  #drop img { max-height:180px; margin-top:14px; border-radius:6px; }
+  textarea { width:100%; margin-top:12px; border:1px solid #cfd6e6; border-radius:8px; padding:10px; font:inherit; resize:vertical; }
+  button { font:inherit; border:none; border-radius:8px; padding:10px 18px; cursor:pointer; }
+  .primary { background:var(--accent); color:#fff; margin-top:14px; }
+  .small { padding:6px 12px; font-size:.85rem; border-radius:6px; }
+  .export { background:#0a7d3c; color:#fff; }
+  .check  { background:#5b3ea9; color:#fff; }
+  .err { background:#fdecea; color:var(--bad); border-radius:8px; padding:10px 14px; margin-top:14px; white-space:pre-wrap; }
+  .answer { background:#fff; border-radius:12px; padding:18px 22px; margin-top:16px; box-shadow:0 1px 4px rgba(0,0,0,.07); }
+  .answer h3 { margin:0 0 6px; font-size:1rem; color:var(--accent); }
+  .q { font-weight:600; margin-bottom:8px; }
+  .sol { white-space:pre-wrap; line-height:1.5; }
+  .final { margin-top:10px; padding:8px 12px; background:#eef7f0; border-left:3px solid var(--ok); border-radius:0 6px 6px 0; }
+  .row-btns { margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; }
+  .verdict { margin-top:10px; padding:10px 14px; border-radius:8px; white-space:pre-wrap; }
+  .v-agree { background:#eef7f0; border-left:3px solid var(--ok); }
+  .v-partial { background:#fff4e5; border-left:3px solid var(--warn); }
+  .v-disagree { background:#fdecea; border-left:3px solid var(--bad); }
+  #status { margin-top:14px; color:#555; }
+  .spin { display:inline-block; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg);} }
+</style>
+</head>
+<body>
+<header><h1>Class Helper</h1><span>MGMT 642 Futures &amp; Options · trained on weeks 1–5</span></header>
+<main>
+  <div id="drop">
+    <p><strong>Drop a screenshot of your homework questions here</strong><br>or click to choose a file (PNG/JPEG)</p>
+    <input type="file" id="file" accept="image/*" hidden>
+    <img id="preview" alt="" hidden>
+  </div>
+  <textarea id="note" rows="2" placeholder="Optional: add context for the solver (which week, what you tried...)"></textarea>
+  <button class="primary" id="go" disabled>Solve questions</button>
+  <div id="status"></div>
+  <div id="errs"></div>
+  <div id="out"></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+let file = null;
+
+$("#drop").onclick = () => $("#file").click();
+$("#file").onchange = e => setFile(e.target.files[0]);
+$("#drop").ondrop = e => { e.preventDefault(); setFile(e.dataTransfer.files[0]); };
+$("#drop").ondragover = e => { e.preventDefault(); $("#drop").classList.add("hover"); };
+$("#drop").ondragleave = () => $("#drop").classList.remove("hover");
+
+function setFile(f) {
+  if (!f) return;
+  file = f;
+  const img = $("#preview");
+  img.src = URL.createObjectURL(f);
+  img.hidden = false;
+  $("#go").disabled = false;
+}
+
+$("#go").onclick = async () => {
+  if (!file) return;
+  const fd = new FormData();
+  fd.append("image", file);
+  fd.append("question", $("#note").value);
+  $("#errs").innerHTML = ""; $("#out").innerHTML = "";
+  $("#status").innerHTML = '<span class="spin">⏳</span> Solving…';
+  try {
+    const r = await fetch("/api/solve", { method:"POST", body: fd });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.detail || ("HTTP " + r.status));
+    render(j);
+    $("#status").textContent = "";
+  } catch (e) {
+    $("#errs").innerHTML = `<div class="err">${e.message}</div>`;
+    $("#status").textContent = "";
+  }
+};
+
+function render(j) {
+  const out = $("#out");
+  out.innerHTML = "";
+  (j.answers || []).forEach((a, i) => {
+    const d = document.createElement("div");
+    d.className = "answer";
+    d.innerHTML = `
+      <h3>Question ${a.number ?? "?"}</h3>
+      <div class="q">${esc(a.question)}</div>
+      <div class="sol">${esc(a.solution)}</div>
+      ${a.final_answer ? `<div class="final"><strong>Answer:</strong> ${esc(a.final_answer)}</div>` : ""}
+      <div class="row-btns">
+        <button class="small export" ${a.excel ? "" : "disabled title='no Excel needed'"}>Export in Excel</button>
+        <button class="small check">Double check solution</button>
+      </div>
+      <div class="vc"></div>`;
+    d.querySelector(".export").onclick = async ev => {
+      const btn = ev.target; btn.disabled = true; btn.textContent = "Exporting…";
+      try {
+        const r = await fetch("/api/export", {
+          method:"POST", headers:{ "Content-Type":"application/json" },
+          body: JSON.stringify({ excel: a.excel, label: "Q" + (a.number ?? i+1) })
+        });
+        if (!r.ok) throw new Error((await r.json()).detail || "export failed");
+        const blob = await r.blob();
+        const aEl = document.createElement("a");
+        aEl.href = URL.createObjectURL(blob);
+        aEl.download = `MGMT642_Q${a.number ?? i+1}.xlsx`;
+        aEl.click();
+      } catch (e) { alert("Export failed: " + e.message); }
+      btn.disabled = false; btn.textContent = "Export in Excel";
+    };
+    d.querySelector(".check").onclick = async ev => {
+      const btn = ev.target; btn.disabled = true; btn.textContent = "Checking…";
+      const vc = d.querySelector(".vc");
+      vc.innerHTML = "";
+      try {
+        const r = await fetch("/api/doublecheck", {
+          method:"POST", headers:{ "Content-Type":"application/json" },
+          body: JSON.stringify({ solution:
+            `Question: ${a.question}\n\nSolution:\n${a.solution}\n\nFinal answer: ${a.final_answer || ""}` })
+        });
+        const j = await r.json();
+        if (!r.ok) throw new Error(j.detail || "HTTP " + r.status);
+        showVerdict(vc, j.verdict, a);
+      } catch (e) {
+        vc.innerHTML = `<div class="verdict v-disagree">Check failed: ${esc(e.message)}</div>`;
+      }
+      btn.disabled = false; btn.textContent = "Double check solution";
+    };
+    out.appendChild(d);
+  });
+  if (j.notes) {
+    const n = document.createElement("div");
+    n.className = "answer"; n.textContent = "Notes: " + j.notes;
+    out.appendChild(n);
+  }
+}
+
+function showVerdict(el, v, a) {
+  const cls = v.verdict === "agree" ? "v-agree" : v.verdict === "partial" ? "v-partial" : "v-disagree";
+  let lines = [`<strong>${esc(v.verdict || "?")}</strong> — ${esc(v.summary || "")}`];
+  (v.per_question || []).forEach(p => {
+    if (p.comment) lines.push(`Q${p.number ?? "?"}: ${esc(p.comment)}`);
+    if (p.corrected_final_answer) lines.push(`<em>Corrected answer:</em> ${esc(p.corrected_final_answer)}`);
+  });
+  el.innerHTML = `<div class="verdict ${cls}">${lines.map(l => `<div>${l}</div>`).join("")}</div>`;
+}
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;" }[c])); }
+</script>
+</body>
+</html>

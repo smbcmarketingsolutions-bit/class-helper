@@ -1,0 +1,131 @@
+  
+MGMT 642 
+FUTURES AND OPTIONS 
+ 
+Lead Faculty:   
+Prof. Jeff Fleming 
+ 
+ 
+WEEK 1 
+HOMEWORK 
+ 
+Questions 
+ 
+1. What is the difference between a long forward position and a short forward position?  between a 
+long call option and a short call option?  between a call option and a put option?   
+ 
+2. It is often said that derivatives are a zero-sum game.  What does this mean?  
+ 
+3. Why do futures traders need to post margin when they enter into a position?  
+ 
+4.  Explain the difference between buying a forward contract when the forward price is $100 and 
+buying a call option with an exercise price of $100.  In particular, compare how much you would 
+pay under the two contracts to take delivery of the underlying asset. 
+ 
+5.  Explain why a forward contract can be used for either hedging or speculation.   
+ 
+6. Why would an investor prefer trading derivatives to trading the underlying asset in the spot market? 
+ 
+7. The Chicago Board of Trade lists futures and option contracts on long-term U.S. Treasury bonds.  
+What types of traders are likely to use these contracts?   
+ 
+Problems 
+ 
+1. Consider an investor who sells a forward contract on 5,000 bushels of corn at a forward price of 
+338 cents per bushel.  What is the investor’s profit (and when is it received) if the spot price of 
+corn at delivery is (a) 320 cents per bushel?  (b) 360 cents per bushel?  How would your answers 
+differ if the investor sold a futures contract instead of a forward contract?  
+ 
+2. Suppose you buy a one-year forward contract on the S&P 500 at a price of F0 = 2075.00, and you 
+pay P = 73.00 for a one-year put option on the forward contract with an exercise price of X = 2025.  
+Draw the payoff diagram for the combined position.   
+ 
+3.  For each of the following option positions, assume that an investor acquires the position in August, 
+the expiration date is December 15, and it is now December 15.  In each case, describe the condi-
+tions under which the option would be exercised and when the investor would realize a profit.  
+ 
+a. A long call option that cost $6.00 in August and has an exercise price of $80. 
+ 
+b. A long put option that cost $2.50 in August and has an exercise price of $90. 
+ 
+c. A short call option with an exercise price of $75 that was trading for $10.00 in August.  
+ 
+d. A short put option with an exercise price of $85 that was trading for $4.75 in August.  
+ 
+
+
+ 
+ 
+ 
+4.  On August 1, a firm enters a long forward position to buy 100 million Japanese yen in December.  
+Two months later, the firm enters a short forward position on 100 million yen for delivery in De-
+cember.  What is the payoff on this strategy and when is it received? 
+ 
+5.  Consider a firm that issues oil-indexed bonds.  The bonds have zero coupon payments and promise 
+to pay $1000 at maturity.  In addition, if the spot price of oil at maturity (ST) exceeds $80/barrel, 
+the bonds pay an extra amount equal to 160 × (ST – 80).  This extra amount, however, is capped at a 
+maximum of $2000 (which corresponds to ST = 92.50).  Show that this bond is equivalent to the 
+combination of an ordinary zero-coupon bond, a long call option on oil, and a short call option on 
+oil.  What are the exercise prices of the two call options?   
+ 
+6.  Refinery, Inc. will buy a thousand barrels of oil in December.  The forward price of oil for delivery 
+in December is $79.20/bbl., and the prices of December call and put options with an exercise price 
+of $80/bbl. are $5.00 and $6.00, respectively.   
+ 
+a. Should Refinery buy or sell forward contracts to hedge its exposure to oil prices?  How many 
+contracts should the firm trade?  Draw a payoff diagram showing how the firm’s purchase price 
+(both with and without hedging) varies with the spot price of oil in December.  
+ 
+b. Suppose Refinery trades half as many forward contracts as you assumed in part a.  Redraw the 
+firm’s payoff diagram and then explain the intuition. 
+ 
+c. If Refinery wants to hedge using options, should it trade calls or puts?  Buy or sell?  How many 
+contracts?  Draw a payoff diagram showing how the firm’s purchase price (with and without 
+hedging) varies with the spot price of oil in December.  
+ 
+7.  The S&P 500 index level is currently $2100.  A speculator believes that the index will increase to 
+over $2300 by the end of the year.  She wants to trade on this view and has $84,000 to invest.  The 
+following prices are available:   
+ 
+ 
+ 
+Security 
+Price 
+ 
+ 
+ 
+Dec futures 
+ 2110.00 
+   
+Dec X = 2100 calls 
+ 
+84.00 
+   
+Dec X = 2200 calls 
+ 
+43.00 
+   
+Dec X = 2300 calls 
+ 
+19.00 
+ 
+ 
+The future value of S&P 500 dividends paid between now and December (i.e., if the dividends are 
+invested at the riskless rate) is $15.00 per index unit.  Thus, if the investor buys the spot index and 
+the index increases to $2300 in December, the total value of the position would be $2315. 
+ 
+a. How many units of the spot index could the investor buy with her $84,000?  How many futures 
+contracts?  How many of each option contract?  Compute the dollar payoffs and the returns for 
+each of these investments assuming that the index level in December turns out to be 2000, 2100, 
+2200, 2300, or 2400.  
+ 
+b. Which investment offers the greatest leverage?  Which is the most risky? 
+ 
+c. How would you explain the differences in returns associated with the different option exercise 
+prices? 
+ 
+8.  Suppose the spot price of gold is $1200 per ounce and the forward price for delivery in one year is 
+$1350.  Consider an arbitrageur who can borrow money at 10% per year (simple interest).  How 
+could the arbitrageur profit from this situation?  (Assume that it costs nothing to store gold.) 
+ 
+ 

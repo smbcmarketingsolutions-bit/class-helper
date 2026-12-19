@@ -1,0 +1,613 @@
+ 
+ 
+  
+MGMT 642 
+FUTURES AND OPTIONS 
+ 
+Lead Faculty:   
+Prof. Jeff Fleming 
+ 
+ 
+WEEK 3 
+HOMEWORK SOLUTIONS 
+ 
+Questions 
+ 
+1.  A perfect hedge does lock in a specific price (i.e., there is no risk) but it’s generally not the current 
+spot price.  Selling futures locks in a price equal to the current futures price which is different than 
+the current spot price unless the cost of carrying the asset is zero.  
+ 
+2. Basis risk is the possibility of unexpected changes in the basis between futures and spot prices dur-
+ing the hedge.  If the position being hedged is deliverable against the futures contract and the hedge 
+is held to futures maturity, then there is no basis risk (FT = ST) and the hedge is perfect.  However, 
+if the hedge is unwound early or if the spot position isn’t deliverable against the futures contract, 
+then there’s no guarantee of the relation between F and S and this uncertainty is called basis risk. 
+ 
+3.  What the executive says about oil price movement may be true but this doesn’t justify not hedging.  
+The point of hedging is to reduce the uncertainty of future cash flows, not to try and “guess right.”  
+ 
+4.  In the absence of market imperfections, hedging doesn’t affect firm value –– it simply changes the 
+firm’s risk/return profile.  An investor could accomplish the same thing by selling the firm’s stock 
+and investing in treasury bills.  Hedging can create value, however, if there is some market imper-
+fection whose cost is reduced (or whose benefit is increased) by reducing the uncertainty of the 
+firm’s cash flows.  One example is bankruptcy costs.  If bankruptcy occurs, some of the firm’s cash 
+flows go to external parties (e.g., attorneys, appraisers, etc.) rather than being split between stock-
+holders and bondholders.  By hedging, the firm reduces the probability of bankruptcy (and thus the 
+expected bankruptcy costs) and this increases the value of the firm.  Other market imperfections 
+that can motivate hedging include the threat of forgoing positive NPV projects due to insufficient 
+capital, the costs of having to issue new debt or equity, agency costs, and taxes. 
+ 
+5. A party to an interest rate swap simply pays the difference between the interest on a fixed versus 
+floating rate loan, i.e., the principal is never exchanged.  Therefore, the only default risk is that the 
+interest differential(s) cannot be paid.  
+ 
+6.  The risk is that the (short-term) floating rates paid on deposits increase relative to the (long-term) 
+fixed rates received on the loans.  The bank can hedge this risk with an interest rate swap where it 
+pays fixed and receives floating.  
+ 
+7. The firm is a buyer of oil so it needs a hedge that pays off when prices increase –– this means the 
+firm should buy call options.  After hedging, the firm’s net purchase price is ST – Max(0, ST – X) + 
+FV(C), where ST is the spot price that the firm pays, Max(0, ST – X) is the payoff on the call options 
+(which reduces the firm’s purchase price), and FV(C) is the future value of the option premium 
+(i.e., C is paid today rather than in one year).  Thus, if ST < X the net purchase price is ST + FV(C) 
+and if ST > X the net purchase price is capped at X + FV(C). 
+ 
+
+
+ 
+ 
+– 2 – 
+Problems 
+ 
+1.  a.  The cost of carry model implies that   
+ 
+ 
+F0 = (S0 + PVS) erT – CY 
+ 
+ = (1.5795 + 0.06) e0.05(6/12) – 0 
+ 
+ = 1.6810 
+ 
+ 
+b.  Using the formula above, the futures price should now be (1.8000 + 0) e0.05(0) – 0 = 1.8000.  HOI 
+bought futures at 1.6810 and sold at 1.8000 so its profits on the futures position are 0.1190.  These 
+profits subsidize the firm’s purchase price in the spot market:  its hedged purchase price is 1.8000 
+– 0.1190 = 1.6810 which equals the original futures price.  If instead the spot price in Dec turns 
+out to be 1.4000, the corresponding futures price is 1.4000, the firm’s profits in the futures market 
+are 1.4000 – 1.6810 = –0.2810 and the firm’s hedged purchase price is 1.4000 + 0.2810 = 1.6810. 
+ 
+  c.  The futures price should now be (1.8000 + 0.01) e0.05(1/12) – 0 = 1.8176.  The firm bought futures 
+at 1.6810 and now sells at 1.8176 so its profits on the futures position are 0.1366 and the firm’s 
+hedged purchase price is 1.8000 – 0.1366 = 1.6634.  If instead the spot price in Nov turns out to be 
+1.4000, the futures price would be (1.4000 + 0.01) e0.05(1/12) – 0 = 1.4159, the firm’s profits on the 
+futures position are 1.4159 – 1.6810 = –0.2651 and its hedged purchase price is 1.4000 + 0.2651 = 
+1.6651.  Note that there is not much uncertainty about the hedged purchase price (i.e., it’s either 
+1.6634 or 1.6651) because we haven’t included any basis risk yet (see below).  But the hedged 
+purchase price is lower than it is in part b.  The intuition for this is that the firm buys the heating 
+oil earlier and therefore implicitly incurs carrying costs from Nov to Dec. 
+ 
+  d.  The following table shows how the results change with the riskless interest rate in Nov: 
+ 
+  
+ 
+rNov = 3% 
+rNov = 7% 
+ 
+  
+ 
+SNov = 1.8000 SNov = 1.4000 
+SNov = 1.8000 SNov = 1.4000 
+ 
+ 
+Futures price 
+1.8145 
+1.4135 
+1.8206 
+1.4182 
+  
+Profit (loss) on futures 
+0.1335 
+–0.2675 
+0.1396 
+–0.2628 
+  
+Hedged purchase price 
+1.6665 
+1.6675 
+1.6604 
+1.6628 
+ 
+Basis risk arises because the firm is unwinding its hedge prior to expiration.  The point of this 
+question was to see how much this basis risk is driven by uncertainty about the riskless interest 
+rate.  The results indicate that the answer is “not much.”  We considered a fairly wide range of 
+possible interest rates but the hedged purchase price still falls within a range of 1.6604 to 1.6675.   
+ 
+  e.  The following table shows how the results change with the convenience yield in Nov: 
+ 
+ 
+ 
+CYNov = 0.0000 
+CYNov = 0.0500 
+ 
+  
+ 
+SNov = 1.8000 SNov = 1.4000 
+SNov = 1.8000 SNov = 1.4000 
+ 
+ 
+Futures price 
+1.8176 
+1.4159 
+1.7676 
+1.3659 
+  
+Profit (loss) on futures 
+0.1366 
+–0.2651 
+0.0866 
+–0.3151 
+  
+Hedged purchase price 
+1.6634 
+1.6651 
+1.7134 
+1.7151 
+ 
+The first case (CY = 0) is the same as part c.  The second case shows that changes in convenience 
+yield can have a big effect on hedging effectiveness.  When the convenience yield is higher, the 
+futures price is lower and the firm’s profits on the futures position decrease by the same amount.  As 
+a result, increases in convenience yield lead to a larger hedged purchase price.   
+ 
+
+
+ 
+ 
+– 3 – 
+  f.  The following table shows how the results change with the gulf coast price of heating oil (S*Nov): 
+ 
+ 
+ 
+SNov = 1.8000 
+SNov = 1.4000 
+ 
+  
+ 
+S*Nov = 1.7500 S*Nov = 1.8500 
+S*Nov = 1.3500 S*Nov = 1.4500 
+ 
+ 
+Futures price 
+1.8176 
+1.8176 
+1.4159 
+1.4159 
+ 
+Profit (loss) on futures 
+0.1366 
+0.1366 
+–0.2651 
+–0.2651 
+  
+Hedged purchase price 
+1.6134 
+1.7134 
+1.6151 
+1.7151 
+ 
+In this case, the futures prices and the profits and losses are the same as in part c; only the purchase 
+price paid by the firm in the spot market is different.  If this price is $0.0500 lower than the 
+benchmark NY harbor price, then the firm’s hedged purchase price is lower by the same amount.  
+And the reverse is true if the firm’s spot purchase price is higher than the NY harbor price.  Thus, 
+the basis risk associated with cross hedging is directly linked to the correlation between the prices 
+for NY and gulf coast delivery.  
+ 
+2.  a.  The portfolio manager should sell 659.7 S&P 500 futures contracts.  The regression indicates 
+that the portfolio value is expected to change by 0 + 659.7(SPF) for a given-sized change in the 
+S&P 500 futures price.  By selling 659.7 futures contracts, the portfolio manager offsets this effect.  
+Now the expected change in portfolio value is 0 + 659.7(SPF) – 659.7(SPF) = 0 and the portfo-
+lio is independent of S&P 500 futures prices.  In addition, by the nature of ordinary least squares 
+(OLS) regression, the estimate of SPF minimizes the variance of the regression error, so using this 
+estimate as the hedge ratio also results in the portfolio that has the minimum variance.  Finally, the 
+regression R2 = 0.900 which indicates that S&P 500 futures price changes explain 90% of the 
+variance of the (unhedged) portfolio value.  Therefore, by selling SPF = 659.7 futures contracts, 
+we anticipate eliminating 90% of the portfolio’s variance. 
+ 
+  b.  The regression indicates that TBF = 439.8.  Therefore, the portfolio manager should sell 439.8 
+T-bond futures contracts in order to optimally hedge his portfolio against interest rate risk.  
+ 
+  c.  If the portfolio manager wants to simultaneously hedge against both equity and interest rate 
+risk, he should use the results from the multiple regression.  These results measure the sensitivity 
+of the portfolio to equity prices (or interest rates) holding the effect of the other factor constant.  
+Therefore, the portfolio manager should sell 636.4 S&P 500 futures contracts and sell 192.2 T-
+bond futures contracts.  In this case, the regression R2 = 0.923 which indicates that hedging both 
+equity and interest rate risk will be more effective than hedging only one of them in isolation.  
+ 
+3. Firm A wants to borrow floating and has the comparative advantage in the fixed rate market so we 
+should be able to structure a swap that benefits both firms.  If Firm A borrows fixed, the savings 
+versus Firm B borrowing fixed is 1.4% and the potential loss if Firm B borrows floating instead of 
+Firm A is 0.5%.  Thus, the total benefit is 1.4% – 0.5% = 0.9%.  Subtracting 0.1% for the dealer, 
+both firms should benefit by (0.9% – 0.1%)/2 = 0.4%.  Therefore, Firm A should end up borrowing 
+at LIBOR – 0.3% (versus LIBOR + 0.1%) and Firm B should end up borrowing at 8.0% (versus 
+8.4%).  The following structure accomplishes this:  
+ 
+ 
+ 
+ 
+ 
+ 
+The dealer’s cash flows total (LIBOR – 0.3%) – (LIBOR + 0.6%) + 8.0% – 7.0% = 0.1%, exactly 
+the correct amount.  Finally, note that this structure is just one of many possibilities –– the 
+Firm A 
+Dealer 
+Firm B 
+LIBOR – 0.3%
+7.0% 
+LIBOR + 0.6%
+8.0% 
+LIBOR + 0.6%
+7.0% 
+
+
+ 
+ 
+– 4 – 
+payments to and from the dealer could be anything as long as they add up to 0.1%.  For example, 
+the following structure would also work:  
+  
+ 
+ 
+ 
+ 
+ 
+Here, again, Firm A ends up paying LIBOR – 0.3%, Firm B ends up paying 8.0% and the dealer’s 
+cash flows total +0.1%. 
+ 
+4.  a.  Swiss, Inc. (SI) would pay 8.5% if it borrows dollars and US Watches (USW) would pay 3.0% if 
+it borrows francs.  Therefore, in order to benefit by 0.1%, SI should end up paying 8.4% and USW 
+should end up paying 2.9%.  To accomplish this, SI borrows francs at 3.5%, USW borrows dollars 
+at 7.0%, and the firms enter the following currency swap:  
+  
+ 
+ 
+ 
+ 
+ 
+For each firm, the swap payment received from the dealer exactly offsets its interest payment in the 
+home country and the firm’s payment to the dealer exactly equals its “foreign” interest payment.  
+Therefore, the swap accomplishes each firm’s objectives.  The remaining question is whether the 
+dealer makes any money; we’ll examine this in part c below.  
+ 
+  b.  The spot rate of $0.80 / SFr implies that $10 million is equivalent to 12.5 million SFr.  We’ll use 
+this in part c below.  
+ 
+  c.  On each swap date, the dealer collects net dollar inflows of (8.4% – 7.0%)/2 × $10 million = 
+$70,000 and pays net franc outflows of (3.5% – 2.9%)/2 × 12.5 million SFr = 37,500 SFr.  This 
+looks profitable because dollars are currently worth more than francs but it’s risky because the 
+relative values may change in the future.  The dealer can hedge this risk (and measure his profits in 
+dollars) by buying forward contracts on 37,500 SFr for each of the swap four payment dates.  This 
+costs 0.80×37,500, 0.81×37,500, 0.82×37,500 and 0.83×37,500, respectively.  Subtracting these 
+amounts from the dollar inflows, the dealer locks in profits of $40,000, $39,625, $39,250, and 
+$38,875 on the four swap payment dates.  
+ 
+5.  a.  The firm buys put options at X = 735 (50,000/100 = 500 contracts).  This entails an upfront cost 
+of $13.20500 = $6,600, and if the year-end spot price is less than $735/oz, the options begin to 
+pay off, offsetting the decrease in the firm’s selling price in the spot market.  
+ 
+220
+240
+260
+280
+300
+10
+11
+12
+13
+14
+15
+Year-End Gold Price
+Hedged Revenues (in millions)
+Floor
+Collar
+ 
+ 
+Firm A 
+Dealer 
+Firm B 
+LIBOR 
+7.3% 
+LIBOR 
+7.4% 
+LIBOR + 0.6%
+7.0% 
+3.5% SFr 
+USW 
+Dealer 
+SI 
+2.9% SFr 
+7.0% $ 
+3.5% SFr 
+8.4% $ 
+7.0% $ 
+45
+ 
+42
+ 
+39
+ 
+36
+ 
+33
+ 
+30
+660 
+720 
+780 
+840 
+900
+
+
+ 
+ 
+– 5 – 
+ 
+b.  The firm buys 500 put options at X = 735 and sells 500 call options at X = 825.  The premium 
+collected from selling the calls offsets the premium paid for the puts.  Now the firm is floored at 
+$735, capped at $825, and floating for spot prices in between (see the graph above).  
+ 
+  c.  The firm buys 500 put options at X = 735, sells 500 call options at X = 795, and buys 500 call 
+options at X = 840.  The upfront cost is zero because the total premiums paid offset those collected.  
+The payoff is equivalent to the 735/825 collar (part b), except the cap kicks in earlier (at X = 795) 
+and the X = 840 calls begin to pay off once the spot price reaches $840 –– this cancels out the cap 
+and allows the firm to capture some benefit of a large run-up in gold prices (see the graph below).  
+ 
+220
+240
+260
+280
+300
+10
+11
+12
+13
+14
+15
+Year-End Gold Price
+Hedged Revenues (in millions)
+Floor
+Protected Collar
+ 
+ 
+ 
+d.  The firm buys 500 X = 735 puts and sells some quantity (nC) of X = 810 calls.  To determine nC, 
+we set the total upfront cost equal to zero, i.e., 50013.20 – nC17.70 = 0.  The solution is to sell nC 
+= 373 calls.  To see the implications of this hedge (see the graph below), suppose the spot price turns  
+ 
+220
+240
+260
+280
+300
+320
+11
+12
+13
+14
+15
+Year-End Gold Price
+Hedged Revenues (in millions)
+X = 260 Calls
+X = 270 Calls
+ 
+ 
+out to be $811.  The calls are in the money so the firm pays $1.  Normally, this offsets an addi-
+tional dollar in the selling price, capping the firm at $810.  But, in this case, the firm sold fewer 
+options than its physical position, so the firm pays only $1373/500 for each dollar increase in 
+price.  The result is a “soft” cap that allows the firm to “participate” in the benefit of rising prices.  
+If, instead, the firm sells X = 780 call options, the number of calls is even lower (nC = 227) because 
+these options are more expensive.  As a result, the cap begins at $780 (i.e., lower exercise price) 
+but the firm participates more in the benefit of rising prices (i.e., fewer options sold).  
+ 
+6.  We can create a synthetic forward contract by buying a call and selling a put with the same exercise 
+price and same time to expiration, and where X is such that the value of the call and the put are the 
+same.  In this case, the upfront cost of the strategy is zero and the payoff is ST – X.  The cash flows 
+for a forward contract would be the same except the payoff is ST – F0.  Therefore, X must equal F0, 
+otherwise there would be an arbitrage opportunity. 
+ 
+7.  a.  The put-call parity relation implies that  
+ 
+ 
+C = P + S e(b–r)T – X e–rT 
+45
+ 
+42
+ 
+39
+ 
+36
+ 
+33
+ 
+30
+660 
+720 
+780 
+840 
+900
+45
+ 
+42
+ 
+39
+ 
+36
+ 
+33
+ 
+30
+660 
+720 
+780 
+840 
+900
+X = 810 Calls
+X = 780 Calls
+
+
+ 
+ 
+– 6 – 
+ 
+ = 0.25 + 46.00 e0 – 40 e–.06(2/12)  
+ 
+or C = $6.65.  Since the actual price is $6.75, the call is overpriced relative to the put and we can 
+earn arbitrage profits of $0.10 (received today) by executing the following transactions:  
+ 
+  
+ 
+ 
+At Expiration 
+  
+Position 
+Today 
+ST < 40 
+ST  40 
+ 
+ 
+Sell call option 
++6.75 
+0 
+–(ST – 40) 
+  
+Buy put option 
+–0.25 
+40 – ST 
+0 
+  
+Buy stock 
+–46.00 
++ST 
++ST 
+  
+Borrow PV(40) 
++39.60 
+–40 
+–40 
+ 
+ 
+ 
++0.10 
+0 
+0 
+ 
+  b.  The put-call parity relation implies that  
+ 
+ 
+C = P + S e(b–r)T – X e–rT 
+ 
+ = 4.75 + 46.00 e0 – 50 e–.06(2/12)  
+ 
+or C = $1.25.  Since the actual price is $1.00, the call is underpriced relative to the put and we can 
+earn arbitrage profits of $0.25 (received today) by executing the following transactions:  
+ 
+  
+ 
+ 
+At Expiration 
+  
+Position 
+Today 
+ST < 50 
+ST  50 
+ 
+ 
+Buy call option 
+–1.00 
+0 
+ST – 50 
+  
+Sell put option 
++4.75 
+–(50 – ST) 
+0 
+  
+Sell stock 
++46.00 
+–ST 
+–ST 
+  
+Lend PV(50) 
+–49.50 
++50 
++50 
+ 
+ 
+ 
++0.25 
+0 
+0 
+ 
+ 
+c.  The arbitrage entails a long stock position so you would receive a $0.20 dividend in one month 
+in addition to the other cash flows associated with the arbitrage.  We can “zero-out” the dividend 
+payment by simply borrowing PV(0.20) today and then using the dividend check to repay the loan:  
+ 
+  
+ 
+ 
+At Expiration 
+  
+Position 
+Today 
+One Month 
+ST < 40 
+ST  40 
+ 
+ 
+Sell call option 
++6.75 
+–– 
+0 
+–(ST – 40) 
+  
+Buy put option 
+–0.25 
+–– 
+40 – ST 
+0 
+  
+Buy stock 
+–46.00 
++0.20 
++ST 
++ST 
+  
+Borrow PV(40) 
++39.60 
+–– 
+–40 
+–40 
+ 
+Borrow PV(0.20) 
++0.199 
+–0.20 
+–– 
+–– 
+ 
+ 
+ 
++0.299 
+0 
+0 
+0 
+ 
+The amount of the arbitrage profit, relative to that in part a, increases by PV(Div).  Therefore, the 
+put-call parity relation in the case of a dividend-paying stock is    
+ 
+C = P + S – PV(Div) – X e–rT 
+ 
+If we express the dividend as a continuously compounded yield ( y ) –– like we did in class –– then 
+the stock price net of the present value of the dividend is S e–yT, which can be rewritten as S e(b–r)T.  
+Substituting this into the equation above yields our general put-call parity relation:  
+ 
+C = P + S e(b–r)T – X e–rT 
+ 

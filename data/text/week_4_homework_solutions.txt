@@ -1,0 +1,294 @@
+ 
+ 
+  
+MGMT 642 
+FUTURES AND OPTIONS 
+ 
+Lead Faculty:   
+Prof. Jeff Fleming 
+ 
+ 
+WEEK 4 
+HOMEWORK SOLUTIONS 
+ 
+Questions 
+ 
+1. The value of a call increases when the asset price increases or the exercise price decreases because 
+these increase the option’s intrinsic value (i.e., S – X).  For a put option, these effects are reversed 
+because the intrinsic value is reversed (i.e., X – S).  The values of both call and put options increase 
+with an increase in volatility because this increases the possibility of a large payoff.  The riskless 
+interest rate and dividend yield affect option value through the asset growth rate.  The payoff for a 
+call option increases with asset price so an increase in the interest rate or decrease in the dividend 
+yield increases call value.  The effects are opposite for a put option because a put’s payoff decreases 
+with asset price.  Finally, increasing the time to expiration increases option value for both calls and 
+puts if the options are American style (like we assumed in the lecture).  If the additional time 
+weren’t valuable, you could just exercise the option to get rid of it.  But this isn’t true for European 
+options and in some cases (when the option is deep in the money) additional time can reduce 
+option value.  For example, consider a European put option when the asset price goes to zero.  The 
+option’s payoff can’t be any higher but you have to wait until expiration to receive it.  Thus, the 
+option value is X e–rT today and the value increases to X as the time to expiration decreases.  
+ 
+2. The delta is the ratio of the change in option value to the change in the underlying asset’s value.  
+Thus, it measures the option’s sensitivity to the asset price.  
+ 
+3. The two positions are similar (they have the same delta exposure), but their payoffs differ by a 
+constant amount (see example in Lecture Slides, p. 23).  In order to make the positions equivalent, 
+we need to borrow money (i.e., buy B riskless bonds where B < 0) in addition to buying  shares.  
+This reflects the fact that the option is a levered investment in the underlying asset.  
+ 
+4. This statement is false.  If the expected return on the asset is greater than the riskless interest rate, 
+then the expected return on an option must be even greater than this because the option represents 
+a levered investment in the asset.  However, because the option is riskless relative to the asset, we 
+can value the option by “pretending” that both of these expected returns are equal to the riskless 
+interest rate.  In other words, we “pretend” that the expected return on the asset is the riskless inter-
+est rate in computing the option’s expected payoff and then we discount back by the riskless interest 
+rate in computing the option’s current value.  
+  
+5. At each time step, only one of two outcomes is possible (like flipping a coin).  As we increase the 
+number of time steps (coin flips), the distribution of the asset returns converges to a normal distri-
+bution.  Using our definition of u, the annualized volatility of this distribution converges to  , our 
+estimate of the asset’s volatility rate.  Using b* to determine the risk-neutral probability sets the 
+expected annualized growth rate of the asset price (i.e., excluding dividends) equal to b, which is 
+equivalent to setting the expected annualized asset return (including dividends) equal to r. 
+ 
+6. An American option could be exercised immediately for its intrinsic value; so, if the option sells for 
+less than this, arbitrage profits could be earned by simply buying the option and exercising imme- 
+
+
+ 
+ 
+– 2 – 
+diately.  An American option must be worth at least as much as its European counterpart because it 
+has the same benefits as the European option plus the possibility of larger benefits from exercising 
+early.  If the American option sold for less than the European option, an arbitrageur could buy the 
+American option and sell the European option –– he collects the price difference today and, at 
+worst, he simply holds the American option to expiration to offset the European option.  
+ 
+Problems 
+ 
+1. a.  The stock price tree and the corresponding option payoffs are shown below. 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+If p = 60%, then r*S = [.60(200) + .40(50)]/100 = 1.40.  The probability (q) that sets r*S = r* solves 
+the equation [q(200) + (1 – q)(50)]/100 = 1.10; the solution is q = 40%.  Using this probability, the 
+value of the call option is [.40(100) + .60(0)]/1.1 = $36.3636. 
+ 
+ 
+b.  If ST = 200, the option’s payoff is Max(0, 200 – 100) = 100; and if ST = 50, the option’s payoff 
+is Max(0, 50 – 100) = 0.  Therefore, the option’s delta is (100 – 0)/(200 – 50) = 0.6667.  In order to 
+replicate the option, we need to buy  = 0.6667 shares of ABC and borrow $30.3030 at the riskless 
+interest rate (i.e., B = 36.3636 – 0.6667(100) = –30.3030).  Note that the portfolio has the same 
+payoffs as the call option:   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+The cost of forming this portfolio is .6667(100) + (–30.3030) = $36.3636, which is exactly the call 
+value that we computed in part a.  
+ 
+ 
+c.  Part b shows that we can replicate the option by investing $36.3636, where $66.6667 (or 183%) 
+is invested in the stock and –$30.3030 (or –83%) is invested in riskless bonds.  We’ve been assum-
+ing that p = 60%, which implies that the expected return on the stock is r*S = 1.40 (from part a) and 
+the required rate of return on the option is r*C = 183%(1.40) + (–83%)(1.10) = 1.65.  If we now assume 
+that p = 80%, the expected return on the stock increases to r*S = [.80(200) + .20(50)]/100 = 1.70 
+and the required rate of return on the option increases to r*C = 183%(1.70) + (–83%)(1.10) = 2.20; 
+however, the option’s value doesn’t change, C = [.80(100) + .20(0)]/2.20 = $36.3636. 
+ 
+2.  The stock price tree and corresponding option payoffs are shown below: 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+The value of the put is [.40(0) + .60(50)]/1.10 = $27.2727.  We can verify this using put-call parity 
+which implies that P = C – S + PV(X), or 36.3636 – 100 + 100/1.10 = $27.2727.  The put’s delta is 
+(0 – 50)/(200 – 50) = –0.3333.  Therefore, we can replicate the put by selling 0.3333 shares of 
+ABC and lending $60.6061 at the riskless interest rate (i.e., B = 27.2727 + 0.3333(100) = 60.6061): 
+ 
+100
+200
+Cu = 100
+50
+Cd =
+0
+.6667(100) + (–30.3030)
+.6667(200) + (–30.3030)(1.1) = 100
+.6667( 50 ) + (–30.3030)(1.1) = 0
+100
+200
+Pu = 0
+50
+Pd = 50
+
+
+ 
+ 
+– 3 – 
+ 
+ 
+ 
+ 
+  
+ 
+The cost of forming this portfolio is –.3333(100) + (60.6061) = $27.2727, exactly the same as the 
+value computed earlier using the risk-neutral approach.  
+ 
+3. a.  The possible stock prices over the two-year period are as follows:  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+The corresponding option payoffs are as follows:  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+where the payoffs are simply Max(0, ST – 85).  
+ 
+ 
+b.  If we are one year into the tree and the stock price is $200, then we are at Node A in the option 
+price tree above.  In another year, the option payoff will be either 315 or 15.  So this node is just a 
+simple one-step tree that we can value with our usual methodology:  CA = [.40(315) + .60(15)]/1.1 
+= $122.7273.  If instead we’re at Node B, then the option’s payoff in another year will be either 15 
+or 0, so CB = [.40(15) + .60(0)]/1.1 = $5.4545.  
+ 
+ 
+c.  After the first year, the option’s value is either 122.7273 or 5.4545.  Therefore, the current value 
+of the option is C = [.40(122.7273) + .60(5.4545)]/1.1 = $47.6033. 
+ 
+ 
+d.  During the first step of the tree, the option’s delta is (122.7273 – 5.4545)/(200 – 50) = 0.7818.  
+We can replicate the option by buying 0.7818 shares of ABC and borrowing $30.5785 at the risk-
+less interest rate:  
+ 
+ 
+ 
+ 
+  
+ 
+However, this portfolio does not replicate the option over the second time step.  For example, if the 
+stock price increases to 200 after the first step, then the possible payoffs after the second step are:  
+ 
+ 
+ 
+ 
+ 
+  
+–.3333(100) + (60.6061)
+–.3333(200) + (60.6061)(1.1) = 0
+–.3333( 50 ) + (60.6061)(1.1) = 50
+100
+200
+50
+400
+100
+  25
+.7818(100) + (–30.5785)
+.7818(200) + (–30.5785)(1.1) = 122.7273
+.7818( 50 ) + (–30.5785)(1.1) =
+5.4545
+.7818(200) + (–33.6363)
+.7818(400) + (–33.6363)(1.1) = 275.7273
+.7818(100) + (–33.6363)(1.1) = 41.1818
+A
+B
+315
+15
+  0
+
+
+ 
+ 
+– 4 – 
+ 
+which are different than the payoffs for the call option.  The reason this happens is that the option’s 
+delta changes: the new delta is (315 – 15)/(400 – 100) = 1.0.  Therefore, to replicate the option at 
+Node A, we need to rebalance the portfolio so we hold one share of ABC and 122.7273 – (1)(200) 
+= –77.2727 riskless bonds.  Alternatively, if the stock price falls to 50 after the first step, the 
+option’s delta is (15 – 0)/(100 – 25) = 0.20, and our replicating portfolio should consist of 0.20 
+shares of ABC and 5.4545 – (0.20)(50) = –4.5455 riskless bonds.  You can verify that these new 
+portfolios replicate the option over the second year.  The moral of the story is that when there are 
+multiple time-steps, we can still use S + B to replicate the option but we need to rebalance the 
+portfolio over time as the stock price changes.  
+ 
+4.  a.  The value of the call option is $4.54.  My spreadsheet is shown below.  
+ 
+ 
+ 
+  b.  The option’s delta is (7.14–1.90)/(63.52–53.42) = 0.5196.  We can replicate the call option by 
+buying 0.5196 shares of the stock and buying 4.54 – (0.5196)(58.25) = –$25.73 riskless bonds 
+(i.e., we borrow $25.73 at the riskless interest rate).  After one time step, this portfolio is worth 
+either (0.5196)(63.52) – 25.73(1.0050) = $7.14 or (0.5196)(53.42) – 25.73(1.0050) = $1.90, 
+exactly the same as the possible values of the call option.  Therefore, the current price of the call 
+option must equal the initial cost of forming this portfolio (0.5196)(58.25) – 25.73 = $4.54, 
+otherwise there is an arbitrage opportunity.  
+ 
+  c.  The value of the put option is $4.80.  I obtained this value by simply changing the payoff 
+function in cell G28 to =MAX(0,X – G13) and then copying this down through cell G33.  The delta 
+for the put option is (2.44–7.29)/(63.52–53.42) = –0.4804.  So, to replicate the put, we would sell 
+0.4804 shares of the stock and lend 4.80 + (0.4804)(58.25) = $32.79.  According to put-call parity, 
+the value of the call option should be 4.8042 + 58.25 – 60e–(.06)(5/12) = $4.54, which is the same as 
+the value we obtained in part a.  
+ 
+
+
+ 
+ 
+– 5 – 
+5.  The call and put option values obtained using a 10-step tree are $4.42 and $4.69, respectively.  My 
+spreadsheet for the call valuation is shown below.  To obtain the put value, we simply change the 
+payoff function in cell L28 to =MAX(0,X – L13) and then copy this formula down through cell L38.  
+Comparing the call and put values with those obtained in Problem 4, we see that the 5- and 10-step 
+trees provide different answers.  In both cases, the option values obtained using the tree are ap-
+proximations; the approximation converges to the true option value as we increase the number of 
+times steps in the binomial tree.  
+ 
+ 
+ 
+6.  a.  The American call value is $302.12.  My spreadsheet for this valuation is at the top of the next 
+page.  To build this, I started with my 10-step tree for European options and then made the follow-
+ing changes:  I changed cell K28 to =MAX(K13 – X, (L28*q + L29*(1–q))/rStar) and then copied 
+this formula down through K37 and back through B28.  The intuition is that if we’re standing in 
+cell K28, we can exercise the option immediately and receive K13–X, or we can postpone exercis-
+ing for one more period in which case we receive the discounted value of L28 and L29.  The 
+holder of an American option would take the maximum of these two strategies at each point in the 
+tree.  Valuing this same option using our European spreadsheet, we get an option value of $302.10.  
+Thus, the difference between the American and European values is $0.02 which represents the 
+discounted value of the right to exercise early. 
+ 
+ 
+b.  The American put option value is $227.81.  To obtain this, I made the following changes to my 
+American call spreadsheet.  First, I changed cell L28 to =MAX(0,X – L13) and copied this formula 
+down through cell L38; second, I changed cell K28 to =MAX(X – K13, (L28*q + L29*(1–q))/rStar) 
+
+
+ 
+ 
+– 6 – 
+and copied this formula down through K37 and then back through B28.  In this case, the European 
+value of the option is $224.71 and the value of early exercise is $3.10. 
+ 
+ 
+ 

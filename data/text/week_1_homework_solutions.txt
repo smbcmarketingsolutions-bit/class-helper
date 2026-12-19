@@ -1,0 +1,440 @@
+ 
+ 
+  
+MGMT 642 
+FUTURES AND OPTIONS 
+ 
+Lead Faculty:   
+Prof. Jeff Fleming 
+ 
+ 
+WEEK 1 
+HOMEWORK SOLUTIONS 
+ 
+Questions 
+ 
+1. A long forward position means that an investor agrees to buy the underlying asset for a specific 
+price on a future date.  The investor profits if the asset’s price on the delivery date (ST) exceeds the 
+purchase price he’s agreed to (F0).  A short forward is the opposite, i.e., the investor agrees to sell 
+the asset on a future date.  The short profits when the asset’s future price (ST) is less than the sell-
+ing price he’s agreed to (F0).   
+ 
+A call option gives an investor the right to buy an asset for the exercise price (X) on a future date.  
+A long call means the investor pays an upfront premium to own the option and he receives a payoff 
+at expiration if the asset’s price exceeds the exercise price, ST > X; if not, he simply lets the option 
+expire unexercised.  A short call is the opposite, i.e., the investor sells the option to another inves-
+tor, collects the upfront premium, and must deliver the asset at expiration if ST > X.  
+ 
+A put option differs from a call in that the right is to sell (instead of buy) the underlying asset.  
+Therefore, a long put option pays off if the asset’s price is less than the exercise price, ST < X. 
+ 
+2. This means that the gains to one party of a contract exactly equal the losses to the other party.  For 
+example, in the case of a forward contract, the investor with a long position profits if the spot asset 
+price at expiration is greater than the forward price.  These profits exactly equal the losses incurred 
+by the investor with the short position.  In other words, the total gains to all parties sum to zero.  
+ 
+3. The purpose of futures margins is to guarantee counterparty performance.  The daily profits and 
+losses on a contract are transferred in and out of the investors’ margin accounts through a process 
+known as marking-to-market.  If these transfers cause an investor’s margin account to become 
+depleted (i.e., he is losing lots of money), then the investor receives a margin call and must post 
+additional margin.  If he fails to do so, then his position is liquidated by the clearinghouse.     
+ 
+4. Buying the forward contract costs nothing upfront but obligates the investor to buy the asset for 
+$100 at delivery.  The call option, on the other hand, gives the investor a choice –– he can wait 
+until the expiration date to decide whether to buy the asset for $100.  Since the option has this 
+flexibility, the investor must pay an upfront fee (the option premium) in order to buy it.   
+ 
+5. An investor who owns an asset can hedge by selling a forward contract.  When the asset price goes 
+down, the investor makes money on the short forward position which offsets the losses on the asset 
+position; and, when the asset price goes up, the investor loses money on the short forward position 
+which is offset by gains on the asset position.  If the investor’s asset position is short rather than 
+long (e.g., an investor who sold short or a buyer of a physical commodity), the same idea applies 
+except that the investor sets up the hedge by buying a forward contract.  If the investor has no initial 
+
+
+ 
+ 
+– 2 – 
+exposure to the asset price, then trading a forward contract amounts to speculation –– it’s a bet 
+about whether the asset price will go up or down in the future. 
+ 
+6.  Although trading a derivative is similar to trading spot, derivatives offer two main advantages –– 
+greater leverage and lower transaction costs.  Consider an investor who wants to trade the S&P 500.  
+To acquire this position in the spot market, the investor needs to buy every stock in the index.  This 
+requires a large upfront investment and substantial transaction costs.  Alternatively, the investor 
+can buy S&P 500 futures.  This provides the same equity exposure with no initial investment and 
+much lower transaction costs.  The leverage benefit also applies to options.  In this case, the initial 
+investment (i.e., the option premium) is usually a small fraction of the asset price.  Options also 
+offer the added benefit of limited liability.  This means that the most an investor can lose when 
+buying options is the premium paid upfront.  
+ 
+7. Traders who use these contracts fall into one of four groups:  
+ 
+  (a) Hedgers who want to offset their exposure to long-term interest rates,  
+ 
+  (b) Speculators who want to trade on their views about the direction of long-term interest rates,  
+ 
+  (c) Arbitrageurs who try to profit from discrepancies between bond, futures and option prices, and  
+ 
+(d) Market makers who trade contracts with other traders and then hedge their exposure by trading 
+other securities.  
+ 
+Problems 
+ 
+1. In the first case (a), the investor is obligated to deliver 5,000 bushels of corn for a price of 338 
+cents per bushel when it is worth 320 cents per bushel.  Therefore, his profit is ($3.38 – $3.20)  
+5,000 bushels = $900, which is received at delivery.  In the second case (b), the investor must deliver 
+the corn at a price of 338 cents when it is worth 360 cents.  Here, he incurs a loss of ($3.60 – 
+$3.38)  5,000 bushels = $1,100, which is received at delivery.  If the investor trades futures con-
+tracts instead of forwards, the profits would be the same (assuming the same prices) but they would 
+be realized daily over the life of the contract through the daily marking-to-market. 
+ 
+2. The payoff on the forward contract is ST – 2075.  If ST > 2075, you “win” because you’ve locked in 
+a purchase price of 2075; if ST < 2075, you “lose” because you’re obligated to buy for 2075.  The 
+put option, on the other hand, pays off only if ST < 2025, and the payoff in this case is 2025 – ST.  
+Combining the two positions, your net payoff when ST < 2025 is (ST – 2075) + (2025 – ST) = –50; 
+and your net payoff when ST > 2025 is ST – 2075 (the put option is worthless).  Thus, the net 
+position is like owning the forward contract except the put option effectively limits your losses 
+below ST = 2025 to $50.  
+ 
+It might be helpful to see this in terms of payoff diagrams: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+To obtain the payoff diagram for the net position, we “vertically sum” the payoffs of the individual 
+positions.  What this means is that for each point on the ST  -axis, we add the payoffs for the forward 
+contract and the put.  For example, if ST = 1975, the forward payoff is –100 and the put payoff is 50 
+Forward
+ST 
+$ 
++
+=
+Put Option
+Net Position
+2075
+ST 
+$ 
+2025
+ST 
+$ 
+50 
+2075
+
+
+ 
+ 
+– 3 – 
+so the combined payoff is –50.  For all points below ST = 2025, the ST in the individual positions 
+cancel out so the combined payoff is just the difference between the option’s exercise price and the 
+forward price, i.e., 2025 – 2075 = –50.  For all points above ST = 2025, the option payoff is zero so 
+the combined payoff is the same as that for a long forward contract.  
+ 
+3.  a.  The option will be exercised if the spot asset price is greater than $80.  If it’s less than this, then 
+the option to buy for $80 is worthless, and if it’s greater than this, you get to buy for $80 some-
+thing that’s worth even more.  Therefore, the option’s payoff is Max[0, ST – X].  Note, however, 
+that $6.00 was paid in August to buy the option, so the investor doesn’t truly profit unless the option’s 
+payoff exceeds this amount (plus the time value of money).  
+ 
+  b.  The option will be exercised if the asset’s price is less than $90 (i.e., the investor gets to sell for 
+$90 something that’s worth less than this).  The option’s payoff can be written as Max[0, X – ST].  
+Again, to measure the option’s profit, we need to account for the $2.50 option premium that was 
+paid back in August.  
+ 
+  c.  The call option will be exercised (costing the short money) if the asset’s price is greater than 
+$75.  The option’s payoff is Max[0, ST – X], so the payoff for the short must be –Max[0, ST – X].  
+The short is hoping that the asset price doesn’t rise so high that the payoff at expiration exceeds the 
+$10.00 option premium (plus the time value of money) that he received back in August.  
+ 
+  d.  The put option will be exercised (costing the short money) if the asset’s price is less than $85.  
+The option’s payoff is Max[0, X – ST], so the payoff for the short must be –Max[0, X – ST].  The 
+short is hoping that the asset price doesn’t fall so low that the payoff at expiration exceeds the $4.75 
+option premium (plus the time value of money) that he received back in August.  
+ 
+4. First, note that because these are forward contracts, no money changes hands until December.  At 
+this time, the payoff on the first contract is (ST – F0)  100 million, where F0 is the forward price 
+that was agreed to back in August.  The payoff on the second contract is (F1 – ST)  100 million, 
+where F1 is the forward price that was agreed to in October.  Therefore, the total profit is (F1 – F0) 
+ 100 million.  This makes sense because in August the firm agreed to buy at F0 and in October it 
+agreed to sell at F1; its profit is just the difference between these two prices, F1 – F0.  
+ 
+5. The payoff structure of the bonds is as follows: 
+ 
+   
+Oil Price 
+Bond Payoff 
+ 
+   
+Up to $80/bbl 
+1000 
+   
+$80 to $92.50 
+1000 + 160 × (ST – 80.00) 
+ 
+ 
+Over $92.50 
+1000 + 160 × (92.50 – 80.00)  
+ 
+ 
+This payoff structure is equivalent to an ordinary bond (i.e., you always get the $1000), plus a long 
+call option on 160 bbl of oil with an exercise price of $80 and a short call option on 160 bbl of oil 
+with an exercise price of $92.50.  For oil prices below $80, the payoff for both options is zero.  For 
+oil prices between $80 and $92.50, the payoff for the first option is 160 × (ST – 80.00) and the 
+payoff for the second option is zero.  For oil prices greater than $92.50, the payoff for the second 
+option is –160 × (ST – 92.50) so the combined payoff for the two options is 160 × (92.50 – 80.00).   
+ 
+6.  a.  Refinery will buy oil in December.  Therefore, to lock-in its purchase price, the firm needs to 
+buy forward contracts on oil.  To be fully hedged, the firm needs to buy contracts on 1,000 bbl.  
+The figure below shows how the forward position affects Refinery’s cost of oil in December.  
+ 
+
+
+ 
+ 
+– 4 – 
+-30
+-20
+-10
+0
+10
+10
+15
+20
+25
+30
+Spot Oil Price in December
+Without Hedging
+With Hedging
+Profit on Forward Contract
+Cash Flow (in thousands)
+ 
+ 
+Without hedging, the firm would pay more for its oil when the spot price in December increases.  
+But, with hedging, these increases in the spot price are offset by profits on the forward contract.  
+For example, suppose the spot price in December turns out to be greater than 79.20.  The cash flow 
+for buying oil in the spot market is –ST but the firm also makes money on the forward contract, ST – 
+79.20, which reduces the firm’s cost.  The net cash flow is –ST + (ST – 79.20) = 79.20  1,000 bbl.  
+Alternatively, suppose the December spot price turns out to be less than $79.20.  In this case, the 
+firm pays –ST for oil in the spot market and loses money on the forward position:  ST – 79.20.  The 
+net cash flow, however, is still –ST + (ST – 79.20) = 79.20  1,000 bbl.  This implies that the firm is 
+fully hedged.  
+ 
+  b.  If Refinery buys forward contracts on only 500 bbl., then the profits on the forward position 
+will be only half as much as those shown in part a.  This means that if Refinery’s purchase price in 
+the spot market increases, the profits on the forward contract would offset only half of the increase.  
+So in this case the firm is just partially hedged.  This is shown below.  
+ 
+-30
+-20
+-10
+0
+10
+10
+15
+20
+25
+30
+Spot Oil Price in December
+Without Hedging
+With Hedging
+Profit on Forward Contract
+Cash Flow (in thousands)
+ 
+ 
+ 
+c.  Refinery needs a security that pays off when spot prices increase, so the firm should buy call 
+options  (again, 1,000 bbl.).  The figure below shows the effect of this hedge.   
+ 
+-30
+-20
+-10
+0
+10
+10
+15
+20
+25
+30
+Spot Oil Price in December
+Without Hedging
+With Hedging
+Profit on Option
+Cash Flow (in thousands)
+ 
+40
+0
+-40
+-80
+-120
+40                           60                           80                          100                        120 
+40
+0
+-40
+-80
+-120
+40                           60                           80                          100                        120 
+40
+0
+-40
+-80
+-120
+40                           60                           80                          100                       120 
+
+
+ 
+ 
+– 5 – 
+ 
+The firm’s cash flow for buying oil in the spot market is –ST .  If ST turns out to be less than X = 
+$80, the option would not be exercised but the firm still incurs the cost of the option premium (i.e., 
+the future value of $5.00).  Thus, the firm’s total cash flow is –ST – FV($5.00) per bbl.  This means 
+that if oil prices fall, the firm gets to pay less for its oil but it is always paying FV($5.00) above 
+market because it bought the insurance.  On the other hand, suppose ST turns out to be greater than 
+$80.  Now, the option would be exercised and the payoff is ST – 80, which increases dollar for 
+dollar (per bbl.) with any increase in Refinery’s costs in the spot market.  This implies that the firm 
+is capped at a maximum cost of ST – (ST – 80) + FV($5.00) = $80 + FV($5.00) per bbl.   
+ 
+7.  a.  With $84,000, the speculator can buy 40.00 units of the spot index, an infinite number of futures 
+contracts (since these require no initial investment), 1000 X = 2100 calls, 1953.49 X = 2200 calls, or 
+4421.05 X = 2300 calls.  The dollar payoffs associated with each of these investments are:  
+ 
+ 
+ 
+ 
+Spot Price in December 
+ 
+  
+Security 
+2000 
+2100 
+2200 
+2300 
+2400 
+ 
+ 
+Spot index 
+80,600 
+84,600 
+88,600 
+92,600 
+96,600 
+ 
+Futures 
+–  
+–  
+ 
+ 
+ 
+ 
+X = 2100 calls 
+0 
+0 100,000 200,000 300,000 
+ 
+X = 2200 calls 
+0 
+0 
+0 
+195,349 390,698 
+ 
+X = 2300 calls 
+0 
+0 
+0 
+0 442,105 
+ 
+Note that the payoffs for the spot index include the $15.00 in dividends per unit of the index.  If we 
+buy futures or options, we do not receive any dividend payments.  The returns corresponding to 
+each of the $84,000 investments are:  
+ 
+  
+ 
+ 
+Spot Price in December 
+ 
+  
+Security 
+2000 
+2100 
+2200 
+2300 
+2400 
+ 
+ 
+Spot index 
+–4% 
+1% 
+5% 
+10% 
+15% 
+ 
+Futures 
+–  
+–  
+ 
+ 
+ 
+ 
+X = 2100 calls 
+–100% 
+–100% 
+19% 
+138% 
+257% 
+ 
+X = 2200 calls 
+–100% 
+–100% 
+–100% 
+133% 
+365% 
+ 
+X = 2300 calls 
+–100% 
+–100% 
+–100% 
+–100% 
+426% 
+ 
+These returns are calculated as the security’s payoff divided by the initial investment and then sub-
+tracting one.  Note the distinction between the –  and –100% returns.  An option’s return is –100% 
+when the spot price finishes below the exercise price because the option payoff is zero and the 
+initial investment is lost.  The return is –  for a futures contract when the payoff is negative be-
+cause the investor loses even more than the initial investment (which is zero). 
+   
+b.  It should be apparent from the tables that futures offer the greatest leverage.  The initial invest-
+ment is zero but the investor could make or lose far more than this (i.e., the returns are infinite).  
+Options offer the next greatest leverage.  The initial investment is small relative to buying the spot 
+index but the payoff can be substantial if the spot price finishes above the exercise price.  Finally, 
+the spot index offers the least leverage.  
+ 
+  We can evaluate the riskiness of these investments by comparing their ranges of possible returns.  
+The returns for the spot index fall within the tightest range, –4% to 15%, suggesting that spot has 
+the lowest risk.  At the other extreme, futures are the most risky because the returns vary from –  
+to .  These results should not be surprising because increased leverage implies greater risk. 
+ 
+
+
+ 
+ 
+– 6 – 
+  c.  Consider the “bet” associated with buying the X = 2100 calls.  It’s a wager that the spot price 
+finishes above 2100 in December.  Clearly, this is a risky proposition but it is not as risky as betting 
+that the price finishes above X = 2300 over the same period.  This intuition explains why the X = 
+2300 calls have more risk as well as why their return is greater when the “longshot” pays off.  
+ 
+8.  The arbitrageur should borrow money to buy as much gold as he can.  At the same time, he needs 
+to sell one-year forward contracts on all the gold that he buys.  His cash flows today sum to zero 
+(i.e., the forward contracts cost nothing to initiate and the gold purchase and the borrowing cancel 
+out).  Then in one year he repays $1200  1.1 = $1320 per ounce on his borrowings and delivers the 
+physical gold against his outstanding forward contracts for a guaranteed price of $1350 per ounce.  
+Thus, the arbitrageur’s position requires no cash upfront and locks in a sure profit of 1350 – 1320 
+= $30 per ounce in one year.  (Clearly, this opportunity would not last for long.)  
+ 
+ 
+ 

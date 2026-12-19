@@ -1,0 +1,103 @@
+  
+MGMT 642 
+FUTURES AND OPTIONS 
+ 
+Lead Faculty:   
+Prof. Jeff Fleming 
+ 
+ 
+WEEK 2 
+HOMEWORK 
+ 
+Questions 
+ 
+1. What is meant by the term “cost of carry”?  How does the cost of carry differ across assets?  What 
+is the relation between an asset’s spot price, forward price, and the cost of carry?  
+ 
+2.  Explain why the price of a forward contract on gold can be determined from the spot price of gold 
+and other observable parameters but the price of a forward contract on corn in general cannot. 
+ 
+3. What is meant by the “term structure of futures (or forward) prices”?  What is the shape of the term 
+structure for futures on a non-dividend-paying stock?  a coupon-bearing bond?  a foreign currency?  
+a non-precious physical commodity? 
+ 
+4. What determines the basis between futures and spot prices?  Is the basis constant or does it change 
+over the life of a futures contract?  
+ 
+Problems 
+ 
+1.  The following problems give you practice with continuous compounding.  
+ 
+a. Suppose you can buy a security that earns 8% interest.  If you invest $100, what is the value of 
+your position in three months if the interest is compounded annually?  semiannually?  quarterly?  
+monthly?  daily?  continuously?  If the interest is compounded continuously, what is the value of 
+your position after six months?  one year?  two years?  
+ 
+b. A treasury bill costs $97.50 and pays $100 in six months.  What is the annualized rate of return 
+on the bill if the rate is expressed with annual compounding?  semiannual?  quarterly?  monthly?  
+daily?  continuous?  
+ 
+c. What is the present value of $100 received in two years if the discount rate is 7% compounded 
+continuously? 
+ 
+2.  For each of the following sets of prices, evaluate whether you could earn costless arbitrage profits.  
+If such profits are possible, explain the arbitrage strategy that you would undertake, the amount of 
+your profits, and when the profits are received.  Assume that all of the interest rates are expressed 
+as annualized and continuously compounded rates.  
+ 
+a. The spot price of corn is $3.38 per bushel and the six-month futures price is $3.75 per bushel.  
+The riskless interest rate is 6% and your storage costs are $0.20 per bushel paid in advance.     
+ 
+b. Repeat part a assuming that your storage costs are $0.20 per bushel paid in six months.   
+ 
+c. The spot price of a 10-year treasury bond is $99.50 and the three-month forward price is $98.25.  
+The bond pays a $3.00 coupon payment in two months and the riskless interest rate is 6%.   
+ 
+d. Repeat part c assuming that three-month forward price is $97.75. 
+ 
+
+
+ 
+ 
+ 
+2.  Continued. 
+ 
+e. The spot price of British pounds is $1.40 per pound.  The four-month futures price is $1.3950, 
+the riskless interest rate in the U.S. is 6%, and the riskless interest rate in the U.K. is 8%. 
+ 
+3.  The current spot price of oil is $67.25/bbl, the six-month futures price is $69.75/bbl, and the risk-
+less interest rate is 4.2% (annualized and continuously compounded).  What is the implied storage 
+cost of oil, expressed as an annualized and continuously compounded rate?  Whose storage costs 
+do you think this rate reflects?  (Hint: Could you store oil at this rate?)  
+ 
+4.  The dividends paid by stocks tend to follow a quarterly cycle.  Consider a stock index where the 
+present value of the dividends paid in Feb, May, Aug, and Nov is $5.00 per month and the present 
+value for the other months is $2.00 per month.  Suppose today is January 1, the spot index level is 
+1200.00 and the riskless interest rate is 5.82%.  What should be the price of a one-year forward 
+contract on the index?  What should be the price of a one-month forward contract on the index?  
+Compute the forward prices for every month out to one year and then plot the term structure of 
+forward prices.  
+ 
+5. A portfolio manager is planning to liquidate her investment in S&P 500 stocks and invest the money 
+at LIBOR for three months.  Just prior to executing the transactions, she notices that S&P 500 
+futures appear mispriced relative to spot.  The current spot index level is 2820.00, the three-month 
+futures price is 2848.25, the present value of index dividends during the next three months is $14.10 
+and three-month LIBOR is currently 5.6% (continuously compounded and annualized).   
+ 
+a. Based on this information, is the futures contract mispriced? 
+ 
+b. What is the riskless interest rate that sets the theoretical futures price equal to the price observed 
+in the market?   
+ 
+c. Instead of liquidating her portfolio to invest in LIBOR, what could the portfolio manager do to 
+lock in a riskfree return equal to the rate found in part b?  
+ 
+6.  XYZ enters an oil swap with a dealer.  Every six months, XYZ pays $72.50 and receives the closing 
+NYMEX futures price for that month.  The swap lasts for two years.  The current futures prices for 
+the next four six-month periods are $71.00, $72.00, $73.00, and $73.50.  The riskless interest rate is 
+5% (continuously compounded).  Suppose the dealer hedges the risk of the swap by trading futures 
+contracts.  What is the present value of the cash flows that the dealer locks in on the deal?  What is 
+the fixed swap payment that the dealer needs to get from XYZ in order to break even on the deal 
+(i.e., it’s not $72.50)?  
+ 
+ 

@@ -1,0 +1,104 @@
+  
+MGMT 642 
+FUTURES AND OPTIONS 
+ 
+Lead Faculty:   
+Prof. Jeff Fleming 
+ 
+ 
+WEEK 4 
+HOMEWORK 
+ 
+Questions 
+ 
+1.  Explain whether a call option’s value increases or decreases when each of the following parame-
+ters increases:  asset price, exercise price, time to expiration, riskless interest rate, dividend yield, 
+and volatility.  Repeat this same exercise for a put option.  
+ 
+2. What is an option’s delta?  
+ 
+3. Consider an option with a delta of 0.75.  Is buying 0.75 shares of the underlying asset exactly the 
+same as buying the option?  
+ 
+4.  Explain whether the following statement is true or false.  The expected (or required) rate of return 
+on an option equals the riskless interest rate.  
+ 
+5. When using a binomial tree to value options, why do we generally want to use a large number of 
+time steps?  What is the distribution of the asset’s returns as we increase the number of time steps?  
+What is the purpose of setting u = e T/N? 
+ 
+6. Why is an American option always worth at least its intrinsic value?  Why is it always worth at 
+least as much as a European option with the same exercise price and time to expiration?  
+ 
+Problems 
+ 
+1.  Over the next year, ABC’s stock price will either double to $200 or fall by half to $50.  The riskless 
+interest rate is r* = 1.10.  Consider a one-year call option on ABC with an exercise price of $100.  
+ 
+a. What is the expected return on ABC stock if the probability that the price increases to $200 is 
+60%?  What is the probability that sets the expected return on the stock equal to the riskless 
+interest rate?  Use this risk-neutral probability to compute the value of the call option.  
+ 
+b. What is the option’s delta?  How would you replicate the option by trading ABC stock and risk-
+less bonds?  What is the cost of forming this portfolio? 
+ 
+c. If the true probability that the stock price increases to $200 is 80%, how does this affect the 
+expected return on the stock?  the required rate of return on the option?  the option’s value? 
+ 
+2. Consider a one-year put option with an exercise price of $100 on the stock described in Problem 1.  
+What is the option’s value?  Verify your answer using put-call parity and the value of the call from 
+Problem 1.  How would you replicate the put option by trading ABC stock and riskless bonds?  
+  
+
+
+ 
+ 
+– 2 – 
+3. Consider the stock in Problem 1.  During the second year, the stock price will again either double 
+or fall by half.  So, if the stock price is $200 after the first year, it either increases to $400 or falls 
+back to $100; and if the price is $50 after the first year, it either increases to $100 or falls to $25.  
+Suppose you own a two-year call option on the stock with an exercise price of $85.  The riskless 
+interest rate is r* = 1.10 per year.   
+ 
+a. Draw a two-step binomial tree showing the possible stock prices over the next two years.  Com-
+pute the option payoffs corresponding to each of the possible prices after the second year.  
+ 
+b. Suppose you are one year into the tree and the stock price is $200.  There are now only two 
+possible option payoffs.  Use the risk-neutral approach to value the option at this point in the 
+tree.  How does your answer change if you are one year into the tree and the stock price is $50? 
+ 
+c. Given the two possible option values in one year (your answers in part b), what is the current 
+value of the option? 
+ 
+d. How could you replicate the option over the first year by trading the stock and riskless bonds?  
+Suppose that after the first year the stock price increases to $200.  Can you continue holding 
+this portfolio to replicate the option during the second year?  If not, how should you rebalance 
+the portfolio?  How does your answer change if the stock price falls to $50 after the first year? 
+ 
+4.  Consider a five-month European call option on a stock.  The current stock price is $58.25 and the 
+option’s exercise price is $60.  The volatility of the stock’s returns is 30%, the stock will not pay 
+any dividends during the next five months, and the riskless interest rate is 6%.  Value the option 
+using a five-step binomial tree. 
+ 
+a. What is the option’s value?  
+ 
+b. What is the option’s delta?  How would you replicate the option by trading the underlying stock 
+and riskless bonds?  What is the initial cost of forming this portfolio?  
+ 
+c. Repeat parts a and b for a put option with the same parameters as the call.  Do the call and put 
+values satisfy put-call parity?  
+ 
+5.  Use a 10-step binomial tree to value the call and put options described in Problem 4.  Compare 
+your answers to those obtained using your 5-step tree.  Should the values be the same? 
+ 
+6.  Use a 10-step binomial tree to value American options on the S&P 500 index.  The spot index is 
+2850, the dividend yield is 3%, the volatility rate is 18% and the riskless interest rate is 4%.   
+ 
+a. What is the value of a six-month call option with an exercise price of 2600?  What is the value 
+of being able to exercise the option early (i.e., the early exercise value)?  
+ 
+b. What is the value of a six-month put option with an exercise price of 3000?  What is the early 
+exercise value of the put?   
+ 
+ 
+ 

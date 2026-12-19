@@ -1,0 +1,425 @@
+ 
+ 
+  
+MGMT 642 
+FUTURES AND OPTIONS 
+ 
+Lead Faculty:   
+Prof. Jeff Fleming 
+ 
+ 
+WEEK 2 
+HOMEWORK SOLUTIONS 
+ 
+Questions 
+ 
+1. The cost of carry refers to the costs incurred when owning (i.e., carrying) an asset over a period of 
+time.  In general, this includes the cost of funds invested in the asset, plus any storage costs (e.g., 
+warehouse rental, insurance, spoilage, etc.), minus any yield received from ownership (e.g., divi-
+dends, coupon payments, foreign interest rate).  The relation between the spot price, forward price, 
+and the cost of carry is given by the cost of carry relation, F0 = S0 + Carrying Costs.  Simply put, 
+this says that the forward price must equal the cost of buying the asset today and carrying it to the 
+delivery date of the forward contract. 
+ 
+2. The cost of carry relation is enforced by arbitrage.  When the forward price gets too high relative to 
+the spot price, arbitrage profits could be earned by selling the forward and buying spot.  Alter-
+natively, when the forward price gets too low relative to the spot price, arbitrage profits could be 
+earned by buying the forward and selling spot.  For assets held for investment purposes such as 
+gold, both sides of this arbitrage can be easily executed.  However, for consumption commodities 
+such as corn, the second arbitrage (i.e., reverse arbitrage) cannot be executed.  Therefore, the cost 
+of carry model for these assets implies only a maximum forward price, F0  S0 + Carrying Costs, 
+not a specific price.  
+ 
+3.  The term structure refers to the pattern in futures prices for contracts with different delivery dates.  
+We can infer its shape from the cost of carry model.  For example, for a non-dividend-paying 
+stock, the cost of carry is positive.  Therefore, futures contracts with greater time to delivery should 
+have a higher price (i.e., it costs more to carry for a longer period of time), so the term structure 
+should be upward sloping.  For a coupon bond, the cost of carry can be positive or negative 
+(depending on the size of the coupon payments relative to the riskless interest rate), so the term 
+structure can be upward or downward sloping.  The same is true for currencies.  Here, the carrying 
+costs can be positive or negative depending on whether the domestic interest rate is above or below 
+the foreign interest rate.  For physical commodities, the cost of carry model only implies a 
+maximum futures price, so the term structure can be upward or downward sloping, or even some 
+complex curve, as long as the maximum futures price is not violated.  
+ 
+4.  The basis is the difference between the futures price and the spot price.  According to the cost of 
+carry model, the size of the basis depends on the magnitude of carrying costs.  Holding the futures 
+delivery date fixed, the passage of time reduces the total amount of the carrying costs (i.e., it costs 
+less and less to carry to delivery).  Therefore, the basis converges toward zero over the life of the 
+futures contract.  
+ 
+
+
+ 
+ 
+– 2 – 
+Problems 
+ 
+1.  a.  With annual compounding, the future value is  
+ 
+100(1 + .08/1)1(.25) 
+ 
+ 
+where the number of compounding periods per year is one and the time period is 0.25 years.  In this 
+case, the future value is $101.9427.  We can find the future values corresponding to the other com-
+pounding periods using similar logic: 
+ 
+ 
+ 
+Compounding 
+Equation 
+Future Value 
+ 
+ 
+ 
+Semiannual 
+100(1 + .08/2)2(.25)  
+$101.9804 
+ 
+ 
+Quarterly 
+100(1 + .08/4)4(.25) 
+$102.0000 
+ 
+ 
+Monthly 
+100(1 + .08/12)12(.25)  
+$102.0134 
+ 
+ 
+Daily 
+100(1 + .08/365)365(.25)  
+$102.0199 
+ 
+ 
+Continuous 
+100e.08(.25) 
+$102.0201 
+ 
+ 
+With continuous compounding, the value after six months is 100e.08(.5) = $104.0811, the value after 
+one year is 100e.08(1) = $108.3287, and the value after two years is 100e.08(2) = $117.3511.  
+ 
+  b.  With annual compounding, the return (r) solves  
+ 
+100 = 97.50(1 + r/1)1(.5) 
+ 
+ 
+where the number of compounding periods per year is one and the time period is 0.5 years.  Solv-
+ing the equation implies that r = 5.1940%.  We can find the interest rates corresponding to the other 
+compounding periods using similar logic: 
+ 
+ 
+ 
+Compounding 
+Equation to Solve 
+r 
+ 
+ 
+ 
+Semiannual 
+100 = 97.50(1 + r/2)2(.5)  
+5.1282% 
+ 
+ 
+Quarterly 
+100 = 97.50(1 + r/4)4(.5) 
+5.0957% 
+ 
+ 
+Monthly 
+100 = 97.50(1 + r/12)12(.5)  
+5.0743% 
+ 
+ 
+Daily 
+100 = 97.50(1 + r/365)365(.5)  
+5.0639% 
+ 
+ 
+Continuous 
+100 = 97.50er(.5) 
+5.0636% 
+ 
+c.  The present value is 100e–.07(2) = $86.9358. 
+ 
+2.  a.  The cost of carry model implies that 
+ 
+ 
+F0  (S0 + PVS) erT 
+ 
+  (3.38 + 0.20) e0.06(6/12)  
+ 
+or F0  $3.69.  Since the actual price is $3.75, the futures contract is overpriced relative to the spot 
+and you could earn arbitrage profits of $0.06 (received in six months) by executing the following 
+transactions:  
+ 
+ 
+Position 
+Today 
+In 6 Months 
+ 
+ 
+Sell corn futures 
+0 
+3.75 – ST 
+  
+Buy spot corn 
+–3.38 
++ST 
+  
+Pay storage costs 
+–0.20 
+–– 
+  
+Borrow money @ 6% 
++3.58 
+–3.69 
+ 
+ 
+ 
+0 
++0.06 
+ 
+
+
+ 
+ 
+– 3 – 
+Note that the loan repayment amount is $3.58 e0.06(6/12) = $3.69.  
+ 
+ 
+b.  In this case, PVS = $0.20 e–0.06(6/12) = 0.19 and the cost of carry model implies that  
+ 
+ 
+F0  (3.38 + 0.19) e0.06(6/12) 
+ 
+or F0  $3.68.  Now the arbitrage profits are $3.75 – $3.68 = $0.07 which can be earned as follows:  
+ 
+ 
+Position 
+Today 
+In 6 Months 
+ 
+ 
+Sell corn futures 
+0 
+3.75 – ST 
+  
+Buy spot corn 
+–3.38 
++ST 
+  
+Pay storage costs 
+–– 
+–0.20 
+  
+Borrow money @ 6% 
++3.38 
+–3.48 
+ 
+ 
+ 
+0 
++0.07 
+ 
+ 
+c.  The present value of the coupon payment received in two months is $3.00 e–0.06(2/12) = $2.97.  
+Therefore, the cost of carry model implies that 
+ 
+ 
+F0 = (S0 – PVI) erT 
+ 
+ = (99.50 – 2.97) e0.06(3/12)  
+ 
+or F0 = $97.99.  Since the actual price is $98.25, the forward is overpriced relative to spot and you 
+could earn arbitrage profits of $0.26 (received in three months) by executing the following transac-
+tions:  
+ 
+ 
+Position 
+Today 
+2 Months 
+3 Months 
+ 
+ 
+Sell bond forward 
+0 
+–– 
+98.25 – ST 
+  
+Buy spot bond 
+–99.50 
++3.00 
++ST 
+  
+Borrow PVI @ 6% 
++2.97 
+–3.00 
+–– 
+  
+Borrow money @ 6% 
++96.53 
+–– 
+–97.99 
+ 
+ 
+ 
+0 
+0 
++0.26 
+ 
+ 
+d.  The theoretical forward price is the same as in part c ($97.99) but the actual price is $97.75.  
+Therefore, the forward contract is underpriced relative to spot and arbitrage profits of $0.24 (re-
+ceived in three months) can be earned by executing the following transactions:  
+ 
+ 
+Position 
+Today 
+2 Months 
+3 Months 
+ 
+ 
+Buy bond forward 
+0 
+–– 
+ST – 97.75 
+  
+Short spot bond 
++99.50 
+–3.00 
+–ST 
+  
+Lend PVI @ 6% 
+–2.97 
++3.00 
+–– 
+  
+Lend money @ 6% 
+–96.53 
+–– 
++97.99 
+ 
+ 
+ 
+0 
+0 
++0.24 
+ 
+Note that the arbitrage requires you to short sell the underlying bond.  This means that in two months 
+you need to pay the coupon payment to the investor who loaned you the bond.  
+ 
+ 
+e.  The cost of carry model implies that 
+ 
+ 
+F0 = S0 e(rUS – rUK)T 
+ 
+ = 1.40 e(0.06 – 0.08)(4/12) 
+ 
+or F0 = $1.3907.  Since the actual price is $1.3950, the futures contract is overpriced relative to the 
+spot and you could earn arbitrage profits of $0.0043 per contract (received in four months) by exe- 
+
+
+ 
+ 
+– 4 – 
+cuting the following transactions:  
+ 
+ 
+Position 
+Today 
+In 4 Months 
+ 
+ 
+Buy British pounds 
+–$1.4000 +£1.0000 
+ 
+Borrow US dollars @ 6% 
++$1.4000 
+ 
+–$1.4283 
+ 
+Invest British pounds @ 8% 
+ 
+–£1.0000 
+ 
++£1.0270 
+ 
+Sell 1.0270 futures 
+ 
+ 
++$1.4327 –£1.0270 
+ 
+ 
+ 
+ 
+0 
++$0.0044 
+ 
+Note that the profits are $0.0044 even though the cost of carry violation is only $0.0043.  The dif-
+ference arises because we sold 1.0270 futures, so the actual profits are 1.0270 × $0.0043 = $0.0044. 
+ 
+3. According to the cost of carry model, F0 = 67.25 e(0.042
+ +
+ s)(6/12) where s is the continuously com-
+pounded rate of storage costs.  To solve for the implied rate of storage costs, we set F0 equal to the 
+actual futures price of 69.75 and solve for s.  The result is s = 3.1%.  This rate reflects the storage 
+costs for the lowest cost storer in the market.  To see the intuition behind this, suppose there is 
+another firm with even lower storage costs.  The cost for this firm to create a synthetic futures con-
+tract would be less than 69.75, so the firm could earn arbitrage profits by selling futures and buying 
+and storing oil.  If this were the case, then the actual futures price would be less than 69.75.  
+ 
+4. The present value of all the dividends for one year is 4(5.00) + 8(2.00) = 36.00.  Therefore, the cost 
+of carry model implies that the one-year forward price should be (1200.00 – 36.00) e.0582(1) = 1233.75.  
+We can calculate the other forward prices similarly.  For the one-month forward contract, only the 
+January dividends (2.00) matter, so the one-month forward price should be (1200.00 – 2.00) e.0582(1/12) 
+= 1203.82.  For the two-month contract, both the January (2.00) and February (5.00) dividends 
+matter, so the two-month forward price should be (1200.00 – 7.00) e.0582(2/12) = 1204.63.  Continu-
+ing this process yields the following term structure of forward prices: 
+ 
+Spot
+Mar
+Jun
+Sep
+Dec
+1,200
+1,210
+1,220
+1,230
+1,240
+Delivery Date
+Price
+ 
+ 
+5.  a.  According to the cost of carry model, F0 = (2820.00 – 14.10) e0.056(3/12) = 2845.46.  Since the 
+actual futures price is 2848.25, the contract appears to be overpriced.   
+ 
+  b.  To determine this, we need to solve for r in the equation (2820.00 – 14.10) er(3/12) = 2848.25.  
+The solution is r = 5.99%. 
+ 
+ 
+c.  The portfolio manager keeps her money invested in the S&P 500 stocks and eliminates the risk 
+by selling S&P 500 futures.  In addition, she borrows an extra $14.10 which is paid off over time 
+with the dividend payments as they are received.  In three months, she delivers the S&P 500 port-
+folio and receives the futures price of 2848.25.  The net result is that she has 2820 – 14.10 invested 
+today and she receives a riskfree payoff of 2848.25 in three months.  This is equivalent to an annu-
+alized return of ln(2848.25/2805.90)/(3/12) = 5.99%, exactly the same return calculated in part b. 
+
+
+ 
+ 
+– 5 – 
+6.  The dealer will receive the following cash flows from XYZ:  72.50 – F6 mos, 72.50 – F12 mos, 72.50 – 
+F18 mos, and 72.50 – F24 mos, where Fx mos is the closing NYMEX futures price realized in x months.  
+The dealer hedges these cash flows by buying futures contracts with maturities corresponding to 
+the four swap payment dates.  The cash flows for these long futures positions are:  F6 mos – 71.00, 
+F12 mos – 72.00, F18 mos – 73.00, and F24 mos – 73.50.  Netting the two sets of cash flows, the dealer 
+will receive +1.50, +0.50, –0.50, and –1.00 on the four swap payment dates.  The present value of 
+these cash flows is 1.50 e–.05(0.5) + 0.50 e–.05(1.0) – 0.50 e–.05(1.5) – 1.00 e–.05(2.0) = +0.57.  To determine 
+the breakeven point, we solve for the fixed payment that sets the present value equal to zero.  The 
+solution is 72.35.  It should make sense that this amount is slightly less than 72.50.  
+ 
+ 
+ 
