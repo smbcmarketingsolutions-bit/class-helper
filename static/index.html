@@ -104,7 +104,7 @@ function render(j) {
       ${a.final_answer ? `<div class="final"><strong>Answer:</strong> ${esc(a.final_answer)}</div>` : ""}
       ${a.source ? `<div class="src">Based on: ${esc(a.source)}</div>` : ""}
       <div class="row-btns">
-        <button class="small export" ${a.excel ? "" : "disabled title='no Excel needed'"}>Export in Excel</button>
+        <button class="small export">Export in Excel</button>
         <button class="small check">Double check solution</button>
       </div>
       <div class="vc"></div>`;
@@ -113,7 +113,8 @@ function render(j) {
       try {
         const r = await fetch("/api/export", {
           method:"POST", headers:{ "Content-Type":"application/json" },
-          body: JSON.stringify({ excel: a.excel, label: "Q" + (a.number ?? i+1) })
+          body: JSON.stringify({ excel: a.excel || null, label: "Q" + (a.number ?? i+1),
+            question: a.question, solution: a.solution, final_answer: a.final_answer, source: a.source })
         });
         if (!r.ok) throw new Error((await r.json()).detail || "export failed");
         const blob = await r.blob();

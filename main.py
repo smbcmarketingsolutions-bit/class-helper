@@ -175,6 +175,16 @@ INPUT_CELLS = {
     "binomial": {"S": "C3", "X": "C4", "r": "C5", "sigma": "C7", "T": "C8", "N": "F3"},
 }
 TEMPLATE_FILES = {"blackscholes": "blackscholes.xlsx", "binomial": "binomial.xlsx"}
+TEMPLATE_ALIASES = {
+    "blackscholes": "blackscholes", "black_scholes": "blackscholes",
+    "black-scholes": "blackscholes", "black scholes": "blackscholes",
+    "bs": "blackscholes", "b_s": "blackscholes",
+    "binomial": "binomial", "binomial_tree": "binomial", "binomial-tree": "binomial",
+}
+
+
+def _norm_template(name):
+    return TEMPLATE_ALIASES.get(str(name or "").strip().lower().replace(" ", "_").replace("-", "_"))
 
 app = FastAPI(title="Class Helper - MGMT 642")
 app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
@@ -245,10 +255,16 @@ async def export(payload: dict):
     kind = spec.get("kind")
     label = re.sub(r"[^\w\-]+", "_", payload.get("label", "solution"))[:60] or "solution"
 
-    if kind == "template":
-        tname = spec.get("template")
-        if tname not in TEMPLATE_FILES:
-            raise HTTPException(400, f"Unknown template '{tname}'.")
+    # Template exports are matched leniently: accept kind missing, aliases, and
+    # a bare {"template": "..."} shape. Anything else falls back to a generic
+    # workbook built from the answer text, so export never dead-ends.
+    tname = _norm_template(spec.get("template")) or (
+        spec.get("template") if spec.get("template") in TEMPLATE_FILES else None
+    )
+    if tname is None and kind == "template":
+        tname = _norm_template(spec.get("name"))
+
+    if tname is not None:
         src = TEMPLATE_DIR / TEMPLATE_FILES[tname]
         tmp = pathlib.Path(tempfile.mkdtemp()) / "mgmt642_template.xlsx"
         shutil.copy(src, tmp)
@@ -259,25 +275,33 @@ async def export(payload: dict):
             v = (spec.get("inputs") or {}).get(name)
             if v is not None:
                 ws[cell] = v
-        extra = spec.get("cells") or {}
+        extra = dict(spec.get("cells") or {})
         if tname == "blackscholes":
             for cell, f in BS_DEFAULT_CELLS.items():
                 ws[cell] = extra.pop(cell, f)
         for cell, v in extra.items():
             ws[cell] = v
         wb.save(tmp)
-    elif kind == "generic":
+    else:
+        rows = list(spec.get("rows") or [])
+        headers = list(spec.get("headers") or [])
+        if not headers and not rows:
+            # Generic summary fallback from the answer itself.
+            headers = [["item", "value"]]
+            for k in ("question", "solution", "final_answer", "source"):
+                if payload.get(k):
+                    rows.append([k, str(payload[k])[:3000]])
+            if not rows:
+                raise HTTPException(400, "Nothing to export for this answer.")
         wb = openpyxl.Workbook()
         ws = wb.active
-        ws.title = (spec.get("title") or "Solution")[:31]
-        for row in spec.get("headers") or []:
+        ws.title = ((spec.get("title") or payload.get("title")) or "Solution")[:31]
+        for row in headers:
             ws.append(row)
-        for row in spec.get("rows") or []:
+        for row in rows:
             ws.append(row)
         tmp = pathlib.Path(tempfile.mkdtemp()) / "mgmt642_solution.xlsx"
         wb.save(tmp)
-    else:
-        raise HTTPException(400, "This answer has no Excel spec.")
 
     filename = f"MGMT642_{label}.xlsx"
     data = tmp.read_bytes()
